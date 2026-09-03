@@ -1,0 +1,282 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+
+const pageUrl = Astro.site ? new URL('/', Astro.site).href : undefined;
+const imageUrl = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).href : undefined;
+const attraction = {
+  '@type': 'TouristAttraction',
+  '@id': pageUrl ? `${pageUrl}#chitrakote-waterfalls` : '#chitrakote-waterfalls',
+  name: 'चित्रकोट जलप्रपात',
+  alternateName: ['Chitrakote Waterfalls', 'Chitrakot Waterfall', 'Chitrakoot Falls'],
+  description: 'छत्तीसगढ़ के बस्तर जिले में इंद्रावती नदी पर स्थित घोड़े की नाल जैसे फैलाव वाला प्रसिद्ध चित्रकोट जलप्रपात।',
+  ...(pageUrl ? { url: pageUrl } : {}),
+  ...(imageUrl ? { image: imageUrl } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '6M4X+2X8, Tiratha',
+    addressLocality: 'तीरथा',
+    addressRegion: 'छत्तीसगढ़',
+    postalCode: '494010',
+    addressCountry: 'IN'
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 19.205998282025526,
+    longitude: 81.6962011270741
+  },
+  openingHours: 'Mo-Su 08:00-18:00',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.6',
+    reviewCount: '24063',
+    bestRating: '5'
+  },
+  sameAs: [
+    'https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/',
+    'https://www.tourism.cgstate.gov.in/destinations/Bastar/Chitrakote',
+    'https://www.incredibleindia.gov.in/en/chhattisgarh/jagdalpur/chitrakote-waterfalls'
+  ]
+};
+
+const faqs = [
+  {
+    q: 'चित्रकोट जलप्रपात देखने का सबसे अच्छा समय कब है?',
+    a: 'बस्तर जिला प्रशासन और छत्तीसगढ़ पर्यटन जुलाई से अक्टूबर के बीच, मानसून और उसके तुरंत बाद, जलप्रवाह को सबसे प्रभावशाली बताते हैं। भारी वर्षा में किनारों और फिसलन वाले हिस्सों से सुरक्षित दूरी बनाए रखें।'
+  },
+  {
+    q: 'जगदलपुर से चित्रकोट जलप्रपात कितनी दूर है?',
+    a: 'आधिकारिक पर्यटन स्रोत इसे जगदलपुर से लगभग 38–40 किमी बताते हैं। टैक्सी या निजी वाहन सबसे सीधा विकल्प है; यात्रा का समय सड़क और मौसम पर निर्भर रहता है।'
+  },
+  {
+    q: 'क्या चित्रकोट जलप्रपात के लिए प्रवेश टिकट लगता है?',
+    a: 'मुख्य जलप्रपात देखने के लिए कोई स्थायी आधिकारिक ऑनलाइन टिकट दर प्रकाशित नहीं मिली। पार्किंग, नौका या स्थानीय सुविधाओं के शुल्क मौसम और संचालन के अनुसार बदल सकते हैं; स्थल पर वर्तमान दर जाँचें।'
+  },
+  {
+    q: 'कितना समय रखना चाहिए?',
+    a: 'मुख्य व्यू-पॉइंट, नदी किनारे और फोटो के लिए लगभग 1.5 से 2.5 घंटे आरामदायक रहते हैं। भीड़, मौसम या उपलब्ध होने पर नौका अनुभव के लिए अतिरिक्त समय रखें।'
+  },
+  {
+    q: 'क्या मानसून में नौका-विहार मिलता है?',
+    a: 'नौका-विहार जलस्तर, प्रवाह और स्थानीय सुरक्षा निर्णय पर निर्भर है। तेज बहाव या खराब मौसम में सेवा सीमित या बंद हो सकती है; इसे निश्चित उपलब्ध सुविधा न मानें।'
+  },
+  {
+    q: 'परिवार के साथ जाना सुरक्षित है?',
+    a: 'निर्धारित दर्शक क्षेत्रों में परिवार जा सकते हैं, लेकिन चट्टानी सतह, फिसलन, नदी का तेज बहाव और खुली धार विशेष सावधानी माँगते हैं। बच्चों को किनारे से दूर रखें और स्थानीय सुरक्षा निर्देशों का पालन करें।'
+  }
+];
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [attraction, faqSchema]
+};
+
+const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774275605!2d81.6962011270741!3d19.205998282025526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a30255b1365a9b5%3A0x793b25c14a696017!2sChitrakote%20Waterfalls!5e1!3m2!1shi!2sin!4v1788406868188!5m2!1shi!2sin';
+---
+<BaseLayout
+  title="चित्रकोट जलप्रपात, बस्तर | यात्रा, रास्ता और स्थानीय जानकारी"
+  description="चित्रकोट जलप्रपात की हिंदी यात्रा मार्गदर्शिका—जगदलपुर से रास्ता, मानसून का सही समय, पार्किंग, शुल्क, स्थानीय भोजन, आसपास के दर्शनीय स्थल और आधिकारिक स्रोत।"
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main>
+    <section class="hero" aria-labelledby="मुख्य-शीर्षक">
+      <img class="hero-media" src="/images/chitrakote-hero.jpg" alt="इंद्रावती नदी पर फैला चित्रकोट जलप्रपात" width="2400" height="1350" fetchpriority="high" />
+      <div class="container hero-content">
+        <div class="hero-kicker">
+          <span>बस्तर · छत्तीसगढ़</span>
+          <span>इंद्रावती नदी</span>
+          <span>रेटिंग 4.6 · 24,063 समीक्षाएँ</span>
+        </div>
+        <h1 id="मुख्य-शीर्षक">चित्रकोट<br />जलप्रपात</h1>
+        <p class="hero-sub">घोड़े की नाल जैसी चौड़ी चट्टानी धार पर फैलती इंद्रावती—मानसून में गर्जता जल, धुंध और बस्तर का हरा परिदृश्य एक ही दृश्य में।</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#यात्रा">यात्रा की योजना बनाएं</a>
+          <a class="btn btn-secondary" href="https://maps.app.goo.gl/PDDbQtrpE98KXfyX8" target="_blank" rel="noopener noreferrer">Google Maps खोलें ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fact-river" aria-label="मुख्य तथ्य">
+      <div class="container fact-row">
+        <div class="fact"><small>स्थान</small><strong>तीरथा, बस्तर</strong></div>
+        <div class="fact"><small>जगदलपुर से</small><strong>लगभग 38–40 किमी</strong></div>
+        <div class="fact"><small>नदी</small><strong>इंद्रावती</strong></div>
+        <div class="fact"><small>मानसून दृश्य</small><strong>जुलाई–अक्टूबर</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="यात्रा">
+      <div class="container intro-grid">
+        <div>
+          <p class="eyebrow">बस्तर का जल-परिदृश्य</p>
+          <h2 class="section-title">चट्टान, जंगल और पानी का विशाल अर्धवृत्त</h2>
+          <p class="lead intro-copy">चित्रकोट जलप्रपात (Chitrakote Waterfalls) छत्तीसगढ़ के बस्तर जिले में इंद्रावती नदी पर है। बस्तर जिला प्रशासन इसकी ऊँचाई लगभग 90 फीट बताता है, जबकि छत्तीसगढ़ पर्यटन लगभग 95 फीट का उल्लेख करता है—दोनों स्रोत इसके चौड़े, घोड़े की नाल जैसे फैलाव और मानसून के भव्य रूप को प्रमुख पहचान मानते हैं।</p>
+          <p class="intro-copy">बारिश के महीनों में नदी कई धाराओं में फैलकर चौड़ी चट्टानी कगार से नीचे गिरती है। शुष्क मौसम में प्रवाह छोटा हो जाता है और चट्टानों की परतें अधिक स्पष्ट दिखती हैं, इसलिए एक ही स्थान अलग ऋतुओं में बिल्कुल अलग अनुभव देता है।</p>
+          <div class="quote-strip">यदि आप पहली बार आ रहे हैं, तो केवल “झरना देखना” नहीं—जगदलपुर से आने-जाने, प्रकाश, बारिश और नदी के बदलते स्तर को भी यात्रा का हिस्सा मानें।</div>
+        </div>
+        <div class="photo-stack" aria-label="चित्रकोट जलप्रपात की वास्तविक तस्वीरें">
+          <img class="main-photo" src="/images/chitrakote-forest.jpg" alt="पेड़ों के बीच से दिखाई देता चित्रकोट जलप्रपात" loading="lazy" width="1200" height="1600" />
+          <img class="small-photo" src="/images/chitrakote-cliff.jpg" alt="चित्रकोट जलप्रपात की चट्टानी कगार" loading="lazy" width="1000" height="667" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section water-band">
+      <div class="container">
+        <p class="eyebrow">व्यावहारिक योजना</p>
+        <h2 class="section-title">जाने से पहले ये बातें तय कर लें</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">☔</div>
+            <h3>सर्वश्रेष्ठ समय</h3>
+            <p>जुलाई–अक्टूबर में सबसे शक्तिशाली जलप्रवाह दिखता है। बहुत तेज बारिश में दृश्य भव्य होता है, पर फिसलन और तेज बहाव के कारण सुरक्षा प्राथमिक रखें।</p>
+          </article>
+          <article class="card">
+            <div class="icon">⏳</div>
+            <h3>सुझाया ठहराव</h3>
+            <p>मुख्य दृश्य, फोटो और नदी किनारे के लिए लगभग 1.5–2.5 घंटे रखें। नौका या भीड़ होने पर अतिरिक्त समय जोड़ें।</p>
+          </article>
+          <article class="card">
+            <div class="icon">🎟️</div>
+            <h3>टिकट / खर्च</h3>
+            <p>मुख्य जलप्रपात के लिए कोई स्थायी आधिकारिक ऑनलाइन प्रवेश-दर प्रकाशित नहीं मिली। पार्किंग व नौका जैसे स्थानीय शुल्क बदल सकते हैं—स्थल पर वर्तमान दर जाँचें।</p>
+          </article>
+          <article class="card">
+            <div class="icon">🅿️</div>
+            <h3>पार्किंग</h3>
+            <p>दर्शक क्षेत्र के पास वाहन खड़े करने की व्यवस्था सामान्यतः उपलब्ध रहती है। शुल्क, क्षमता और प्रवेश व्यवस्था मौसम/भीड़ के अनुसार बदल सकती है।</p>
+          </article>
+          <article class="card">
+            <div class="icon">🌤️</div>
+            <h3>फोटो का समय</h3>
+            <p>सुबह या देर दोपहर की नरम रोशनी चट्टानों और धुंध की परतों को बेहतर उभारती है। मानसून में कैमरे/फोन के लिए जलरोधी सुरक्षा रखें।</p>
+          </article>
+          <article class="card">
+            <div class="icon">⚠️</div>
+            <h3>सुरक्षा</h3>
+            <p>भीगी चट्टान, तेज धार और किनारे सबसे बड़ा जोखिम हैं। बैरिकेड पार न करें; स्थानीय प्रशासन या मौके पर तैनात कर्मियों के निर्देश मानें।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="गैलरी-शीर्षक">
+      <div class="container">
+        <p class="eyebrow">वास्तविक दृश्य</p>
+        <h2 class="section-title" id="गैलरी-शीर्षक">ऋतु बदलते ही जलप्रपात का चरित्र बदलता है</h2>
+        <p class="lead">तस्वीरें स्थानीय रूप से पैकेज की गई हैं; स्रोत और लाइसेंस का विवरण परियोजना में <code>PHOTO-CREDITS.md</code> में दिया गया है।</p>
+        <div class="gallery">
+          <figure>
+            <img src="/images/chitrakote-monsoon.jpg" alt="मानसून में चौड़ा और शक्तिशाली चित्रकोट जलप्रपात" loading="lazy" width="1600" height="1067" />
+            <figcaption>मानसून का विस्तृत प्रवाह</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/chitrakote-forest.jpg" alt="हरियाली के बीच चित्रकोट जलप्रपात" loading="lazy" width="1200" height="1600" />
+            <figcaption>वनाच्छादित किनारा</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/chitrakote-cliff.jpg" alt="चित्रकोट जलप्रपात की स्तरीय चट्टानें" loading="lazy" width="1600" height="1067" />
+            <figcaption>चट्टानी कगार</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/chitrakote-flow.jpg" alt="चित्रकोट की गिरती जलधाराएँ और नदी" loading="lazy" width="1800" height="805" />
+            <figcaption>धुंध और जलधाराएँ</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/chitrakote-night.jpg" alt="रात में रोशन चित्रकोट जलप्रपात" loading="lazy" width="1600" height="1067" />
+            <figcaption>रात्रि का दृश्य</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="पहुंच">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">विस्तृत यातायात</p>
+          <h2 class="section-title">जगदलपुर को आधार बनाना सबसे सरल है</h2>
+          <p class="lead">आधिकारिक स्रोत चित्रकोट को जगदलपुर से लगभग 38–40 किमी बताते हैं। अंतिम चरण सड़क से तय होता है; मौसम और स्थानीय यातायात के अनुसार समय बदलता है।</p>
+          <div class="route-list">
+            <div class="route"><strong>सड़क से</strong><div>जगदलपुर से टैक्सी/निजी वाहन द्वारा तीरथा की ओर जाएँ। बस्तर जिला प्रशासन NH 30 को जगदलपुर की प्रमुख सड़क कड़ी बताता है।</div></div>
+            <div class="route"><strong>रेल से</strong><div>जगदलपुर रेलवे स्टेशन क्षेत्र का मुख्य रेल प्रवेश-बिंदु है। ट्रेन समय-सारिणी बदल सकती है, इसलिए यात्रा से पहले भारतीय रेल के वर्तमान समय की पुष्टि करें।</div></div>
+            <div class="route"><strong>हवाई मार्ग</strong><div>जगदलपुर में हवाई अड्डा है; उड़ान नेटवर्क सीमित/परिवर्तनशील हो सकता है। वैकल्पिक बड़े हवाई केंद्र के रूप में रायपुर से सड़क यात्रा की योजना बनाई जा सकती है।</div></div>
+            <div class="route"><strong>रायपुर से</strong><div>बस्तर जिला स्रोत जलप्रपात को रायपुर से लगभग 273 किमी बताता है; वास्तविक सड़क दूरी और समय चुने गए मार्ग पर निर्भर करेंगे।</div></div>
+          </div>
+        </div>
+        <div class="map-shell" aria-label="चित्रकोट जलप्रपात Google मानचित्र">
+          <iframe src={mapSrc} width="600" height="520" style="border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Google Maps पर चित्रकोट जलप्रपात"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" aria-labelledby="भोजन-शीर्षक">
+      <div class="container">
+        <p class="eyebrow" style="color:#9dd4c8">बस्तर का स्वाद</p>
+        <h2 class="section-title" id="भोजन-शीर्षक">आसपास क्या खाएँ</h2>
+        <p class="lead">जलप्रपात परिसर और मार्ग पर उपलब्धता बदल सकती है; विस्तृत स्थानीय भोजन के लिए जगदलपुर बेहतर आधार है। नीचे बस्तर/छत्तीसगढ़ में प्रचलित व्यंजन हैं, किसी खास दुकान की व्यावसायिक सिफारिश नहीं।</p>
+        <div class="food-grid">
+          <article class="food"><div>🥣</div><h3>बफौरी</h3><p>चना/दाल से बना भाप में पकाया हल्का नाश्ता; छत्तीसगढ़ी भोजन में लोकप्रिय।</p></article>
+          <article class="food"><div>🍚</div><h3>फरा</h3><p>चावल के आटे से तैयार पारंपरिक व्यंजन, अलग-अलग घरों और दुकानों में शैली बदलती है।</p></article>
+          <article class="food"><div>🫓</div><h3>चीला / चौसेला</h3><p>चावल या दाल आधारित स्थानीय नाश्ते; यात्रा के दौरान सरल और पेट भरने वाला विकल्प।</p></article>
+          <article class="food"><div>🌿</div><h3>बस्तर के स्थानीय स्वाद</h3><p>मौसमी साग, बाँस की कोपल और क्षेत्रीय चटनियाँ स्थानीय खानपान की पहचान हैं; सामग्री और तीखापन पहले पूछें।</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="आसपास">
+      <div class="container">
+        <p class="eyebrow">यात्रा बढ़ाएँ</p>
+        <h2 class="section-title">चित्रकोट के साथ बस्तर के ये स्थल जोड़ें</h2>
+        <p class="lead">बस्तर जिला प्रशासन के पर्यटन पृष्ठ इन स्थलों को जिले के प्रमुख दर्शनीय स्थानों में सूचीबद्ध करते हैं। एक ही दिन में सब जोड़ने के बजाय दूरी और मौसम देखकर क्रम तय करें।</p>
+        <div class="nearby-grid">
+          <article class="nearby"><span>01</span><div><h3>नारायणपाल मंदिर</h3><p>चित्रकोट क्षेत्र के पास स्थित ऐतिहासिक मंदिर; धार्मिक और स्थापत्य विरासत के लिए अच्छा संयोजन।</p></div></article>
+          <article class="nearby"><span>02</span><div><h3>तीरथगढ़ जलप्रपात</h3><p>कांगेर घाटी क्षेत्र का बहु-स्तरीय जलप्रपात; चित्रकोट से दृश्य-चरित्र बिल्कुल अलग है।</p></div></article>
+          <article class="nearby"><span>03</span><div><h3>कांगेर घाटी राष्ट्रीय उद्यान</h3><p>घने वन, जैव-विविधता और गुफा-परिदृश्य वाला संरक्षित क्षेत्र; प्रवेश नियम/समय पहले जाँचें।</p></div></article>
+          <article class="nearby"><span>04</span><div><h3>कोटमसर गुफा</h3><p>कांगेर घाटी की प्रसिद्ध चूना-पत्थर गुफा; मौसम और संरक्षण नियमों के कारण पहुँच सीमित हो सकती है।</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section water-band" id="faq">
+      <div class="container">
+        <p class="eyebrow" style="text-align:center">FAQ</p>
+        <h2 class="section-title" style="text-align:center">अक्सर पूछे जाने वाले सवाल</h2>
+        <div class="faq">
+          {faqs.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="स्रोत">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Entity Association</p>
+          <h2 class="section-title">यही चित्रकोट जलप्रपात—बस्तर, छत्तीसगढ़</h2>
+        </div>
+        <div>
+          <p class="lead">स्थान पहचान को स्पष्ट रखने के लिए नाम, वैकल्पिक अंग्रेज़ी नाम, तीरथा का पता, 19.205998 / 81.696201 निर्देशांक, इंद्रावती नदी और आधिकारिक पर्यटन संदर्भों को एक ही इकाई के रूप में जोड़ा गया है।</p>
+          <p><strong>पता:</strong> 6M4X+2X8, Tiratha, Chhattisgarh 494010, India</p>
+          <p><strong>निर्देशांक:</strong> 19.205998, 81.696201</p>
+          <div class="authority">
+            <a href="https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/" rel="noopener noreferrer">बस्तर जिला प्रशासन ↗</a>
+            <a href="https://www.tourism.cgstate.gov.in/destinations/Bastar/Chitrakote" rel="noopener noreferrer">छत्तीसगढ़ पर्यटन ↗</a>
+            <a href="https://www.incredibleindia.gov.in/en/chhattisgarh/jagdalpur/chitrakote-waterfalls" rel="noopener noreferrer">इन्क्रेडिबल इंडिया ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

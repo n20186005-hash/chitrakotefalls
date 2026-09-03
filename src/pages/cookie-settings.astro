@@ -1,0 +1,91 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+---
+<PolicyLayout title="कुकी सेटिंग्स" description="चित्रकोट जलप्रपात यात्रा मार्गदर्शिका की कुकी और विश्लेषण सहमति सेटिंग्स।">
+  <p class="eyebrow">सहमति प्रबंधन</p>
+  <h1>कुकी सेटिंग्स</h1>
+  <p class="policy-meta">अंतिम अपडेट: सितंबर 2026</p>
+  <p>हम आपकी ब्राउज़िंग पसंद का सम्मान करते हैं। आवश्यक तकनीकी सुविधाएँ हमेशा उपलब्ध रहती हैं; वैकल्पिक विश्लेषण केवल आपकी सक्रिय सहमति के बाद लोड होता है। आप नीचे किसी भी समय अपनी पसंद बदल सकते हैं।</p>
+
+  <section class="cookie-box" aria-labelledby="necessary-title">
+    <div class="cookie-row">
+      <div><h2 id="necessary-title" style="margin:0">आवश्यक तकनीकी भंडारण</h2><p>वेबसाइट के मूल संचालन और आपकी सहमति पसंद याद रखने के लिए आवश्यक। इसे बंद नहीं किया जा सकता।</p></div>
+      <label class="switch" aria-label="आवश्यक तकनीकी भंडारण हमेशा सक्रिय">
+        <input type="checkbox" checked disabled /><span></span>
+      </label>
+    </div>
+    <strong>हमेशा सक्रिय</strong>
+  </section>
+
+  <section class="cookie-box" aria-labelledby="analytics-title">
+    <div class="cookie-row">
+      <div><h2 id="analytics-title" style="margin:0">विश्लेषण</h2><p>अनाम/समेकित उपयोग पैटर्न समझने के लिए Google Analytics। यह डिफ़ॉल्ट रूप से बंद रहता है।</p></div>
+      <label class="switch" aria-label="Google Analytics सहमति">
+        <input id="analytics-consent" type="checkbox" /><span></span>
+      </label>
+    </div>
+    <strong>Google Analytics · G-HXM22WWPKP</strong>
+  </section>
+
+  <section class="cookie-box" aria-labelledby="preferences-title">
+    <div class="cookie-row">
+      <div><h2 id="preferences-title" style="margin:0">पसंद</h2><p>इस ब्राउज़र में आपकी साइट सेटिंग्स याद रखने की अनुमति। वर्तमान साइट एकल-भाषा हिंदी है और थीम स्थिर है।</p></div>
+      <label class="switch" aria-label="पसंद सहेजने की अनुमति">
+        <input id="preferences-consent" type="checkbox" /><span></span>
+      </label>
+    </div>
+    <strong>उपयोगकर्ता पसंद</strong>
+  </section>
+
+  <section class="cookie-box" aria-labelledby="marketing-title">
+    <div class="cookie-row">
+      <div><h2 id="marketing-title" style="margin:0">मार्केटिंग</h2><p>यह वेबसाइट वर्तमान में व्यक्तिगत विज्ञापन या मार्केटिंग ट्रैकिंग लागू नहीं करती। विकल्प निष्क्रिय है।</p></div>
+      <label class="switch" aria-label="मार्केटिंग कुकी निष्क्रिय">
+        <input type="checkbox" disabled /><span></span>
+      </label>
+    </div>
+    <strong>निष्क्रिय</strong>
+  </section>
+
+  <h2>सहमति प्रबंधन</h2>
+  <p>आप अपनी पसंद कभी भी बदल सकते हैं। कुछ वैकल्पिक सुविधाएँ बंद करने पर मापन सीमित होगा, लेकिन मुख्य यात्रा सामग्री पढ़ने के लिए विश्लेषण सहमति आवश्यक नहीं है।</p>
+  <div class="cookie-actions">
+    <button class="btn" style="background:#173d37;color:white" id="save-preferences" type="button">पसंद सहेजें</button>
+    <button class="btn" style="border:1px solid #9aaba7;background:white" id="reject-all" type="button">सभी वैकल्पिक कुकी अस्वीकार करें</button>
+  </div>
+  <div class="notice" id="cookie-notice" role="status" aria-live="polite">आपकी पसंद इस ब्राउज़र में सहेज दी गई है।</div>
+
+  <script is:inline>
+    (() => {
+      const KEY = 'chitrakote-cookie-preferences';
+      const analytics = document.getElementById('analytics-consent');
+      const preferences = document.getElementById('preferences-consent');
+      const notice = document.getElementById('cookie-notice');
+      const read = () => {
+        try { return JSON.parse(localStorage.getItem(KEY) || '{}'); }
+        catch { return {}; }
+      };
+      const setForm = (value) => {
+        analytics.checked = value.analytics === true;
+        preferences.checked = value.preferences === true;
+      };
+      const save = (value) => {
+        localStorage.setItem(KEY, JSON.stringify(value));
+        window.dispatchEvent(new CustomEvent('chitrakote-consent-updated', { detail: value }));
+        notice.classList.add('show');
+        window.setTimeout(() => notice.classList.remove('show'), 3500);
+      };
+      setForm(read());
+      document.getElementById('save-preferences').addEventListener('click', () => save({
+        necessary: true,
+        analytics: analytics.checked,
+        preferences: preferences.checked,
+        marketing: false
+      }));
+      document.getElementById('reject-all').addEventListener('click', () => {
+        const value = { necessary: true, analytics: false, preferences: false, marketing: false };
+        setForm(value); save(value);
+      });
+    })();
+  </script>
+</PolicyLayout>

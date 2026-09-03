@@ -1,0 +1,39 @@
+चित्रकोट जलप्रपात — वास्तविक फोटो लक्ष्य
+
+महत्वपूर्ण: इस sandbox में outbound binary download अवरुद्ध है। नीचे प्रत्येक वास्तविक Wikimedia Commons फोटो के original-file redirect और project target filename दिए हैं। वेबसाइट runtime external image URL का उपयोग नहीं करती।
+
+1) target: chitrakote-hero.jpg
+   original: https://commons.wikimedia.org/wiki/Special:Redirect/file/Chitrakote_waterfall.jpg
+   page: https://commons.wikimedia.org/wiki/File:Chitrakote_waterfall.jpg
+   author: Ankit 8466
+   license: CC BY-SA 4.0
+
+2) target: chitrakote-monsoon.jpg
+   original: https://commons.wikimedia.org/wiki/Special:Redirect/file/Chitrakot_Waterfalls.jpg
+   page: https://commons.wikimedia.org/wiki/File:Chitrakot_Waterfalls.jpg
+   author: Sanchit Soni
+   license: CC BY-SA 4.0
+
+3) target: chitrakote-forest.jpg
+   original: https://commons.wikimedia.org/wiki/Special:Redirect/file/Chitrakote_Falls,_Chhattisgarh.jpg
+   page: https://commons.wikimedia.org/wiki/File:Chitrakote_Falls,_Chhattisgarh.jpg
+   author: Jashapd1
+   license: CC BY-SA 4.0
+
+4) target: chitrakote-cliff.jpg
+   original: https://commons.wikimedia.org/wiki/Special:Redirect/file/Chitrakote_Falls.jpg
+   page: https://commons.wikimedia.org/wiki/File:Chitrakote_Falls.jpg
+   author: Ksh85
+   license: CC BY-SA 4.0
+
+5) target: chitrakote-flow.jpg
+   original: https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Chitrakote_Falls.jpg
+   page: https://commons.wikimedia.org/wiki/File:The_Chitrakote_Falls.jpg
+   author: Shaswat Nimesh
+   license: CC BY-SA 4.0
+
+6) target: chitrakote-night.jpg
+   original: https://commons.wikimedia.org/wiki/Special:Redirect/file/Chitrakote_waterfall_at_night.jpg
+   page: https://commons.wikimedia.org/wiki/File:Chitrakote_waterfall_at_night.jpg
+   author: Anup29
+   license: CC BY-SA 4.0

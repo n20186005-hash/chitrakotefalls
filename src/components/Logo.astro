@@ -1,0 +1,12 @@
+---
+const { compact = false } = Astro.props;
+---
+<span class="brand" aria-label="चित्रकोट जलप्रपात यात्रा मार्गदर्शिका">
+  <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+    <circle cx="32" cy="32" r="30" fill="#0c3934" />
+    <path d="M12 24c9 0 12-6 20-6s11 6 20 6v7c-9 0-12-5-20-5s-11 5-20 5z" fill="#d8c58f"/>
+    <path d="M17 31v9c0 9 6 15 15 15s15-6 15-15v-9c-5 1-9 6-15 6s-10-5-15-6z" fill="#edf5ef"/>
+    <path d="M23 35v9M32 37v12M41 35v9" stroke="#73b8a8" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  {compact ? <span>चित्रकोट</span> : <span>चित्रकोट जलप्रपात<small>बस्तर · छत्तीसगढ़</small></span>}
+</span>
