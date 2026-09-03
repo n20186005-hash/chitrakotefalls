@@ -1,0 +1,135 @@
+---
+// चित्रकोट जलप्रपात — लाइव मौसम (Open-Meteo, बिना कुंजी)
+// सर्वर साइड (build समय) स्नैपशॉट लाकर initial HTML के लिए JSON में भेजा जाता है;
+// पृष्ठ खुलते ही छोटा client script ताज़ा पूर्वानुमान खींचकर "रियल-टाइम" बना देता है।
+const LAT = 19.205998;
+const LON = 81.696201;
+const TZ = 'Asia%2FKolkata';
+const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=${TZ}&forecast_days=5`;
+
+let ckwInitial = null;
+try {
+  const res = await fetch(weatherUrl, { signal: AbortSignal.timeout(6000) });
+  if (res.ok) ckwInitial = await res.json();
+} catch {
+  ckwInitial = null;
+}
+---
+<section class="section weather-sec" id="मौसम" aria-labelledby="weather-heading">
+  <div class="container">
+    <div class="weather-head">
+      <div>
+        <p class="eyebrow">लाइव मौसम · Open-Meteo</p>
+        <h2 class="section-title" id="weather-heading">जाने से पहले मौसम देखें</h2>
+        <p class="lead">चित्रकोट (19.206° N, 81.696° E) के लिए निःशुल्क Open-Meteo पूर्वानुमान—अभी का तापमान और अगले 5 दिन। भारी वर्षा में सड़क, किनारों और नौका-व्यवस्था पर असर पड़ सकता है; मौसम को यात्रा-योजना का हिस्सा बनाएँ।</p>
+      </div>
+      <p class="weather-note">झरने का रूप मौसम पर निर्भर करता है। जुलाई–अक्टूबर में भारी बारिश = भव्य, चौड़ा प्रवाह; सूखे मौसम में धाराएँ पतली।</p>
+    </div>
+
+    <div class="weather-panel">
+      <div class="ckw-status" id="ckw-status" role="status">
+        <span class="ckw-spin" aria-hidden="true"></span> मौसम डेटा लोड हो रहा है…
+      </div>
+      <div class="ckw-body" id="ckw-body" hidden></div>
+      <noscript>
+        <div class="ckw-error">
+          <strong>लाइव मौसम देखने के लिए जावास्क्रिप्ट चालू करें।</strong>
+          <span>योजना के लिए: बस्तर प्रशासन जुलाई–अक्टूबर (मानसून) का प्रवाह सबसे शक्तिशाली बताता है। तेज़ बारिश के दिन रास्ते फिसलन भरे हो सकते हैं; बारिश का सामान (छाता/रेनकोट), पानी और सुरक्षित जूते साथ रखें।</span>
+        </div>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ ckwInitial }}>
+  (() => {
+    const status = document.getElementById('ckw-status');
+    const body = document.getElementById('ckw-body');
+    const API = 'https://api.open-meteo.com/v1/forecast';
+    const PARAMS = {
+      latitude: 19.205998, longitude: 81.696201,
+      current: 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset',
+      timezone: 'Asia/Kolkata', forecast_days: 5
+    };
+    // WMO मौसम-कोड → [इमोजी, हिंदी विवरण]
+    const WMO = {
+      0: ['☀️', 'साफ़ आसमान'], 1: ['🌤️', 'अधिकतर साफ़'], 2: ['⛅', 'आंशिक बादल'], 3: ['☁️', 'घने बादल'],
+      45: ['🌫️', 'कोहरा'], 48: ['🌫️', 'धुंध / पाला'],
+      51: ['🌦️', 'हल्की बूंदाबांदी'], 53: ['🌦️', 'बूंदाबांदी'], 55: ['🌧️', 'तेज़ बूंदाबांदी'],
+      56: ['🌧️', 'जमा देने वाली बूंदाबांदी'], 57: ['🌧️', 'जमा देने वाली बूंदाबांदी'],
+      61: ['🌧️', 'हल्की बारिश'], 63: ['🌧️', 'मध्यम बारिश'], 65: ['🌧️', 'तेज़ बारिश'],
+      66: ['🌧️', 'जमने वाली बारिश'], 67: ['🌧️', 'जमने वाली बारिश'],
+      71: ['🌨️', 'हल्की बर्फबारी'], 73: ['🌨️', 'मध्यम बर्फबारी'], 75: ['❄️', 'भारी बर्फबारी'], 77: ['🌨️', 'बर्फ के दाने'],
+      80: ['🌦️', 'हल्की बारिश की फुहारें'], 81: ['🌧️', 'मध्यम बारिश की फुहारें'], 82: ['⛈️', 'तेज़ बारिश की फुहारें'],
+      85: ['🌨️', 'बर्फ की बौछारें'], 86: ['🌨️', 'भारी बर्फ की बौछारें'],
+      95: ['⛈️', 'आंधी-तूफ़ान (गरज)'], 96: ['⛈️', 'गरज के साथ ओले'], 99: ['⛈️', 'गरज के साथ भारी ओले']
+    };
+    const wmo = (code) => WMO[code] || ['🌡️', 'बदलता मौसम'];
+    const dayName = (iso) => {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Intl.DateTimeFormat('hi-IN', { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(y, m - 1, d, 12));
+    };
+    const shortTime = (iso) => (iso || '').length >= 16 ? iso.slice(11, 16) : '';
+    const istNow = () => new Intl.DateTimeFormat('hi-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata', hour12: false }).format(new Date());
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function render(d) {
+      if (!d || !d.current || !d.daily) { showError(); return; }
+      const c = d.current;
+      const [cIcon, cText] = wmo(c.weather_code);
+      const days = d.daily;
+      const stats = [
+        ['नमी', c.relative_humidity_2m != null ? Math.round(c.relative_humidity_2m) + '%' : '—'],
+        ['हवा', c.wind_speed_10m != null ? Math.round(c.wind_speed_10m) + ' किमी/घं' : '—'],
+        ['वर्षा', c.precipitation != null ? (Math.round(c.precipitation * 10) / 10) + ' मिमी' : '—']
+      ];
+      let html = '<div class="ckw-current">';
+      html += '<div class="ckw-main">';
+      html += '<span class="ckw-bigicon" aria-hidden="true">' + cIcon + '</span>';
+      html += '<div><div class="ckw-cond">' + esc(cText) + '</div>';
+      html += '<div class="ckw-temp">' + (c.temperature_2m != null ? Math.round(c.temperature_2m) : '—') + '°C</div>';
+      html += '<div class="ckw-feel">अहसास ' + (c.apparent_temperature != null ? Math.round(c.apparent_temperature) : '—') + '°C · अभी</div></div></div>';
+      html += '<dl class="ckw-stats">';
+      stats.forEach(([k, v]) => { html += '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'; });
+      html += '</dl></div>';
+      html += '<div class="ckw-days">';
+      (days.time || []).forEach((iso, i) => {
+        const code = (days.weather_code || [])[i];
+        const [dIcon, dText] = wmo(code);
+        const max = days.temperature_2m_max ? Math.round(days.temperature_2m_max[i]) : '—';
+        const min = days.temperature_2m_min ? Math.round(days.temperature_2m_min[i]) : '—';
+        const pop = days.precipitation_probability_max != null ? days.precipitation_probability_max[i] : null;
+        html += '<div class="ckw-day">';
+        html += '<div class="ckw-day-head"><span class="ckw-day-name">' + esc(dayName(iso)) + '</span><span class="ckw-day-icon" aria-hidden="true">' + dIcon + '</span></div>';
+        html += '<div class="ckw-day-cond">' + esc(dText) + '</div>';
+        html += '<div class="ckw-day-temps"><b>' + max + '°</b><span class="ckw-min">' + min + '°</span></div>';
+        html += '<div class="ckw-day-extra">';
+        if (pop != null) html += 'वर्षा ' + pop + '%';
+        html += '<span>सू.' + shortTime(days.sunrise[i]) + ' / अ.' + shortTime(days.sunset[i]) + '</span>';
+        html += '</div></div>';
+      });
+      html += '</div>';
+      html += '<p class="ckw-foot">पूर्वानुमान: Open-Meteo (निःशुल्क, बिना कुंजी) · इंद्रावती घाटी क्षेत्र के निर्देशांक पर आधारित · अद्यतन ' + istNow() + ' IST</p>';
+      body.innerHTML = html;
+      body.hidden = false;
+      status.hidden = true;
+    }
+    function showError() {
+      status.hidden = true;
+      body.hidden = false;
+      body.innerHTML = '<div class="ckw-error"><strong>मौसम सेवा अभी उपलब्ध नहीं है।</strong><span>कुछ देर बाद दोबारा देखें, या योजना के लिए ध्यान रखें—बस्तर प्रशासन जुलाई–अक्टूबर के मानसूनी प्रवाह को सबसे शक्तिशाली बताता है; तेज़ बारिश में रास्ते व किनारे फिसलन भरे हो सकते हैं।</span></div>';
+    }
+    async function live() {
+      try {
+        const q = new URLSearchParams(PARAMS).toString();
+        const res = await fetch(API + '?' + q, { signal: AbortSignal.timeout(8000) });
+        if (!res.ok) throw new Error('http');
+        render(await res.json());
+      } catch {
+        if (!ckwInitial) showError(); // पहले से स्नैपशॉट हो तो उसे ही दिखाते हैं
+      }
+    }
+    if (ckwInitial) { render(ckwInitial); live(); } else { live(); }
+  })();
+</script>

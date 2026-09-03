@@ -15,7 +15,9 @@
     "preview": "astro preview",
     "deploy": "pnpm build && wrangler deploy",
     "audit:source": "node scripts/audit-source.mjs",
-    "audit:language": "node scripts/audit-language.mjs"
+    "audit:language": "node scripts/audit-language.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "pwa:icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
@@ -25,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
+    "sharp": "^0.34.3",
     "typescript": "6.0.3",
     "wrangler": "4.128.0"
   }

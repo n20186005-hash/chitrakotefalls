@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
-const { title, description, jsonLd } = Astro.props;
+const { title, description, jsonLd, robots = 'index,follow,max-image-preview:large' } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).href : undefined;
 ---
@@ -12,7 +12,7 @@ const ogImage = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="robots" content={robots} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="hi_IN" />
   <meta property="og:title" content={title} />
@@ -20,6 +20,17 @@ const ogImage = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).
   {canonical && <link rel="canonical" href={canonical} />}
   {canonical && <meta property="og:url" content={canonical} />}
   {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta property="og:image:alt" content="चित्रकोट जलप्रपात – इंद्रावती नदी, तीरथा, जगदलपुर (बस्तर, छत्तीसगढ़)" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {canonical && <meta name="twitter:title" content={title} />}
+  {canonical && <meta name="twitter:description" content={description} />}
+  {ogImage && <meta name="twitter:image" content={ogImage} />}
+  <meta name="theme-color" content="#0c3934" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="चित्रकोट जलप्रपात" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
@@ -34,5 +45,14 @@ const ogImage = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).
     })();
   </script>
 </head>
-<body><slot /><Footer /></body>
+<body>
+  <slot /><Footer />
+  <script is:inline>
+    (() => {
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+      }
+    })();
+  </script>
+</body>
 </html>

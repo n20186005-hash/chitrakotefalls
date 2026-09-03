@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// डोमेन तय होने पर केवल इसी एक मान को भरें, जैसे: 'https://your-domain.in'
-const site = '';
+// सार्वजनिक डोमेन केवल यहीं तय होता है (साइटमैप/canonical/og सब इसी पर निर्भर)
+const site = 'https://chitrakotefalls.com';
 
 export default defineConfig({
   site: site || undefined,
