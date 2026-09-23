@@ -1,11 +1,11 @@
 ---
-// चित्रकोट जलप्रपात — लाइव मौसम (Open-Meteo, बिना कुंजी)
-// सर्वर साइड (build समय) स्नैपशॉट लाकर initial HTML के लिए JSON में भेजा जाता है;
-// पृष्ठ खुलते ही छोटा client script ताज़ा पूर्वानुमान खींचकर "रियल-टाइम" बना देता है।
+// चित्रकोट जलप्रपाट — लाइव मौसम
+// बिल्ड समय पर सर्वर-साइड स्नैपशॉट लिया जाता है (initial HTML के लिए);
+// पृष्ठ खुलने पर client /api/weather (Worker, सर्वर-साइड + कैश) से ताज़ा पूर्वानुमान खींचता है।
 const LAT = 19.205998;
 const LON = 81.696201;
 const TZ = 'Asia%2FKolkata';
-const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=${TZ}&forecast_days=5`;
+const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&timezone=${TZ}&forecast_days=7`;
 
 let ckwInitial = null;
 try {
@@ -19,9 +19,9 @@ try {
   <div class="container">
     <div class="weather-head">
       <div>
-        <p class="eyebrow">लाइव मौसम · Open-Meteo</p>
+        <p class="eyebrow">लाइव मौसम</p>
         <h2 class="section-title" id="weather-heading">जाने से पहले मौसम देखें</h2>
-        <p class="lead">चित्रकोट (19.206° N, 81.696° E) के लिए निःशुल्क Open-Meteo पूर्वानुमान—अभी का तापमान और अगले 5 दिन। भारी वर्षा में सड़क, किनारों और नौका-व्यवस्था पर असर पड़ सकता है; मौसम को यात्रा-योजना का हिस्सा बनाएँ।</p>
+        <p class="lead">चित्रकोट (19.206° N, 81.696° E) के लिए अभी का तापमान और अगले 5 दिन का पूर्वानुमान। भारी वर्षा में सड़क, किनारों और नौका-व्यवस्था पर असर पड़ सकता है; मौसम को यात्रा-योजना का हिस्सा बनाएँ।</p>
       </div>
       <p class="weather-note">झरने का रूप मौसम पर निर्भर करता है। जुलाई–अक्टूबर में भारी बारिश = भव्य, चौड़ा प्रवाह; सूखे मौसम में धाराएँ पतली।</p>
     </div>
@@ -45,12 +45,11 @@ try {
   (() => {
     const status = document.getElementById('ckw-status');
     const body = document.getElementById('ckw-body');
-    const API = 'https://api.open-meteo.com/v1/forecast';
     const PARAMS = {
       latitude: 19.205998, longitude: 81.696201,
-      current: 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day',
-      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset',
-      timezone: 'Asia/Kolkata', forecast_days: 5
+      current: 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day,uv_index',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max',
+      timezone: 'Asia/Kolkata', forecast_days: 7
     };
     // WMO मौसम-कोड → [इमोजी, हिंदी विवरण]
     const WMO = {
@@ -73,16 +72,149 @@ try {
     const shortTime = (iso) => (iso || '').length >= 16 ? iso.slice(11, 16) : '';
     const istNow = () => new Intl.DateTimeFormat('hi-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata', hour12: false }).format(new Date());
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    // हवा (किमी/घं) → बीफ़ोर्ट श्रेणी
+    function beaufort(kmh) {
+      if (kmh < 1) return 0; if (kmh < 6) return 1; if (kmh < 12) return 2;
+      if (kmh < 20) return 3; if (kmh < 29) return 4; if (kmh < 39) return 5;
+      if (kmh < 50) return 6; if (kmh < 62) return 7; if (kmh < 75) return 8;
+      if (kmh < 89) return 9; if (kmh < 103) return 10; return 11;
+    }
+    function windWord(bf) {
+      if (bf <= 1) return 'शांत'; if (bf <= 3) return 'धीमी'; if (bf <= 4) return 'हल्की';
+      if (bf <= 6) return 'तेज़'; return 'बहुत तेज़';
+    }
+    function uvWord(u) {
+      if (u == null) return ''; if (u < 3) return 'कम'; if (u < 6) return 'मध्यम';
+      if (u < 8) return 'अधिक'; if (u < 11) return 'बहुत अधिक'; return 'ख़तरनाक';
+    }
+    const SET = {
+      thunder: [95, 96, 99], heavyRain: [65, 82],
+      lightRain: [51, 53, 55, 56, 57, 61, 63, 66, 67, 80, 81],
+      fog: [45, 48], clear: [0, 1], cloudy: [2, 3]
+    };
+    const has = (set, v) => v != null && set.indexOf(v) !== -1;
+    const dedupe = (a) => a.filter((x, i) => a.indexOf(x) === i);
+    // मौसम डेटा → व्यावहारिक, वर्गीकृत सलाह (केवल लागू मदें; नदी/झरना परिदृश्य के अनुरूप)
+    function buildAdvice(d) {
+      const c = d.current || {};
+      const days = d.daily || {};
+      const curCode = c.weather_code;
+      const todayCode = (days.weather_code || [])[0];
+      const maxTemp = (days.temperature_2m_max || [])[0];
+      const minTemp = (days.temperature_2m_min || [])[0];
+      const popToday = (days.precipitation_probability_max || [])[0];
+      const uvToday = (days.uv_index_max || [])[0];
+      const wind = c.wind_speed_10m == null ? 0 : c.wind_speed_10m;
+      const bf = beaufort(wind);
+      const code0 = todayCode != null ? todayCode : curCode;
+      const isClear = has(SET.clear, code0);
+      const isCloudy = has(SET.cloudy, code0);
+      const isFog = has(SET.fog, code0) || has(SET.fog, curCode);
+      const isThunder = has(SET.thunder, todayCode) || has(SET.thunder, curCode);
+      const isHeavyRain = has(SET.heavyRain, todayCode);
+      const isLightRain = has(SET.lightRain, todayCode);
+      const isRain = isLightRain || isHeavyRain || (todayCode >= 51 && todayCode <= 67) || (todayCode >= 80 && todayCode <= 82);
 
+      const outfit = [], plan = [], items = [];
+      let alert = null;
+
+      // ⚠️ जोखिम (प्राथमिक, लाल) — केवल वास्तविक कठिन परिस्थिति पर
+      if (isThunder) {
+        alert = 'आंधी-तूफ़ान (बिजली) — नदी में न उतरें, पेड़ के नीचे न छिपें; जल-गतिविधियाँ बंद रहेंगी।';
+      } else if (isHeavyRain) {
+        alert = 'तेज़ बारिश — झरने का जलस्तर बढ़ सकता है; नौका-विहार बंद व फिसलन वाले किनारे से दूर रहें।';
+      } else if (bf >= 7) {
+        alert = 'बहुत तेज़ हवा — खुले किनारे, चट्टानों व झंडों से दूर रहें; जल-परियोजनाएँ प्रभावित।';
+      } else if (isRain && bf >= 6) {
+        alert = 'बारिश व तेज़ हवा — खुले किनारे व चट्टानों से दूर रहें; नौका प्रभावित हो सकती है।';
+      } else if (maxTemp != null && maxTemp >= 42) {
+        alert = 'अत्यधिक तापमान — दोपहर की बाहरी गतिविधियाँ सीमित करें और पानी पिएँ।';
+      }
+
+      // 🌂 वर्षा / वर्षा-संभावना
+      if (popToday != null && popToday >= 60) {
+        outfit.push('बारिश की संभावना अधिक है — छाता या रेनकोट साथ रखें।');
+        plan.push('अधिक बारिश में किनारे, नौका व खुले हिस्सों से दूरी बनाएँ।');
+        items.push('छाता', 'रेनकोट');
+      } else if (popToday != null && popToday >= 30) {
+        outfit.push('बादल/हल्की बूंदाबांदी के लिए छाता रखना समझदारी है।');
+        items.push('छाता');
+      }
+      if (isLightRain) {
+        outfit.push('हल्की बारिश — फिसलन के लिए पक्के जूते पहनें।');
+        plan.push('खुले स्थानों का अनुभव कमजोर रहेगा; छायादार बिंदुओं से दृश्य लें।');
+        items.push('मुड़ने वाला छाता');
+      }
+      if (isHeavyRain) {
+        plan.push('बाहरी गतिविधियाँ टालें; किनारे से दूर रहें।');
+        outfit.push('लंबा छाता न लें (हवा में उलट सकता है) — रेनकोट बेहतर।');
+        items.push('रेनकोट');
+      }
+      if (isThunder) {
+        plan.push('जल-गतिविधियाँ व किनारे सुरक्षित नहीं; ऊँची व सूखी जगह रहें।');
+      }
+
+      // 🌞 गर्मी व यूवी
+      if (maxTemp != null && maxTemp >= 35) {
+        outfit.push('तापमान ऊँचा — हल्के, साँस लेने वाले कपड़े पहनें।');
+        plan.push('दोपहर (12–3 बजे) की धूप टालें और छाया रखें।');
+        items.push('पानी', 'टोपी', 'सनस्क्रीन');
+      } else if (maxTemp != null && maxTemp >= 32) {
+        plan.push('दोपहर की गर्मी से बचें; छायादार समय चुनें।');
+        items.push('पानी');
+      }
+      if (uvToday != null && uvToday >= 5) {
+        items.push('सनस्क्रीन', 'धूप-चश्मा', 'टोपी');
+        outfit.push('यूवी अधिक — त्वचा की सुरक्षा ज़रूरी।');
+      }
+
+      // ❄️ ठंड व तापांतर
+      if (maxTemp != null && minTemp != null && (maxTemp - minTemp) > 8) {
+        outfit.push('दिन-रात का तापांतर बड़ा — एक जैकेट/स्वेटर रखें।');
+      }
+      if (maxTemp != null && maxTemp <= 10) {
+        outfit.push('ठंड अधिक — गर्म जैकेट व स्कार्फ रखें।');
+        items.push('गर्म जैकेट', 'स्कार्फ');
+      }
+
+      // 💨 हवा
+      if (bf >= 5 && bf <= 6) {
+        outfit.push('हवा तेज़ — टोपी उड़ सकती है; ढीली पोशाक न पहनें।');
+        plan.push('नौका-विहार प्रभावित हो सकता है।');
+      }
+
+      // ☁️ साफ़ / बादल
+      if (isClear) {
+        plan.push('मौसम साफ़ — बाहरी दृश्य व सूर्योदय/सूर्यास्त उत्तम।');
+        items.push('सनस्क्रीन');
+      }
+      if (isCloudy) {
+        plan.push('रोशनी नरम — फोटो व लंबी बाहरी सैर के लिए बढ़िया।');
+      }
+      if (isFog) {
+        plan.push('कोहरे में दूर के दृश्य कम दिखेंगे।');
+        items.push('मास्क');
+      }
+
+      if (!alert && outfit.length === 0 && plan.length === 0 && items.length === 0) {
+        plan.push('मौसम शांत लग रहा है — सामान्य यात्रा के लिए तैयार रहें।');
+      }
+      return { alert, outfit, plan, items: dedupe(items) };
+    }
     function render(d) {
       if (!d || !d.current || !d.daily) { showError(); return; }
       const c = d.current;
       const [cIcon, cText] = wmo(c.weather_code);
       const days = d.daily;
+      const wind = c.wind_speed_10m == null ? 0 : c.wind_speed_10m;
+      const bf = beaufort(wind);
+      const popToday = (days.precipitation_probability_max || [])[0];
+      const uvToday = (days.uv_index_max || [])[0];
       const stats = [
-        ['नमी', c.relative_humidity_2m != null ? Math.round(c.relative_humidity_2m) + '%' : '—'],
-        ['हवा', c.wind_speed_10m != null ? Math.round(c.wind_speed_10m) + ' किमी/घं' : '—'],
-        ['वर्षा', c.precipitation != null ? (Math.round(c.precipitation * 10) / 10) + ' मिमी' : '—']
+        ['हवा', Math.round(wind) + ' किमी/घं · ' + windWord(bf)],
+        ['आज वर्षा', popToday != null ? popToday + '%' : '—'],
+        ['यूवी', uvToday != null ? uvToday + ' ' + uvWord(uvToday) : '—'],
+        ['नमी', c.relative_humidity_2m != null ? Math.round(c.relative_humidity_2m) + '%' : '—']
       ];
       let html = '<div class="ckw-current">';
       html += '<div class="ckw-main">';
@@ -93,6 +225,26 @@ try {
       html += '<dl class="ckw-stats">';
       stats.forEach(([k, v]) => { html += '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'; });
       html += '</dl></div>';
+      const a = buildAdvice(d);
+      html += '<div class="ckw-advice">';
+      if (a.alert) html += '<div class="ckw-alert">⚠️ ' + esc(a.alert) + '</div>';
+      html += '<div class="ckw-groups">';
+      if (a.outfit.length) {
+        html += '<div class="ckw-group"><h4>✅ यात्रा-पहनावा</h4><ul>';
+        a.outfit.forEach((t) => { html += '<li>' + esc(t) + '</li>'; });
+        html += '</ul></div>';
+      }
+      if (a.plan.length) {
+        html += '<div class="ckw-group"><h4>✅ घूमने की योजना</h4><ul>';
+        a.plan.forEach((t) => { html += '<li>' + esc(t) + '</li>'; });
+        html += '</ul></div>';
+      }
+      if (a.items.length) {
+        html += '<div class="ckw-group"><h4>🎒 साथ रखें</h4><div class="ckw-chips">';
+        a.items.forEach((t) => { html += '<span class="ckw-chip">' + esc(t) + '</span>'; });
+        html += '</div></div>';
+      }
+      html += '</div></div>';
       html += '<div class="ckw-days">';
       (days.time || []).forEach((iso, i) => {
         const code = (days.weather_code || [])[i];
@@ -100,17 +252,19 @@ try {
         const max = days.temperature_2m_max ? Math.round(days.temperature_2m_max[i]) : '—';
         const min = days.temperature_2m_min ? Math.round(days.temperature_2m_min[i]) : '—';
         const pop = days.precipitation_probability_max != null ? days.precipitation_probability_max[i] : null;
+        const duv = days.uv_index_max != null ? days.uv_index_max[i] : null;
         html += '<div class="ckw-day">';
         html += '<div class="ckw-day-head"><span class="ckw-day-name">' + esc(dayName(iso)) + '</span><span class="ckw-day-icon" aria-hidden="true">' + dIcon + '</span></div>';
         html += '<div class="ckw-day-cond">' + esc(dText) + '</div>';
         html += '<div class="ckw-day-temps"><b>' + max + '°</b><span class="ckw-min">' + min + '°</span></div>';
         html += '<div class="ckw-day-extra">';
         if (pop != null) html += 'वर्षा ' + pop + '%';
+        if (duv != null) html += '<span>यूवी ' + duv + '</span>';
         html += '<span>सू.' + shortTime(days.sunrise[i]) + ' / अ.' + shortTime(days.sunset[i]) + '</span>';
         html += '</div></div>';
       });
       html += '</div>';
-      html += '<p class="ckw-foot">पूर्वानुमान: Open-Meteo (निःशुल्क, बिना कुंजी) · इंद्रावती घाटी क्षेत्र के निर्देशांक पर आधारित · अद्यतन ' + istNow() + ' IST</p>';
+      html += '<p class="ckw-foot">पूर्वानुमान इंद्रावती घाटी क्षेत्र के निर्देशांक पर आधारित · अद्यतन ' + istNow() + ' IST</p>';
       body.innerHTML = html;
       body.hidden = false;
       status.hidden = true;
@@ -123,7 +277,7 @@ try {
     async function live() {
       try {
         const q = new URLSearchParams(PARAMS).toString();
-        const res = await fetch(API + '?' + q, { signal: AbortSignal.timeout(8000) });
+        const res = await fetch('/api/weather?' + q, { signal: AbortSignal.timeout(8000) });
         if (!res.ok) throw new Error('http');
         render(await res.json());
       } catch {

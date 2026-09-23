@@ -6,6 +6,10 @@ import FacilitiesSection from '../components/FacilitiesSection.astro';
 import HistorySection from '../components/HistorySection.astro';
 import CultureSection from '../components/CultureSection.astro';
 import StoriesSection from '../components/StoriesSection.astro';
+import TransportSection from '../components/TransportSection.astro';
+import SeasonalStrategy from '../components/SeasonalStrategy.astro';
+import Itineraries from '../components/Itineraries.astro';
+import VisitorResponsibility from '../components/VisitorResponsibility.astro';
 
 const pageUrl = Astro.site ? new URL('/', Astro.site).href : undefined;
 const imageUrl = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).href : undefined;
@@ -13,7 +17,7 @@ const attraction = {
   '@type': 'TouristAttraction',
   '@id': pageUrl ? `${pageUrl}#attraction` : '#attraction',
   name: 'चित्रकोट जलप्रपात',
-  alternateName: ['Chitrakote Waterfalls', 'Chitrakot Waterfall', 'Chitrakoot Falls'],
+  alternateName: ['Chitrakote Waterfalls', 'Chitrakote Falls', 'Chitrakot Waterfall', 'Chitrakoot Falls', 'Chitrakote Waterfalls, Jagdalpur'],
   description: 'छत्तीसगढ़ के बस्तर जिले में इंद्रावती नदी पर स्थित घोड़े की नाल जैसे फैलाव वाला प्रसिद्ध चित्रकोट जलप्रपात।',
   ...(pageUrl ? { url: pageUrl } : {}),
   ...(imageUrl ? { image: imageUrl } : {}),
@@ -36,7 +40,7 @@ const attraction = {
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '4.6',
-    reviewCount: '24063',
+    reviewCount: '24120',
     bestRating: '5'
   },
   sameAs: [
@@ -133,18 +137,18 @@ const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774
 ---
 <BaseLayout
   title="चित्रकोट जलप्रपात (Chitrakote Waterfalls), जगदलपुर – यात्रा मार्गदर्शिका"
-  description="चित्रकोट जलप्रपात (Chitrakote Waterfalls) – जगदलपुर के निकट, बस्तर ज़िले (छत्तीसगढ़) में इंद्रावती नदी पर स्थित प्रसिद्ध झरना। यात्रा, इतिहास, लाइव मौसम, सुविधाएँ, नक्शा और आसपास के स्थल – आधिकारिक स्रोतों के साथ।"
+  description="चित्रकोट जलप्रपात (Chitrakote Waterfalls) – जगदलपुर से लगभग 38 किमी, बस्तर (छत्तीसगढ़) में इंद्रावती नदी पर। दूरी, मार्ग, समय, टिकट, मानसून का सबसे अच्छा सीज़न (जुलाई–अक्टूबर), लाइव मौसम, नक्शा व आसपास के स्थल – आधिकारिक स्रोतों के साथ।"
   jsonLd={jsonLd}
 >
   <Header />
   <main>
     <section class="hero" aria-labelledby="मुख्य-शीर्षक">
-      <img class="hero-media" src="/images/chitrakote-hero.jpg" alt="इंद्रावती नदी पर फैला चित्रकोट जलप्रपात" width="1920" height="1080" fetchpriority="high" />
+      <img class="hero-media" src="/images/chitrakote-hero.jpg" alt="चित्रकोट जलप्रपात (Chitrakote Waterfalls), जगदलपुर, छत्तीसगढ़ – मुख्य दृश्य" width="1920" height="1080" fetchpriority="high" />
       <div class="container hero-content">
         <div class="hero-kicker">
           <span>बस्तर · छत्तीसगढ़</span>
           <span>इंद्रावती नदी</span>
-          <span>रेटिंग 4.6 · 24,063 समीक्षाएँ</span>
+          <span>रेटिंग 4.6 · 24,120 समीक्षाएँ</span>
         </div>
         <h1 id="मुख्य-शीर्षक">चित्रकोट<br />जलप्रपात</h1>
         <p class="hero-sub">घोड़े की नाल जैसी चौड़ी चट्टानी धार पर फैलती इंद्रावती—मानसून में गर्जता जल, धुंध और बस्तर का हरा परिदृश्य एक ही दृश्य में।</p>
@@ -253,31 +257,7 @@ const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774
       </div>
     </section>
 
-    <section class="section" id="पहुंच">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">विस्तृत यातायात</p>
-          <h2 class="section-title">जगदलपुर को आधार बनाना सबसे सरल है</h2>
-          <p class="lead">आधिकारिक स्रोत चित्रकोट को जगदलपुर से लगभग 38–40 किमी बताते हैं। अंतिम चरण सड़क से तय होता है; मौसम और स्थानीय यातायात के अनुसार समय बदलता है।</p>
-          <div class="route-list">
-            <div class="route"><strong>सड़क से</strong><div>जगदलपुर से टैक्सी/निजी वाहन द्वारा तीरथा की ओर जाएँ। बस्तर जिला प्रशासन NH 30 को जगदलपुर की प्रमुख सड़क कड़ी बताता है।</div></div>
-            <div class="route"><strong>रेल से</strong><div>जगदलपुर रेलवे स्टेशन क्षेत्र का मुख्य रेल प्रवेश-बिंदु है। ट्रेन समय-सारिणी बदल सकती है, इसलिए यात्रा से पहले भारतीय रेल के वर्तमान समय की पुष्टि करें।</div></div>
-            <div class="route"><strong>हवाई मार्ग</strong><div>जगदलपुर में हवाई अड्डा है; उड़ान नेटवर्क सीमित/परिवर्तनशील हो सकता है। वैकल्पिक बड़े हवाई केंद्र के रूप में रायपुर से सड़क यात्रा की योजना बनाई जा सकती है।</div></div>
-            <div class="route"><strong>रायपुर से</strong><div>बस्तर जिला स्रोत जलप्रपात को रायपुर से लगभग 273 किमी बताता है; वास्तविक सड़क दूरी और समय चुने गए मार्ग पर निर्भर करेंगे।</div></div>
-          </div>
-        </div>
-        <div class="map-shell" aria-label="चित्रकोट जलप्रपात Google मानचित्र">
-          <iframe src={mapSrc} width="600" height="520" style="border:0" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Google Maps पर चित्रकोट जलप्रपात"></iframe>
-        </div>
-        <div class="map-sources">
-          <p class="map-caption">आधिकारिक राज्य/ज़िला स्रोत:</p>
-          <div class="source-links">
-            <a href="https://www.tourism.cgstate.gov.in/destinations/Bastar/Chitrakote" target="_blank" rel="noopener noreferrer">छत्तीसगढ़ राज्य पर्यटन मंडल – चित्रकोट ↗</a>
-            <a href="https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/" target="_blank" rel="noopener noreferrer">बस्तर जिला प्रशासन – चित्रकोट ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <TransportSection />
 
     <section class="section dark" aria-labelledby="भोजन-शीर्षक">
       <div class="container">
@@ -297,6 +277,9 @@ const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774
     <HistorySection />
     <CultureSection />
     <StoriesSection />
+    <SeasonalStrategy />
+    <Itineraries />
+    <VisitorResponsibility />
 
     <section class="section" id="आसपास">
       <div class="container">
