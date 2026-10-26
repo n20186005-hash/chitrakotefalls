@@ -1,89 +1,24 @@
-// चित्रकोट जलप्रपात — Cloudflare Worker
-// मौसम डेटा को सर्वर साइड (Worker) पर प्राप्त करता है और Cache API से ~10 मिनट तक कैश करता है।
-// फ्रंटएंड केवल /api/weather से JSON पाता है; उपयोगकर्ता को केवल मौसम की जानकारी दिखती है।
-
-interface Env {
-  ASSETS: { fetch: (request: Request) => Promise<Response> };
+import {weatherUrl,validateWeather,LAT,LON,TTL,DEADLINE} from './lib/weather.js';
+interface Env {ASSETS:{fetch:(r:Request)=>Promise<Response>}}
+interface Context {waitUntil:(p:Promise<unknown>)=>void}
+const errors=new Set(['/404','/404/','/404.html']);
+async function errorPage(request:Request,env:Env){const url=new URL(request.url);let path='/404',response:Response|undefined;for(let i=0;i<3;i++){response=await env.ASSETS.fetch(new Request(new URL(path,url.origin)));if(![301,302,307,308].includes(response.status))break;const next=new URL(response.headers.get('location')||path,url.origin);if(next.origin!==url.origin||!errors.has(next.pathname))break;path=next.pathname+next.search;}const headers=new Headers(response?.headers);headers.delete('location');headers.delete('content-length');headers.delete('content-encoding');headers.set('x-robots-tag','noindex');headers.set('cache-control','no-store');headers.set('content-type','text/html; charset=utf-8');const body=response&&!([301,302,307,308].includes(response.status))?await response.text():'';return new Response(request.method==='HEAD'?null:body||'<!doctype html><title>404</title><h1>पृष्ठ नहीं मिला</h1><a href="/">चित्रकोट मार्गदर्शिका</a>',{status:404,headers});}
+function json(d:unknown,status=200,headers:Record<string,string>={}){return new Response(JSON.stringify(d),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers}});}
+async function weather(request:Request,ctx:Context){
+ const u=new URL(request.url);
+ if(!['GET','HEAD'].includes(request.method))return json({error:'method_not_allowed'},405,{allow:'GET, HEAD'});
+ if(u.searchParams.has('latitude')!==u.searchParams.has('longitude'))return json({error:'unsupported_location'},400);
+ for(const key of u.searchParams.keys())if(!['latitude','longitude','forecast_days'].includes(key)||u.searchParams.getAll(key).length!==1)return json({error:'unsupported_location'},400);
+ for(const [key,value]of [['latitude',LAT],['longitude',LON],['forecast_days',7]] as const)if(u.searchParams.has(key)&&(u.searchParams.get(key)===''||Number(u.searchParams.get(key))!==value))return json({error:'unsupported_location'},400);
+ const controller=new AbortController();let timer:ReturnType<typeof setTimeout>|undefined;
+ try{return await Promise.race([(async()=>{
+  const cache=(globalThis.caches as CacheStorage&{default?:Cache})?.default,key=new Request(weatherUrl);let hit:Response|undefined;
+  try{hit=await cache?.match(key);}catch{}
+  if(controller.signal.aborted)throw Error('Deadline');
+  if(hit)try{const at=Number(hit.headers.get('x-cached-at')),d=validateWeather(await hit.json()),age=Date.now()-at;if(!controller.signal.aborted&&Number.isFinite(at)&&at>0&&age>=0&&age<TTL)return json(d,200,{'cache-control':'public, max-age='+Math.max(0,Math.floor((TTL-age)/1000)),'x-cache':'HIT','x-cached-at':String(at)});}catch{}
+  if(controller.signal.aborted)throw Error('Deadline');
+  const response=await fetch(weatherUrl,{signal:controller.signal});if(!response.ok)throw Error('Provider HTTP');const d=validateWeather(await response.json());if(controller.signal.aborted)throw Error('Deadline');
+  const fresh=json(d,200,{'cache-control':'public, max-age=600','x-cache':'MISS','x-cached-at':String(Date.now())});if(cache)ctx.waitUntil(cache.put(key,fresh.clone()).catch(()=>{}));return fresh;
+ })(),new Promise<Response>(resolve=>{timer=setTimeout(()=>{controller.abort();resolve(json({error:'weather_unavailable'},502));},DEADLINE);})]);}catch{return json({error:'weather_unavailable'},502);}finally{clearTimeout(timer);}
 }
-
-// इंद्रावती घाटी, तीरथा (चित्रकोट जलप्रपात) के निर्देशांक
-const FALLBACK = { lat: 19.205998, lon: 81.696201 };
-const CACHE_TTL_MS = 10 * 60 * 1000;
-
-function buildApiUrl(lat: number, lon: number, days: number): string {
-  const params = new URLSearchParams({
-    latitude: String(lat),
-    longitude: String(lon),
-    current:
-      'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,is_day,uv_index',
-    daily:
-      'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max',
-    timezone: 'Asia/Kolkata',
-    forecast_days: String(days),
-  });
-  return `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
-}
-
-async function handleWeather(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-  const url = new URL(request.url);
-  const lat = Number(url.searchParams.get('latitude')) || FALLBACK.lat;
-  const lon = Number(url.searchParams.get('longitude')) || FALLBACK.lon;
-  const days = Math.min(Math.max(Number(url.searchParams.get('forecast_days')) || 7, 1), 7);
-  const apiUrl = buildApiUrl(lat, lon, days);
-  const cacheKey = new Request(apiUrl);
-  const cache = caches.default;
-
-  const cached = await cache.match(cacheKey);
-  if (cached) {
-    const stored = Number(cached.headers.get('x-cached-at') || '0');
-    if (Date.now() - stored < CACHE_TTL_MS) {
-      const hit = cached.clone();
-      hit.headers.set('x-cache', 'HIT');
-      return hit;
-    }
-  }
-
-  try {
-    const upstream = await fetch(apiUrl, { signal: AbortSignal.timeout(8000) });
-    if (upstream.ok) {
-      const body = await upstream.arrayBuffer();
-      const fresh = new Response(body, {
-        status: upstream.status,
-        headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=600' },
-      });
-      fresh.headers.set('x-cached-at', String(Date.now()));
-      fresh.headers.set('x-cache', 'MISS');
-      ctx.waitUntil(cache.put(cacheKey, fresh.clone()));
-      return fresh;
-    }
-  } catch {
-    // नेटवर्क विफल—नीचे स्टेल कैश या त्रुटि
-  }
-
-  if (cached) {
-    const stale = cached.clone();
-    stale.headers.set('x-cache', 'STALE');
-    return stale;
-  }
-  return new Response(JSON.stringify({ error: 'weather_unavailable' }), {
-    status: 503,
-    headers: { 'content-type': 'application/json' },
-  });
-}
-
-export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    const url = new URL(request.url);
-    // www → apex (301): GSC में www और बिना-www संस्करण के सिग्नल विभाजन से बचें
-    if (url.host.toLowerCase().startsWith('www.')) {
-      const target = new URL(request.url);
-      target.host = url.host.replace(/^www\./i, '');
-      return Response.redirect(target.toString(), 301);
-    }
-    if (url.pathname === '/api/weather') {
-      return handleWeather(request, env, ctx);
-    }
-    // अन्य सभी अनुरोध स्थिर संपत्तियों (dist) को भेजे जाते हैं
-    return env.ASSETS.fetch(request);
-  },
-};
+export default {async fetch(request:Request,env:Env,ctx:Context){const u=new URL(request.url);if(u.hostname==='www.chitrakotefalls.com'||(u.hostname==='chitrakotefalls.com'&&u.protocol==='http:')){u.protocol='https:';u.hostname='chitrakotefalls.com';return new Response(null,{status:308,headers:{location:u.href}});}let response:Response;if(u.pathname==='/api/weather')response=await weather(request,ctx);else if(errors.has(u.pathname))response=await errorPage(request,env);else{response=await env.ASSETS.fetch(request);if(response.status===404)response=await errorPage(request,env);}return request.method==='HEAD'?new Response(null,{status:response.status,headers:response.headers}):response;}};

@@ -21,7 +21,6 @@ const attraction = {
   description: 'छत्तीसगढ़ के बस्तर जिले में इंद्रावती नदी पर स्थित घोड़े की नाल जैसे फैलाव वाला प्रसिद्ध चित्रकोट जलप्रपात।',
   ...(pageUrl ? { url: pageUrl } : {}),
   ...(imageUrl ? { image: imageUrl } : {}),
-  isAccessibleForFree: true,
   hasMap: 'https://maps.app.goo.gl/PDDbQtrpE98KXfyX8',
   address: {
     '@type': 'PostalAddress',
@@ -33,20 +32,13 @@ const attraction = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 19.205998282025526,
-    longitude: 81.6962011270741
-  },
-  openingHours: 'Mo-Su 08:00-18:00',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.6',
-    reviewCount: '24120',
-    bestRating: '5'
+    latitude: 19.2071733,
+    longitude: 81.7000604
   },
   sameAs: [
     'https://maps.app.goo.gl/PDDbQtrpE98KXfyX8',
     'https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/',
-    'https://www.tourism.cgstate.gov.in/destinations/Bastar/Chitrakote',
+    'https://tourism.cgstate.gov.in/destinations/Bastar/Chitrakote',
     'https://www.incredibleindia.gov.in/en/chhattisgarh/jagdalpur/chitrakote-waterfalls'
   ]
 };
@@ -70,22 +62,21 @@ const webpage = {
   '@type': 'WebPage',
   '@id': pageUrl ? `${pageUrl}#webpage` : '#webpage',
   ...(pageUrl ? { url: pageUrl } : {}),
-  name: 'चित्रकोट जलप्रपात (Chitrakote Waterfalls), जगदलपुर – यात्रा मार्गदर्शिका',
+  name: 'चित्रकोट जलप्रपात: कहाँ है, जगदलपुर से दूरी, समय और यात्रा',
   isPartOf: { '@id': website['@id'] },
   about: { '@id': attraction['@id'] },
   inLanguage: 'hi-IN',
-  datePublished: '2026-09-03',
-  dateModified: '2026-09-03'
+  dateModified: '2026-10-25'
 };
 
 const faqs = [
   {
     q: 'चित्रकोट जलप्रपात कहाँ स्थित है?',
-    a: 'चित्रकोट जलप्रपात भारत के छत्तीसगढ़ राज्य, बस्तर ज़िले में जगदलपुर शहर के निकट तीरथा गाँव के पास इंद्रावती नदी पर स्थित है। गूगल सूची में पता: 6M4X+2X8, Tiratha, Chhattisgarh 494010; निर्देशांक 19.205998, 81.696201।'
+    a: 'चित्रकोट जलप्रपात भारत के छत्तीसगढ़ राज्य, बस्तर ज़िले में जगदलपुर शहर के निकट तीरथा गाँव के पास इंद्रावती नदी पर स्थित है। गूगल सूची में पता: 6M4X+2X8, Tiratha, Chhattisgarh 494010; निर्देशांक 19.2071733, 81.7000604।'
   },
   {
-    q: 'क्या चित्रकोट जलप्रपात देखना निःशुल्क है?',
-    a: 'जलप्रपात एक प्राकृतिक सार्वजनिक स्थल है और मुख्य दृश्य के लिए कोई स्थायी आधिकारिक प्रवेश-टिकट दर प्रकाशित नहीं मिली। पार्किंग, नौका या स्थानीय सुविधाओं के शुल्क मौसम और भीड़ के अनुसार बदल सकते हैं।'
+    q: 'क्या यह मध्य प्रदेश का चित्रकूट है?',
+    a: 'नहीं। इस मार्गदर्शिका का चित्रकोट इंद्रावती नदी पर तीरथा, बस्तर, छत्तीसगढ़ में है। समान नाम वाले अन्य गंतव्यों से भ्रम न हो, इसलिए पता और मानचित्र बिंदु जाँचें।'
   },
   {
     q: 'चित्रकोट जलप्रपात देखने का सबसे अच्छा समय कब है?',
@@ -117,7 +108,7 @@ const faqs = [
   },
   {
     q: 'मानसून में झरने का पानी रंगीन क्यों दिखता है?',
-    a: 'बस्तर प्रशासन के विवरण के अनुसार बारिश के दिनों में ऊपरी क्षेत्रों से बहकर आती लौह-युक्त (लैटेराइट) मिट्टी के महीन कणों की वजह से पानी लाल-भूरा दिखता है; कम प्रवाह वाले शुष्क मौसम में पानी साफ़ और चाँदनी रात में लगभग सफ़ेद दिखता है।'
+    a: 'बस्तर प्रशासन के पुराने विवरण के अनुसार बारिश के दिनों में बदलती परिस्थितियों में पानी लाल-भूरा दिखता है; कम प्रवाह वाले शुष्क मौसम में पानी साफ़ और चाँदनी रात में लगभग सफ़ेद दिखता है।'
   }
 ];
 const faqSchema = {
@@ -133,22 +124,21 @@ const jsonLd = {
   '@graph': [organization, website, webpage, attraction, faqSchema]
 };
 
-const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774275605!2d81.6962011270741!3d19.205998282025526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a30255b1365a9b5%3A0x793b25c14a696017!2sChitrakote%20Waterfalls!5e1!3m2!1shi!2sin!4v1788406868188!5m2!1shi!2sin';
 ---
 <BaseLayout
-  title="चित्रकोट जलप्रपात (Chitrakote Waterfalls), जगदलपुर – यात्रा मार्गदर्शिका"
+  title="चित्रकोट जलप्रपात: कहाँ है, जगदलपुर से दूरी, समय और यात्रा"
   description="चित्रकोट जलप्रपात (Chitrakote Waterfalls) – जगदलपुर से लगभग 38 किमी, बस्तर (छत्तीसगढ़) में इंद्रावती नदी पर। दूरी, मार्ग, समय, टिकट, मानसून का सबसे अच्छा सीज़न (जुलाई–अक्टूबर), लाइव मौसम, नक्शा व आसपास के स्थल – आधिकारिक स्रोतों के साथ।"
   jsonLd={jsonLd}
 >
   <Header />
   <main>
     <section class="hero" aria-labelledby="मुख्य-शीर्षक">
-      <img class="hero-media" src="/images/chitrakote-hero.jpg" alt="चित्रकोट जलप्रपात (Chitrakote Waterfalls), जगदलपुर, छत्तीसगढ़ – मुख्य दृश्य" width="1920" height="1080" fetchpriority="high" />
+      <img class="hero-media" src="/images/chitrakote-hero.jpg" alt="चित्रकोट जलप्रपात की अभिलेखीय तस्वीर" width="1920" height="1080" fetchpriority="high" />
       <div class="container hero-content">
         <div class="hero-kicker">
-          <span>बस्तर · छत्तीसगढ़</span>
+          <span>बस्तर · छत्तीसगढ़ · मध्य प्रदेश का चित्रकूट नहीं</span>
           <span>इंद्रावती नदी</span>
-          <span>रेटिंग 4.6 · 24,120 समीक्षाएँ</span>
+          <span>Google Maps 4.6 / 5 · 24,254 मूल्यांकन · 25 अक्टूबर 2026</span>
         </div>
         <h1 id="मुख्य-शीर्षक">चित्रकोट<br />जलप्रपात</h1>
         <p class="hero-sub">घोड़े की नाल जैसी चौड़ी चट्टानी धार पर फैलती इंद्रावती—मानसून में गर्जता जल, धुंध और बस्तर का हरा परिदृश्य एक ही दृश्य में।</p>
@@ -168,6 +158,7 @@ const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774
       </div>
     </section>
 
+    <p class="container photo-credit">अभिलेखीय फोटो (2013): <a href="https://commons.wikimedia.org/wiki/File:Chitrakote_waterfall.jpg">Ankit 8466</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · आकार/संपीड़न व प्रदर्शन में क्रॉप</p>
     <section class="section" id="यात्रा">
       <div class="container intro-grid">
         <div>
@@ -180,8 +171,8 @@ const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774
           <div class="quote-strip">यदि आप पहली बार आ रहे हैं, तो केवल “झरना देखना” नहीं—जगदलपुर से आने-जाने, प्रकाश, बारिश और नदी के बदलते स्तर को भी यात्रा का हिस्सा मानें।</div>
         </div>
         <div class="photo-stack" aria-label="चित्रकोट जलप्रपात की वास्तविक तस्वीरें">
-          <img class="main-photo" src="/images/chitrakote-forest.jpg" alt="पेड़ों के बीच से दिखाई देता चित्रकोट जलप्रपात" loading="lazy" width="1600" height="2133" />
-          <img class="small-photo" src="/images/chitrakote-cliff.jpg" alt="चित्रकोट जलप्रपात की चट्टानी कगार" loading="lazy" width="1000" height="563" />
+          <img class="main-photo" src="/images/chitrakote-forest.jpg" alt="चित्रकोट जलप्रपात की अभिलेखीय तस्वीर" loading="lazy" width="1600" height="2133" />
+          <img class="small-photo" src="/images/chitrakote-cliff.jpg" alt="चित्रकोट जलप्रपात की अभिलेखीय तस्वीर" loading="lazy" width="1000" height="563" />
         </div>
       </div>
     </section>
@@ -209,7 +200,7 @@ const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774
           <article class="card">
             <div class="icon">🅿️</div>
             <h3>पार्किंग</h3>
-            <p>दर्शक क्षेत्र के पास वाहन खड़े करने की व्यवस्था सामान्यतः उपलब्ध रहती है। शुल्क, क्षमता और प्रवेश व्यवस्था मौसम/भीड़ के अनुसार बदल सकती है।</p>
+            <p>पार्किंग की अनुमति, क्षमता और शुल्क स्थानीय संकेतों से जाँचें। हम उपलब्ध स्थान या प्रवेश व्यवस्था की गारंटी नहीं देते।</p>
           </article>
           <article class="card">
             <div class="icon">🌤️</div>
@@ -225,33 +216,34 @@ const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774
       </div>
     </section>
 
+    <div class="container notice" style="display:block">Google Maps की 25 अक्टूबर 2026 की सूची: सोमवार–रविवार 08:00–18:00। यह तीसरे पक्ष का विवरण है, खुलने की लाइव गारंटी या नौका/अन्य सुविधा का समय नहीं। वर्तमान प्रवेश और स्थानीय प्रतिबंध पहले जाँचें।</div>
     <Weather />
 
     <section class="section" aria-labelledby="गैलरी-शीर्षक">
       <div class="container">
-        <p class="eyebrow">वास्तविक दृश्य</p>
+        <p class="eyebrow">अभिलेखीय तस्वीरें</p>
         <h2 class="section-title" id="गैलरी-शीर्षक">ऋतु बदलते ही जलप्रपात का चरित्र बदलता है</h2>
-        <p class="lead">तस्वीरें स्थानीय रूप से पैकेज की गई हैं; स्रोत और लाइसेंस का विवरण परियोजना में <code>PHOTO-CREDITS.md</code> में दिया गया है।</p>
+        <p class="lead">अलग वर्षों की तस्वीरें वर्तमान प्रवाह, पहुँच या नौका संचालन की पुष्टि नहीं करतीं। हर चित्र का स्रोत और लाइसेंस नीचे तथा <a href="/CREDITS.txt">चित्र श्रेय</a> में है।</p>
         <div class="gallery">
           <figure>
-            <img src="/images/chitrakote-monsoon.jpg" alt="मानसून में चौड़ा और शक्तिशाली चित्रकोट जलप्रपात" loading="lazy" width="1600" height="1067" />
-            <figcaption>मानसून का विस्तृत प्रवाह</figcaption>
+            <img src="/images/chitrakote-monsoon.jpg" alt="चित्रकोट जलप्रपात की अभिलेखीय तस्वीर" loading="lazy" width="1600" height="1067" />
+            <figcaption>धारा और नाव का अभिलेखीय दृश्य · 2014 · <a href="https://commons.wikimedia.org/wiki/File:Chitrakot_Waterfalls.jpg">Sanchit Soni</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · आकार/संपीड़न व प्रदर्शन में क्रॉप</figcaption>
           </figure>
           <figure>
-            <img src="/images/chitrakote-forest.jpg" alt="हरियाली के बीच चित्रकोट जलप्रपात" loading="lazy" width="1600" height="2133" />
-            <figcaption>वनाच्छादित किनारा</figcaption>
+            <img src="/images/chitrakote-forest.jpg" alt="चित्रकोट जलप्रपात की अभिलेखीय तस्वीर" loading="lazy" width="1600" height="2133" />
+            <figcaption>हरियाली के बीच दृश्य · 2024 · <a href="https://commons.wikimedia.org/wiki/File:Chitrakote_Falls,_Chhattisgarh.jpg">Jashapd1</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · आकार/संपीड़न व प्रदर्शन में क्रॉप</figcaption>
           </figure>
           <figure>
-            <img src="/images/chitrakote-cliff.jpg" alt="चित्रकोट जलप्रपात की स्तरीय चट्टानें" loading="lazy" width="1600" height="900" />
-            <figcaption>चट्टानी कगार</figcaption>
+            <img src="/images/chitrakote-cliff.jpg" alt="चित्रकोट जलप्रपात की अभिलेखीय तस्वीर" loading="lazy" width="1600" height="900" />
+            <figcaption>चट्टानी कगार और इंद्रधनुष · 2017 · <a href="https://commons.wikimedia.org/wiki/File:Chitrakote_Falls.jpg">Ksh85</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · आकार/संपीड़न व प्रदर्शन में क्रॉप</figcaption>
           </figure>
           <figure>
-            <img src="/images/chitrakote-flow.jpg" alt="चित्रकोट की गिरती जलधाराएँ और नदी" loading="lazy" width="1800" height="1051" />
-            <figcaption>धुंध और जलधाराएँ</figcaption>
+            <img src="/images/chitrakote-flow.jpg" alt="चित्रकोट जलप्रपात की अभिलेखीय तस्वीर" loading="lazy" width="1800" height="1051" />
+            <figcaption>धाराएँ और नदी · 2019 · <a href="https://commons.wikimedia.org/wiki/File:The_Chitrakote_Falls.jpg">Shaswat Nimesh</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · आकार/संपीड़न व प्रदर्शन में क्रॉप</figcaption>
           </figure>
           <figure>
-            <img src="/images/chitrakote-night.jpg" alt="रात में रोशन चित्रकोट जलप्रपात" loading="lazy" width="1600" height="1067" />
-            <figcaption>रात्रि का दृश्य</figcaption>
+            <img src="/images/chitrakote-night.jpg" alt="चित्रकोट जलप्रपात की अभिलेखीय तस्वीर" loading="lazy" width="1600" height="1067" />
+            <figcaption>रात्रि का अभिलेखीय दृश्य · 2016 · <a href="https://commons.wikimedia.org/wiki/File:Chitrakote_waterfall_at_night.jpg">Anup29</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · आकार/संपीड़न व प्रदर्शन में क्रॉप</figcaption>
           </figure>
         </div>
       </div>
@@ -313,16 +305,16 @@ const mapSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6701.49774
     <section class="section" id="स्रोत">
       <div class="container split">
         <div>
-          <p class="eyebrow">Entity Association</p>
+          <p class="eyebrow">स्थान और मानचित्र</p>
           <h2 class="section-title">यही चित्रकोट जलप्रपात—बस्तर, छत्तीसगढ़</h2>
         </div>
         <div>
-          <p class="lead">स्थान पहचान को स्पष्ट रखने के लिए नाम, वैकल्पिक अंग्रेज़ी नाम, तीरथा का पता, 19.205998 / 81.696201 निर्देशांक, इंद्रावती नदी और आधिकारिक पर्यटन संदर्भों को एक ही इकाई के रूप में जोड़ा गया है।</p>
+          <p class="lead">तीरथा, बस्तर का यह जलप्रपात इंद्रावती नदी पर है। मानचित्र में गंतव्य और रास्ता जाँचें; यह संदर्भ बिंदु किसी विशेष प्रवेश-द्वार या पार्किंग स्थान की गारंटी नहीं है।</p>
           <p><strong>पता:</strong> 6M4X+2X8, Tiratha, Chhattisgarh 494010, India</p>
-          <p><strong>निर्देशांक:</strong> 19.205998, 81.696201</p>
+          <p><strong>निर्देशांक:</strong> 19.2071733, 81.7000604</p>
           <div class="authority">
             <a href="https://bastar.gov.in/en/tourist-place/chitrakote-waterfall/" rel="noopener noreferrer">बस्तर जिला प्रशासन ↗</a>
-            <a href="https://www.tourism.cgstate.gov.in/destinations/Bastar/Chitrakote" rel="noopener noreferrer">छत्तीसगढ़ पर्यटन ↗</a>
+            <a href="https://tourism.cgstate.gov.in/destinations/Bastar/Chitrakote" rel="noopener noreferrer">छत्तीसगढ़ पर्यटन ↗</a>
             <a href="https://www.incredibleindia.gov.in/en/chhattisgarh/jagdalpur/chitrakote-waterfalls" rel="noopener noreferrer">इन्क्रेडिबल इंडिया ↗</a>
           </div>
         </div>

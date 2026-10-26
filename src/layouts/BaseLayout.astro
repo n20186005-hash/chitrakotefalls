@@ -36,14 +36,7 @@ const ogImage = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).
   <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-  <script is:inline>
-    (() => {
-      const ID = 'G-HXM22WWPKP'; const KEY = 'chitrakote-cookie-preferences';
-      const enabled = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}').analytics === true; } catch { return false; } };
-      const load = () => { if (!enabled() || window.__chitrakoteGaLoaded) return; window.__chitrakoteGaLoaded = true; const s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(s); window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; window.gtag('js',new Date()); window.gtag('config',ID,{anonymize_ip:true}); };
-      load(); window.addEventListener('chitrakote-consent-updated', load);
-    })();
-  </script>
+  <script is:inline src="/analytics.js"></script>
 </head>
 <body>
   <slot /><Footer />

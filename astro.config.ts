@@ -9,7 +9,7 @@ export default defineConfig({
   site: site || undefined,
   output: 'static',
   trailingSlash: 'always',
-  integrations: site ? [sitemap()] : [],
+  integrations: site ? [sitemap({filter:(url)=>!url.includes('/404')})] : [],
   vite: {
     plugins: [tailwindcss()],
   },

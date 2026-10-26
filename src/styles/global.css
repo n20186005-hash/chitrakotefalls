@@ -171,3 +171,8 @@ section[id]{scroll-margin-top:88px}
 /* --- Entity-बाइंडिंग: ब्रेडक्रम्ब + मानचित्र के नीचे आधिकारिक स्रोत --- */
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#63736d;margin:0 0 16px}.crumbs a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}.crumbs span[aria-hidden]{color:var(--rust);font-weight:900}
 .map-sources{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}.map-caption{margin:0;font-size:.92rem;font-weight:800;color:#3b514c}.map-sources .source-links{margin-top:0}
+/* Keep source credits readable in the existing image overlays. */
+.gallery figcaption{right:13px;border-radius:12px;overflow-wrap:anywhere}
+.gallery figcaption a,.photo-credit a{text-decoration:underline;text-underline-offset:2px}
+.photo-credit{font-size:.8rem;padding-block:12px}
+@media(max-width:520px){.ckw-stats{min-width:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.ckw-stats div{min-width:0;overflow-wrap:anywhere}}
