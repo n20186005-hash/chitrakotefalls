@@ -1,0 +1,131 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  name: 'Anthropological Museum, Jagdalpur',
+  description:
+    'A museum in Jagdalpur that presents the cultures of the communities of Bastar, useful as a rainy-day and city-day option while visiting the falls.',
+  isAccessibleForFree: true,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Jagdalpur',
+    addressRegion: 'Chhattisgarh',
+    addressCountry: 'IN'
+  },
+  containedInPlace: { '@type': 'Place', name: 'Bastar, Chhattisgarh, India' }
+};
+---
+
+<GuideLayout
+  title="Anthropological Museum Jagdalpur: Bastar Culture Nearby"
+  description="The Anthropological Museum in Jagdalpur presents the cultures of Bastar's communities. It is the best rainy-day and city-day option, but check opening days and hours."
+  eyebrow="Bastar culture"
+  heading="Why visit the Anthropological Museum in Jagdalpur?"
+  lede="The Anthropological Museum in Jagdalpur presents the cultures of Bastar's communities. It is the best rainy-day and city-day option near Chitrakote, and it deepens what you understand once you have seen the falls."
+  crumbs={[{ name: 'Nearby places', href: '/tirathgarh-waterfall/' }, { name: 'Anthropological Museum' }]}
+  facts={[
+    { label: 'Type', value: 'Cultural museum' },
+    { label: 'Where', value: 'Jagdalpur, Bastar' },
+    { label: 'Shows', value: 'Bastar community cultures' },
+    { label: 'Best for', value: 'Rainy days and city days' }
+  ]}
+  cluster="nearby"
+  showMap={false}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'Bastar Palace', href: '/bastar-palace/', desc: 'Royal heritage in the same city' },
+    { name: 'Dalpat Sagar Lake', href: '/dalpat-sagar-lake/', desc: 'A lakeside end to the city day' },
+    { name: 'Rainy-day backup plan', href: '/rainy-day-backup-plan/', desc: 'What to do when the weather turns' },
+    { name: 'Bastar local food', href: '/bastar-local-food/', desc: 'The region cuisine in context' }
+  ]}
+  verify="The museum opening days and hours are not permanently published and can change, including around public holidays. Confirm them before you travel rather than turning up and hoping it is open."
+>
+  <h2>The short answer</h2>
+  <p>
+    The Anthropological Museum in Jagdalpur presents the <strong>cultures of Bastar's communities</strong>. It is
+    the strongest <strong>rainy-day and city-day option</strong> near Chitrakote, because it needs no good
+    weather and no long drive. Opening days and hours are not permanently published, so confirm them before you
+    go.
+  </p>
+  <p>
+    Think of it as the place that explains the people and traditions behind the landscape you came to see.
+  </p>
+
+  <h2>A museum of Bastar's communities</h2>
+  <p>
+    Bastar is not only forests and waterfalls; it is home to many communities with their own crafts, dwellings,
+    dress, music and beliefs. A museum of this kind gathers those cultures into one place, using displays and
+    objects to show how different groups have lived in and shaped the region. For a visitor moving quickly
+    through Bastar, it provides context that a waterfall viewpoint simply cannot.
+  </p>
+  <p>
+    Because the museum is in Jagdalpur, it is easy to reach from the town while the falls sit out on their own
+    route. That makes it a practical addition to the city part of a trip rather than a separate excursion.
+  </p>
+
+  <h2>Why it deepens what you saw at the falls</h2>
+  <p>
+    Chitrakote is a superb natural sight, but it does not explain who lives around it, what they make, or how the
+    region's communities organise their lives. A few hours in the museum fills that gap. Visitors often find
+    that the crafts, everyday objects and cultural information here change how they read the countryside on the
+    drive back out to the falls.
+  </p>
+  <p>
+    It also connects to the city's other heritage stops, since the museum presents the cultures of the region
+    whose rulers once governed from Jagdalpur. Together with <a href="/bastar-palace/">Bastar Palace</a> and
+    <a href="/dalpat-sagar-lake/">Dalpat Sagar</a>, it turns a short city visit into a coherent story of Bastar's
+    past and present.
+  </p>
+
+  <h2>Why someone visiting Chitrakote also goes here</h2>
+  <p>
+    Weather is the first reason. Bastar's waterfalls depend on rain, and heavy rain can make an outdoor day
+    awkward or unsafe. A museum is unaffected by the weather, so it becomes the natural plan B. The
+    <a href="/rainy-day-backup-plan/">rainy-day backup plan</a> page sets out this kind of alternative.
+  </p>
+  <p>
+    The second reason is depth. Many travellers want more than scenery, and the museum gives the cultural layer
+    that the falls lack. It is also a comfortable, low-effort option for anyone who has already spent a long day
+    outdoors and wants something gentler in the city.
+  </p>
+
+  <h2>A city half day with the royal sites</h2>
+  <ol class="guide-steps">
+    <li>Start at the museum and confirm it is open before relying on it as the anchor of the half day.</li>
+    <li>Move on to Bastar Palace, checking on arrival what is accessible to visitors.</li>
+    <li>Finish at Dalpat Sagar for a slower, open-air end to the outing.</li>
+    <li>Keep the order flexible in case any one site is closed or busy.</li>
+    <li>Leave slack at the end so the half day does not overrun into your travel plans.</li>
+  </ol>
+  <p>
+    All three are in the city, so the half day stays comfortable. If you are shaping a longer trip, the
+    <a href="/two-day-bastar-waterfalls/">two-day Bastar waterfalls plan</a> shows how to leave room for a city
+    segment without cutting into the outdoor days.
+  </p>
+
+  <div class="callout callout--info">
+    <strong>The best wet-weather and city-day choice</strong>
+    <p>
+      When rain rules out the viewpoints, or when you simply want a city day between outdoor days, the museum is
+      the most rewarding option near Chitrakote. It needs no good weather and no long drive, only a check that
+      it is open.
+    </p>
+  </div>
+
+  <h2>How to combine it with a Chitrakote trip</h2>
+  <p>
+    Keep the falls and the city on separate days. Give Chitrakote its own outing on the
+    <a href="/jagdalpur-to-chitrakote/">Jagdalpur to Chitrakote</a> route, and use the museum when the weather is
+    poor or when you want a calmer day in town. That way a wet morning does not waste your trip, and your
+    understanding of Bastar is richer by the time you leave.
+  </p>
+  <p>
+    Confirm opening days and hours before travelling, because they are not permanently published and can change
+    around holidays. For the wider season that shapes the whole visit, see the
+    <a href="/best-time-to-visit/">best time to visit</a> page. Hindi-speaking readers can use the
+    <a href="/">full Hindi guide on the home page</a>.
+  </p>
+</GuideLayout>

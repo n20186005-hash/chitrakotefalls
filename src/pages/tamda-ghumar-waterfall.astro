@@ -1,0 +1,143 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  name: 'Tamda Ghumar Waterfall',
+  description:
+    'A seasonal, rain-fed waterfall that Bastar district listings place on the Chitrakote route, with flow that rises after rain and can fade to almost nothing in dry months.',
+  isAccessibleForFree: true,
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Chhattisgarh',
+    addressCountry: 'IN'
+  },
+  containedInPlace: { '@type': 'Place', name: 'Bastar, Chhattisgarh, India' }
+};
+---
+
+<GuideLayout
+  title="Tamda Ghumar Waterfall: A Seasonal Stop Near Chitrakote"
+  description="Tamda Ghumar is a seasonal, rain-fed waterfall listed on the Chitrakote route in Bastar. Judge its flow before any detour, and see how to add it to a falls trip."
+  eyebrow="Seasonal stop"
+  heading="Is Tamda Ghumar Waterfall worth a stop near Chitrakote?"
+  lede="Tamda Ghumar is a rain-fed waterfall that official Bastar district listings place on the Chitrakote route. It is worth the detour only when recent rain has fed it, because in dry months there may be little or no water."
+  crumbs={[{ name: 'Nearby places', href: '/tirathgarh-waterfall/' }, { name: 'Tamda Ghumar' }]}
+  facts={[
+    { label: 'Type', value: 'Seasonal waterfall' },
+    { label: 'District', value: 'Bastar, Chhattisgarh' },
+    { label: 'Where', value: 'On the Chitrakote route' },
+    { label: 'Flow', value: 'Depends on rainfall' }
+  ]}
+  cluster="nearby"
+  showMap={false}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.incredibleIndia]}
+  related={[
+    { name: 'Mendri Ghumar Waterfall', href: '/mendri-ghumar-waterfall/', desc: 'The other seasonal fall on the same route' },
+    { name: 'Chitrakote, Tamda and Mendri route', href: '/chitrakote-tamda-mendri-route/', desc: 'A route that strings them together' },
+    { name: 'Chitradhara Waterfall', href: '/chitradhara-waterfall/', desc: 'Another seasonal fall in the Potanar area' },
+    { name: 'Best time to visit Chitrakote', href: '/best-time-to-visit/', desc: 'Season and water volume explained' }
+  ]}
+  verify="Whether Tamda Ghumar is actually flowing, and whether the access track is passable on your dates, is not permanently published. Ask in Jagdalpur or around the Chitrakote area on the morning of your trip, and be ready to skip it."
+>
+  <h2>The short answer</h2>
+  <p>
+    Tamda Ghumar is a seasonal waterfall that the Bastar district administration lists alongside Chitrakote
+    on the same route. <strong>Seasonal</strong> is the key word: it is fed by rainfall, not by a permanent
+    source, so its appearance changes completely through the year. After sustained rain it can run as a lively
+    stream with a drop and a plunge pool; in a long dry spell it can shrink to a thin trickle or stop
+    altogether.
+  </p>
+  <p>
+    That makes it an <strong>optional stop rather than a destination</strong>. If it is flowing, it rewards the
+    extra minutes on the road to Chitrakote. If it is not, you have lost almost nothing, because you were
+    already making the drive.
+  </p>
+
+  <h2>Why the flow is unpredictable</h2>
+  <p>
+    Official district and state tourism material groups Tamda Ghumar and Mendri Ghumar together as seasonal
+    waterfalls on the Chitrakote route, and is careful to state that their flow depends on rainfall. There is
+    no reservoir upstream to smooth that out. Water appears when the catchment above the fall has recently
+    received rain, and disappears when it has not received any for a while.
+  </p>
+  <p>
+    Two practical consequences follow. First, the strongest window is the monsoon and the weeks just after it,
+    while rainfall is still feeding the streams. Second, the gap between "there was water last week" and
+    "there is water today" can be short, so even a recent report is only a rough guide.
+  </p>
+
+  <h2>Why someone visiting Chitrakote also goes here</h2>
+  <p>
+    Chitrakote is a single enormous horseshoe curtain on the Indravati. Tamda Ghumar is the opposite kind of
+    experience: a smaller, more intimate stream that you can approach closely. Visitors who have already spent
+    an hour at the big falls often enjoy the change of scale, and the contrast stops a day on the Chitrakote
+    route from feeling one-note.
+  </p>
+  <p>
+    It is also a low-friction add-on. Because the district lists it on the Chitrakote route, it fits the same
+    outing rather than demanding a separate journey, and it pairs naturally with its neighbour on the route.
+    The <a href="/chitrakote-tamda-mendri-route/">Chitrakote, Tamda and Mendri route</a> page shows how the
+    three fit into one drive, while <a href="/mendri-ghumar-waterfall/">Mendri Ghumar</a> has its own guide.
+  </p>
+
+  <h2>How to combine Tamda Ghumar with a Chitrakote trip</h2>
+  <ol class="guide-steps">
+    <li>Build the day around Chitrakote first. Tamda Ghumar is an extra, so fix your travel and your time at the main falls before thinking about it.</li>
+    <li>Watch the weather in the days before you travel. Recent rain in the Bastar region is the best single sign that the seasonal falls are running.</li>
+    <li>Ask locally on the morning of the trip. Drivers and people around the Chitrakote area usually know whether the route's seasonal falls are flowing that day.</li>
+    <li>Drive the route and treat Tamda as a possible stop, not a scheduled one. If it is dry, simply continue.</li>
+    <li>Keep a time buffer. Stopping to look at a stream costs time, and you still need daylight for the main falls and for the drive back.</li>
+  </ol>
+
+  <h2>Monsoon and dry-season flow compared</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <tbody>
+        <tr><th>Monsoon and the weeks after</th><td>Typically the strongest flow; a real stream with a visible drop and pool.</td></tr>
+        <tr><th>Early dry season</th><td>Flow fades as rainfall stops feeding the catchment, but water may linger for a while.</td></tr>
+        <tr><th>Late dry season</th><td>Little or no water; the site reads as a rocky channel rather than a waterfall.</td></tr>
+        <tr><th>What it means for planning</th><td>Do not promise yourself a waterfall. Treat any flow as a bonus.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Photographing a seasonal fall</h2>
+  <p>
+    A flowing seasonal stream is a forgiving subject for a phone: the scale is small, so you can fill the frame
+    without a wide lens. Try a low angle near the water, and use rocks or roots in the foreground to add depth.
+    On an overcast day the light stays even, which suits moving water far better than harsh midday sun.
+  </p>
+  <p>
+    If the fall is only a trickle, do not force a "big waterfall" picture. Close shots of water sliding over
+    rock, wet stone textures or the surrounding forest usually read better than a wide frame of a dry channel.
+    The <a href="/viewpoints-photography/">viewpoints and photography page</a> covers technique, with the
+    reminder that here you are working with a much smaller scene.
+  </p>
+
+  <div class="callout callout--warn">
+    <strong>In drought months there may be no flow at all</strong>
+    <p>
+      Tamda Ghumar is fed entirely by rain. After a poor or late monsoon, or deep into the dry season, there can
+      be little or no water. Do not build a trip around it, and do not set out expecting a waterfall. Check
+      locally before committing the time.
+    </p>
+  </div>
+
+  <h2>What to check before you go</h2>
+  <p>
+    Three things decide whether this stop is worthwhile: recent rainfall in the Bastar region, a local word on
+    whether the stream is running, and the condition of the access track after rain. None of these is published
+    in advance, and all of them change. Access rules for these smaller sites are not permanently published, so
+    confirm locally.
+  </p>
+  <p>
+    If you are travelling outside the monsoon window, read <a href="/best-time-to-visit/">best time to visit
+    Chitrakote</a> first, because it explains why the seasonal falls and the main fall behave so differently
+    through the year. To understand why Bastar's waterfalls are so rain-dependent in the first place, see the
+    <a href="/indravati-river-geography/">Indravati river geography</a> page. Hindi-speaking travellers can read
+    the <a href="/">full Hindi guide on the home page</a>.
+  </p>
+</GuideLayout>

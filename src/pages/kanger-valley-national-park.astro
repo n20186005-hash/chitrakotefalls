@@ -1,0 +1,139 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  name: 'Kanger Valley National Park',
+  description:
+    'A protected forest area in Bastar known for dense forest and biodiversity, and the area that contains the region cave sites.',
+  isAccessibleForFree: true,
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Chhattisgarh',
+    addressCountry: 'IN'
+  },
+  containedInPlace: { '@type': 'Place', name: 'Bastar, Chhattisgarh, India' }
+};
+---
+
+<GuideLayout
+  title="Kanger Valley National Park: Bastar's Forest and Caves"
+  description="Kanger Valley National Park is a protected Bastar forest known for dense woodland and biodiversity, and it contains the area's cave sites. Rules must be confirmed locally."
+  eyebrow="Protected forest"
+  heading="What is Kanger Valley National Park, and why visit it with Chitrakote?"
+  lede="Kanger Valley National Park is a protected forest area in Bastar, known for dense forest and biodiversity, and it holds the region's cave sites. It is a different kind of day from Chitrakote, and its rules must be confirmed locally."
+  crumbs={[{ name: 'Nearby places', href: '/tirathgarh-waterfall/' }, { name: 'Kanger Valley National Park' }]}
+  facts={[
+    { label: 'Status', value: 'Protected forest area' },
+    { label: 'Known for', value: 'Forest and biodiversity' },
+    { label: 'Contains', value: 'The area cave sites' },
+    { label: 'District', value: 'Bastar, Chhattisgarh' }
+  ]}
+  cluster="nearby"
+  showMap={false}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.incredibleIndia]}
+  related={[
+    { name: 'Kotumsar Cave', href: '/kotumsar-cave/', desc: 'A cave inside this forest area' },
+    { name: 'Kailash Cave', href: '/kailash-cave/', desc: 'Another cave in the same forest' },
+    { name: 'Tirathgarh Waterfall', href: '/tirathgarh-waterfall/', desc: 'A fall in the Kanger Valley direction' },
+    { name: 'Chitrakote to Tirathgarh day trip', href: '/chitrakote-tirathgarh-day-trip/', desc: 'Combining the two directions' }
+  ]}
+  verify="Entry rules, permits, timings and any seasonal closures for Kanger Valley National Park are not permanent and can change with conservation decisions. Confirm them at the park gate or locally on the day of your visit."
+>
+  <h2>The short answer</h2>
+  <p>
+    Kanger Valley National Park is a <strong>protected forest area</strong> in Bastar, known for its dense
+    forest and its biodiversity. The cave sites that travellers ask about, such as Kotumsar and Kailash caves,
+    lie <strong>inside this area</strong>. Visiting here is a different experience from visiting a waterfall:
+    you come for woodland, wildlife and caves rather than for a single viewpoint.
+  </p>
+  <p>
+    Because it is a protected area, its entry rules and timings are managed and can change, so nothing should be
+    treated as fixed until you confirm it locally.
+  </p>
+
+  <h2>A protected forest, not a public park</h2>
+  <p>
+    The word "national park" signals that this is conserved land with rules attached. That is a meaningful
+    difference from Chitrakote, which is a public attraction you can reach and view quite freely. In a protected
+    forest, what you may do, where you may go and when you may enter are all decisions made by the managing
+    authority, and they can be adjusted for conservation or safety reasons.
+  </p>
+  <p>
+    The practical upshot is simple: treat every rule as something to check, not something to assume. What was
+    allowed last season may differ this season.
+  </p>
+
+  <h2>Why entry rules are never permanent</h2>
+  <p>
+    Protected areas everywhere adjust access to protect wildlife, vegetation and visitors. A trail may close for
+    the breeding season, a cave may be shut to protect its formations, a route may change after heavy rain, and
+    permits may be required for parts of the park. None of that is unusual; it is how conservation works.
+  </p>
+  <p>
+    So the honest advice is to check before you travel and again on the day. Ask at the gate or through local
+    contacts what is currently open, what is restricted, and whether any permit is needed. The pages on
+    <a href="/kotumsar-cave/">Kotumsar Cave</a> and <a href="/kailash-cave/">Kailash Cave</a> repeat this for
+    the specific cave sites.
+  </p>
+
+  <h2>Forest and biodiversity</h2>
+  <p>
+    Kanger Valley is valued for dense forest and the life it supports. For a visitor, that means the journey
+    through the park is itself part of the attraction: wooded hills, thick canopy and the sounds of the forest
+    rather than a single dramatic focal point. It rewards patience and quiet more than a checklist of sights.
+  </p>
+  <p>
+    This also makes it a genuine contrast to the river country around Chitrakote. Where the falls are about
+    water and scale, Kanger Valley is about habitat and depth. If you like one wide waterfall plus one wooded
+    excursion, the two fit naturally into a longer Bastar trip.
+  </p>
+
+  <h2>Why someone visiting Chitrakote also goes here</h2>
+  <p>
+    Chitrakote shows you Bastar's water; Kanger Valley shows you Bastar's forest and the caves tucked inside it.
+    For travellers who want more than a single spectacle, that breadth is the reason to add it. It also gives a
+    rainy-proof backup: when the water is too high or the roads are difficult, a forest-and-cave day can be the
+    better choice.
+  </p>
+  <p>
+    It suits anyone with more than one day in the area, and it pairs neatly with the nearby waterfall in the
+    same direction, as described on the <a href="/tirathgarh-waterfall/">Tirathgarh</a> page. The wider season
+    that shapes both the falls and the forest is set out on the
+    <a href="/best-time-to-visit/">best time to visit</a> page, and the
+    <a href="/rainy-day-backup-plan/">rainy-day backup plan</a> covers what to do when the weather turns.
+  </p>
+
+  <h2>How to combine it with a Chitrakote trip</h2>
+  <ol class="guide-steps">
+    <li>Keep Chitrakote as its own day. It is the anchor and deserves undivided attention.</li>
+    <li>Give Kanger Valley a separate day. You need time to reach the forest, see what is open and return in daylight.</li>
+    <li>Check the rules first. Ask locally what is open, whether a permit is needed, and whether any part is closed.</li>
+    <li>Build the day around what is actually accessible, not what you hoped to see, since caves and trails can be restricted.</li>
+    <li>Pair the park with a cave or the nearby waterfall only if the rules and the drive allow it that day.</li>
+  </ol>
+
+  <div class="callout callout--warn">
+    <strong>Do not assume the park will be open as planned</strong>
+    <p>
+      Conservation rules, seasonal closures and weather can change access at short notice. Never travel on the
+      assumption that a specific cave or trail is open. Confirm at the gate or locally on the day, and keep a
+      flexible backup in mind.
+    </p>
+  </div>
+
+  <h2>Responsible visiting</h2>
+  <p>
+    In a protected forest, small choices add up. Stay on permitted routes, take all litter back with you, keep
+    noise low so wildlife is not disturbed, and follow the instructions of staff without argument. Do not
+    collect plants, rocks or anything else, and do not enter closed sections even if a path looks passable.
+  </p>
+  <p>
+    These habits protect the very biodiversity that makes the park worth visiting. For orientation on the
+    surrounding region, see <a href="/location/">where Chitrakote sits</a>, and for Hindi-speaking travellers,
+    the <a href="/">full Hindi guide on the home page</a>. Entry rules here are not permanently published, so
+    always confirm them locally.
+  </p>
+</GuideLayout>

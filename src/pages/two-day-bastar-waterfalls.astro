@@ -1,0 +1,101 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+---
+
+<GuideLayout
+  title="Two Days in Bastar: Waterfalls and Caves"
+  description="A two-day Bastar plan with Jagdalpur as a fixed base: day one for Chitrakote and Narayanpal, day two for the Kanger Valley direction, Tirathgarh and the caves."
+  eyebrow="Two days"
+  heading="How should you split two days around Jagdalpur?"
+  lede="Keep Jagdalpur as your base and give each day its own direction: one for Chitrakote and Narayanpal, one for the Kanger Valley side. That is the calmest way to see Bastar's water."
+  crumbs={[{ name: 'Trip plans', href: '/one-day-chitrakote-narayanpal/' }, { name: 'Two-day Bastar plan' }]}
+  facts={[
+    { label: 'Base', value: 'Jagdalpur (both days)' },
+    { label: 'Day one', value: 'Chitrakote and Narayanpal' },
+    { label: 'Day two', value: 'Kanger Valley direction' },
+    { label: 'Best season', value: 'July to October' }
+  ]}
+  cluster="itinerary"
+  showMap={false}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'One day: Chitrakote and Narayanpal', href: '/one-day-chitrakote-narayanpal/', desc: 'Day one in detail' },
+    { name: 'Kanger Valley National Park', href: '/kanger-valley-national-park/', desc: 'The day-two direction' },
+    { name: 'Tirathgarh Waterfall', href: '/tirathgarh-waterfall/', desc: 'The multi-tiered falls' },
+    { name: 'Chitrakote and Tirathgarh in one day?', href: '/chitrakote-tirathgarh-day-trip/', desc: 'Why two days is smoother' }
+  ]}
+  verify="Park timings, cave access and the passability of the rural roads in both directions change with season and conservation rules. Confirm each day's plan locally the evening before."
+>
+  <h2>Who the two-day structure suits</h2>
+  <p>
+    Two days is the right shape for travellers who want both of Bastar's headline waterfall directions without
+    racing. It suits anyone who has already decided that a single day covering both
+    <a href="/chitrakote-tirathgarh-day-trip/">Chitrakote and Tirathgarh</a> is too tight, and it suits families,
+    photographers and slow travellers who would rather arrive somewhere unhurried. The logic is simple: the two
+    days point in two different directions from Jagdalpur, so give each direction its own day.
+  </p>
+
+  <h2>Why one base beats changing hotels</h2>
+  <p>
+    Jagdalpur is the district headquarters and the base for every plan in this area. It has road, rail and air
+    links, which makes it the practical place to sleep both nights. Moving hotels between the two directions
+    buys you nothing and costs you time and daylight. Stay put, drive out each morning, and come back each
+    evening. That single decision is what makes a two-day trip feel calm rather than frantic. If you are still
+    deciding where to stay, the <a href="/hotels-in-jagdalpur/">Jagdalpur accommodation page</a> describes the
+    options as types.
+  </p>
+
+  <h2>Day one: the falls and Narayanpal</h2>
+  <ol class="guide-steps">
+    <li><strong>Leave Jagdalpur in the morning.</strong> The Chitrakote route is published at about 38&ndash;40 km. Treat it as road distance and allow a comfortable margin.</li>
+    <li><strong>Spend a comfortable block at Chitrakote.</strong> Walk the viewpoints and, if boats are running, consider a ride for a different angle.</li>
+    <li><strong>Add Narayanpal Temple.</strong> It sits nearby and in the same direction, so it fits without long extra driving.</li>
+    <li><strong>Eat on the return.</strong> Food near the falls is seasonal and limited, so plan a proper meal back in Jagdalpur.</li>
+    <li><strong>Be back before dark.</strong> Keep the evening free and low-effort so day two starts fresh.</li>
+  </ol>
+  <p>
+    The <a href="/one-day-chitrakote-narayanpal/">one-day page</a> expands this into a full running order with a
+    what-you-get-versus-what-you-miss table.
+  </p>
+
+  <h2>Day two: the Kanger Valley direction</h2>
+  <ol class="guide-steps">
+    <li><strong>Start early again.</strong> This is a separate direction, so it deserves the same full day.</li>
+    <li><strong>Head for <a href="/tirathgarh-waterfall/">Tirathgarh Waterfall</a>.</strong> It is the multi-tiered waterfall of the Kanger Valley side.</li>
+    <li><strong>Consider the national park and the caves.</strong> Kanger Valley, Kotumsar Cave and Kailash Cave belong to this direction, but cave access can be restricted by season and conservation rules.</li>
+    <li><strong>Confirm the day's access before you set out.</strong> Do not assume a cave or a park is open in a given month.</li>
+    <li><strong>Return to Jagdalpur before dark.</strong> Same rule as day one; the roads are rural.</li>
+  </ol>
+  <div class="callout callout--warn">
+    <strong>Access is not guaranteed</strong>
+    <p>Caves and park areas can be closed by season or conservation rules. If part of day two is shut, accept the change and keep the rest of the day, rather than pressing on into an area staff have closed.</p>
+  </div>
+
+  <h2>The two days side by side</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th></th><th>Day one</th><th>Day two</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Direction</td><td>Chitrakote route</td><td>Kanger Valley route</td></tr>
+        <tr><td>Anchor sight</td><td>Chitrakote Waterfalls</td><td>Tirathgarh Waterfall</td></tr>
+        <tr><td>Add-on</td><td>Narayanpal Temple</td><td>National park and caves, if open</td></tr>
+        <tr><td>Return</td><td>Before dark</td><td>Before dark</td></tr>
+        <tr><td>Base both nights</td><td>Jagdalpur</td><td>Jagdalpur</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Practical notes</h2>
+  <p>
+    Dress for the season: in the monsoon the river runs high and reddish-brown and paths are wet, while the dry
+    months bring a smaller, clearer flow. Carry water, grip footwear and small cash. Two long rural driving days
+    are tiring, so keep the evenings light and confirm the next morning's road and access each night.
+  </p>
+  <div class="callout callout--info">
+    <strong>Two days, two directions, one base</strong>
+    <p>That is the whole idea. Everything else is detail. For Hindi readers, read <a href="/">the full Hindi guide</a>.</p>
+  </div>
+</GuideLayout>

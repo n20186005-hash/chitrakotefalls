@@ -1,0 +1,88 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+---
+
+<GuideLayout
+  title="Chitrakote and Tirathgarh in One Day?"
+  description="Can you combine Chitrakote and Tirathgarh in one day? They lie in different directions from Jagdalpur, so it is a long single day or better split across two."
+  eyebrow="Two waterfalls"
+  heading="Can you visit Chitrakote and Tirathgarh in one day?"
+  lede="In principle yes, but the two waterfalls lie in different directions from Jagdalpur. It is either one long, tiring day or, more comfortably, two separate days."
+  crumbs={[{ name: 'Trip plans', href: '/one-day-chitrakote-narayanpal/' }, { name: 'Chitrakote and Tirathgarh' }]}
+  facts={[
+    { label: 'Base', value: 'Jagdalpur' },
+    { label: 'Chitrakote', value: 'Indravati River, Bastar' },
+    { label: 'Tirathgarh', value: 'Kanger Valley direction' },
+    { label: 'Combination', value: 'Tight; road dependent' }
+  ]}
+  cluster="itinerary"
+  showMap={false}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'Tirathgarh Waterfall', href: '/tirathgarh-waterfall/', desc: 'Shape and setting of the falls' },
+    { name: 'Kanger Valley National Park', href: '/kanger-valley-national-park/', desc: 'The other direction from Jagdalpur' },
+    { name: 'Two days in Bastar', href: '/two-day-bastar-waterfalls/', desc: 'The comfortable way to do both' },
+    { name: 'Monsoon safety at Chitrakote', href: '/monsoon-safety/', desc: 'Wet-season precautions' }
+  ]}
+  verify="Road conditions, park and cave access and any seasonal closures in the Kanger Valley direction are not fixed and can change week to week. Confirm locally before you plan a single day across both directions."
+>
+  <h2>The honest answer</h2>
+  <p>
+    Chitrakote and Tirathgarh are the best-known waterfalls around Jagdalpur, so it is natural to want both in
+    one trip. The catch is geography. Chitrakote sits on the Indravati River, about <strong>38&ndash;40 km</strong>
+    from Jagdalpur per official listings. Tirathgarh is a multi-tiered waterfall reached in the
+    <a href="/kanger-valley-national-park/">Kanger Valley</a> direction, which the district and tourism listings
+    treat as a different route entirely. Covering both means covering two different directions from one base.
+    That can be done in a long single day, but it is tight and it depends heavily on road conditions.
+  </p>
+
+  <h2>Chitrakote versus Tirathgarh</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th>Feature</th><th>Chitrakote</th><th>Tirathgarh</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Shape</td><td>Very wide horseshoe over a rocky ledge</td><td>Multi-tiered, stepped drop</td></tr>
+        <tr><td>Setting</td><td>Open river valley on the Indravati</td><td>Forested, inside the Kanger Valley direction</td></tr>
+        <tr><td>Direction from Jagdalpur</td><td>One route, about 38&ndash;40 km</td><td>A different route, towards Kanger Valley</td></tr>
+        <tr><td>Best season to combine</td><td>July to October, the listed best season</td><td>When the same rains are feeding the valley</td></tr>
+        <tr><td>Combine in one day?</td><td colspan="2">Possible but tight; usually better as two days</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>If you still want one long day</h2>
+  <ol class="guide-steps">
+    <li><strong>Start from Jagdalpur as early as you reasonably can.</strong> Two directions in one day leaves little slack, so the morning is not the place to lose time.</li>
+    <li><strong>Do the direction that matters most to you first.</strong> Whatever you value more, see it while you and the light are freshest.</li>
+    <li><strong>Keep each stop purposeful.</strong> Decide beforehand that Tirathgarh and Chitrakote each get a fixed block, so neither one swallows the other.</li>
+    <li><strong>Skip everything else.</strong> The caves and other viewpoints belong to these directions too. On a two-waterfall day they are the first things to drop.</li>
+    <li><strong>Return before dark.</strong> Two rural legs in one day is a lot of driving. Allow a comfortable margin and confirm the roads on the day.</li>
+  </ol>
+  <div class="callout callout--warn">
+    <strong>Do not overload the day</strong>
+    <p>Adding Tirathgarh, Chitrakote and a cave to one day looks efficient on a map and feels rushed on the ground. If a leg is slower than expected, you will be racing the daylight. Choose two things, do them properly, and leave the rest for another day.</p>
+  </div>
+
+  <h2>Why two days is usually better</h2>
+  <p>
+    Splitting the two waterfalls across two days removes the squeeze. One day goes to Chitrakote and the nearby
+    heritage stop; the other goes to the Kanger Valley direction with Tirathgarh. In the monsoon especially,
+    splitting means a slower road on one leg does not put the whole plan at risk. The
+    <a href="/two-day-bastar-waterfalls/">two-day structure</a> sets this out with Jagdalpur as the fixed base.
+  </p>
+
+  <h2>Practical notes</h2>
+  <p>
+    Neither waterfall, and no cave or park access in either direction, should be assumed open on a given day.
+    Cave access in the Kanger Valley direction can be restricted by season and conservation rules. Check the
+    <a href="/tirathgarh-waterfall/">Tirathgarh page</a> and confirm access locally. In the wet season, read the
+    <a href="/monsoon-safety/">monsoon safety notes</a> before committing to two rural legs in one day.
+  </p>
+  <div class="callout callout--info">
+    <strong>Decide by daylight, not by ambition</strong>
+    <p>The right number of waterfalls for one day is the number you can reach and leave in daylight. If the answer is one, take one. For Hindi readers, read <a href="/">the full Hindi guide</a>.</p>
+  </div>
+</GuideLayout>

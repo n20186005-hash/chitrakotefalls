@@ -1,18 +1,41 @@
 ---
 import Logo from './Logo.astro';
+const { lang = 'hi-IN' } = Astro.props as { lang?: string };
+const isEn = lang.toLowerCase().startsWith('en');
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div><Logo /><p style="color:#bfd0c9;max-width:430px">इंद्रावती नदी, बस्तर के चित्रकोट जलप्रपात के लिए स्वतंत्र, यात्रा-सूचना परियोजना।</p></div>
-      <div><p class="footer-title">योजना</p><div class="footer-links"><a href="/#यात्रा">यात्रा जानकारी</a><a href="/#इतिहास">इतिहास व पृष्ठभूमि</a><a href="/#मौसम">लाइव मौसम</a><a href="/#पहुंच">विस्तृत परिवहन</a><a href="/#ऋतु">ऋतु रणनीति</a><a href="/#यात्रा-मार्ग">यात्रा मार्ग</a><a href="/#सुविधाएँ">सुविधाएँ</a><a href="/#आसपास">आसपास के स्थल</a><a href="/#कहानियाँ">कहानियाँ</a><a href="/#उत्तरदायित्व">उत्तरदायित्व</a><a href="/#faq">सामान्य प्रश्न</a></div></div>
-      <div><p class="footer-title">कानूनी</p><div class="footer-links"><a href="/privacy-policy/">गोपनीयता नीति</a><a href="/terms/">सेवा की शर्तें</a><a href="/cookie-settings/">कुकी सेटिंग्स</a></div></div>
+      {isEn ? (
+        <>
+          <div><Logo /><p style="color:#bfd0c9;max-width:430px">An independent visitor guide to Chitrakote Waterfalls on the Indravati River, Bastar, Chhattisgarh.</p></div>
+          <div><p class="footer-title">Plan</p><div class="footer-links"><a href="/location/">Location &amp; how to reach</a><a href="/best-time-to-visit/">Best time to visit</a><a href="/monsoon-safety/">Monsoon safety</a><a href="/jagdalpur-to-chitrakote/">Jagdalpur → Chitrakote</a><a href="/tirathgarh-waterfall/">Nearby places</a><a href="/food-near-chitrakote/">Food nearby</a><a href="/stay-near-chitrakote/">Where to stay</a><a href="/one-day-chitrakote-narayanpal/">Trip plans</a><a href="/">हिंदी मार्गदर्शिका</a></div></div>
+          <div><p class="footer-title">Legal</p><div class="footer-links"><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/cookie-settings/">Cookie settings</a></div></div>
+        </>
+      ) : (
+        <>
+          <div><Logo /><p style="color:#bfd0c9;max-width:430px">इंद्रावती नदी, बस्तर के चित्रकोट जलप्रपात के लिए स्वतंत्र यात्रा-सूचना परियोजना।</p></div>
+          <div><p class="footer-title">योजना</p><div class="footer-links"><a href="/#यात्रा">यात्रा जानकारी</a><a href="/#इतिहास">इतिहास व पृष्ठभूमि</a><a href="/#मौसम">लाइव मौसम</a><a href="/#पहुंच">विस्तृत परिवहन</a><a href="/#ऋतु">ऋतु रणनीति</a><a href="/#यात्रा-मार्ग">यात्रा मार्ग</a><a href="/#सुविधाएँ">सुविधाएँ</a><a href="/#आसपास">आसपास के स्थल</a><a href="/#कहानियाँ">कहानियाँ</a><a href="/#उत्तरदायित्व">उत्तरदायित्व</a><a href="/#faq">सामान्य प्रश्न</a><a href="/location/" hreflang="en">English guide</a></div></div>
+          <div><p class="footer-title">कानूनी</p><div class="footer-links"><a href="/privacy-policy/">गोपनीयता नीति</a><a href="/terms/">सेवा की शर्तें</a><a href="/cookie-settings/">कुकी सेटिंग्स</a></div></div>
+        </>
+      )}
     </div>
     <div class="footer-note">
-      <p>यह वेबसाइट एक स्वतंत्र पर्यटक सूचना मार्गदर्शिका परियोजना है और किसी सरकारी संस्था या आधिकारिक संगठन से संबद्ध नहीं है।</p>
-      <p>स्थल संबंधी जानकारी को बस्तर जिला प्रशासन, छत्तीसगढ़ पर्यटन मंडल की सार्वजनिक जानकारी से मिलान किया गया है; इसमें कोई भुगतान-प्राप्त व्यावसायिक अनुशंसा शामिल नहीं है।</p>
-      <p>छह अभिलेखीय तस्वीरों के अधिकार अपने फोटोग्राफरों के हैं। <a href="/CREDITS.txt">चित्र श्रेय और CC BY-SA 4.0 लाइसेंस</a> देखें। तस्वीरें वर्तमान स्थिति की पुष्टि नहीं करतीं।</p>
-      <p>© 2026 चित्रकोट जलप्रपात · बस्तर यात्रा मार्गदर्शिका। मूल वेबसाइट डिज़ाइन और लिखित सामग्री के अधिकार सुरक्षित।</p>
+      {isEn ? (
+        <>
+          <p>This website is an independent tourist information guide. It is not affiliated with any government body, official organisation, or the site's management.</p>
+          <p>Location facts are cross-checked against public information from the Bastar District Administration and the Chhattisgarh Tourism Board. It contains no paid commercial recommendation.</p>
+          <p>Photo rights for the six archival images remain with their photographers; see <a href="/CREDITS.txt">image credits and the CC BY-SA 4.0 licence</a>. The photographs do not confirm current conditions. Business names, where shown, are listed only as public references and are not verified for current operation, prices or timings.</p>
+          <p>© 2026 Chitrakote Waterfalls · Bastar visitor guide. Original website design and written content are protected.</p>
+        </>
+      ) : (
+        <>
+          <p>यह वेबसाइट एक स्वतंत्र पर्यटक सूचना मार्गदर्शिका परियोजना है और किसी सरकारी संस्था या आधिकारिक संगठन से संबद्ध नहीं है।</p>
+          <p>स्थल संबंधी जानकारी को बस्तर जिला प्रशासन, छत्तीसगढ़ पर्यटन मंडल की सार्वजनिक जानकारी से मिलान किया गया है; इसमें कोई भुगतान-प्राप्त व्यावसायिक अनुशंसा शामिल नहीं है।</p>
+          <p>छह अभिलेखीय तस्वीरों के अधिकार अपने फोटोग्राफरों के हैं। <a href="/CREDITS.txt">चित्र श्रेय और CC BY-SA 4.0 लाइसेंस</a> देखें। तस्वीरें वर्तमान स्थिति की पुष्टि नहीं करतीं।</p>
+          <p>© 2026 चित्रकोट जलप्रपात · बस्तर यात्रा मार्गदर्शिका। मूल वेबसाइट डिज़ाइन और लिखित सामग्री के अधिकार सुरक्षित।</p>
+        </>
+      )}
     </div>
   </div>
 </footer>

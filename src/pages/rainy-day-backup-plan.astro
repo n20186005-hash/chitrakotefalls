@@ -1,0 +1,95 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+---
+
+<GuideLayout
+  title="Rainy Day Backup Plan for Chitrakote"
+  description="A rainy day backup plan for Chitrakote: what to do when rain, road condition or a local restriction makes the falls trip impractical, using Jagdalpur's city sights."
+  eyebrow="Wet weather"
+  heading="What do you do when the falls trip is rained off?"
+  lede="When rain, a bad road or a local restriction makes the trip impractical, swap the waterfall for Jagdalpur's city sights. The monsoon gives the best flow but the worst conditions."
+  crumbs={[{ name: 'Trip plans', href: '/one-day-chitrakote-narayanpal/' }, { name: 'Rainy-day backup' }]}
+  facts={[
+    { label: 'Base', value: 'Jagdalpur' },
+    { label: 'City sights', value: 'Museum, palace, lake' },
+    { label: 'Trigger', value: 'Rain, road or restriction' },
+    { label: 'Watch for', value: 'Safety over schedule' }
+  ]}
+  cluster="itinerary"
+  showMap={false}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'Anthropological Museum, Jagdalpur', href: '/anthropological-museum-jagdalpur/', desc: 'Bastar culture indoors' },
+    { name: 'Bastar Palace', href: '/bastar-palace/', desc: 'Royal history in the city' },
+    { name: 'Dalpat Sagar Lake', href: '/dalpat-sagar-lake/', desc: 'A calm city waterbody' },
+    { name: 'Monsoon safety at Chitrakote', href: '/monsoon-safety/', desc: 'Why the rains are risky' }
+  ]}
+  verify="Whether the falls area, boats or any local road are open can change hour to hour in heavy rain. Always follow the advice of local staff and authorities, and confirm the day's conditions before choosing between the falls and the city."
+>
+  <h2>Who this backup is for</h2>
+  <p>
+    This page is for the traveller who has planned a falls trip and then meets rain, a washed-out rural road or
+    a local restriction. It is not a failure to change plan; it is the sensible response. Bastar's monsoon
+    delivers the falls at their most dramatic, but it also makes rural roads slower and the river more
+    dangerous. Some days, the right answer is to stay in Jagdalpur and see the city instead.
+  </p>
+
+  <h2>Condition on the day versus sensible plan</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th>Condition you find</th><th>Sensible plan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Light rain, roads open</td><td>Go, but allow a comfortable margin and take rain gear.</td></tr>
+        <tr><td>Heavy, steady rain</td><td>Prefer the Jagdalpur city sights; check again later.</td></tr>
+        <tr><td>Road reported flooded or unsafe</td><td>Do not travel that road; use the city alternatives.</td></tr>
+        <tr><td>Local staff advise against visiting</td><td>Stop. Do not press on, whatever your schedule says.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>City alternatives in Jagdalpur</h2>
+  <p>
+    Because Jagdalpur is the base for every plan, the backup is already at hand. Three named city sights let you
+    salvage a wet day without a long drive:
+  </p>
+  <ul>
+    <li><a href="/anthropological-museum-jagdalpur/">The Anthropological Museum</a> — an indoor stop built around Bastar's tribal culture, which suits a rainy afternoon.</li>
+    <li><a href="/bastar-palace/">Bastar Palace</a> — the city's royal history; the Bastar princely state is dated to 1324 in the site's sourced historical background.</li>
+    <li><a href="/dalpat-sagar-lake/">Dalpat Sagar</a> — a calm city waterbody for a short, easy walk between showers.</li>
+  </ul>
+  <p>
+    None of these depends on the Indravati running high, so they stand in for the falls when the falls are out of
+    reach.
+  </p>
+
+  <h2>Why the monsoon is the best and the worst at once</h2>
+  <p>
+    In the monsoon the river spreads into several channels and the water turns reddish-brown from iron-rich
+    laterite soil. That is exactly the spectacle people come for, and it is why July to October is listed as the
+    best season. The same rain, though, is what closes tracks, raises the river and makes wet rock dangerous.
+    The best water and the worst safety come in the same weeks. Read the
+    <a href="/monsoon-safety/">monsoon safety notes</a> so you can enjoy the season without taking chances.
+  </p>
+
+  <h2>A rainy-day running order</h2>
+  <ol class="guide-steps">
+    <li><strong>Check the morning's conditions first.</strong> Ask locally about the road and the falls area before deciding anything.</li>
+    <li><strong>If it is clearly unsafe, stay in the city.</strong> Move the day to an indoor or short-walk sight rather than the long rural drive.</li>
+    <li><strong>Keep the day flexible.</strong> If the rain eases, a late move towards the falls may become sensible; if not, stay put.</li>
+    <li><strong>Eat and rest well.</strong> A wet day is a good moment to slow down and keep energy for a better day tomorrow.</li>
+    <li><strong>Rebook the falls for the next clear window.</strong> A falls visit is worth waiting a day for.</li>
+  </ol>
+
+  <h2>Practical notes</h2>
+  <div class="callout callout--warn">
+    <strong>Never override local advice</strong>
+    <p>If a local authority or a member of staff advises against going to the falls, do not press on. No view of the waterfall is worth a flooded road or a fast river. This is the one rule that outranks every plan on this site.</p>
+  </div>
+  <div class="callout callout--info">
+    <strong>A backup is still a good day</strong>
+    <p>Jagdalpur's museum, palace and lake turn a washed-out morning into a real one. For Hindi readers, read <a href="/">the full Hindi guide</a>.</p>
+  </div>
+</GuideLayout>

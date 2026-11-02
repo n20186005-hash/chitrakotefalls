@@ -1,0 +1,123 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+---
+
+<GuideLayout
+  title="Hotels in Jagdalpur: The Base for Chitrakote"
+  description="Hotels in Jagdalpur are the practical base for Chitrakote Waterfalls and the rest of Bastar. Types of property by area, and what to confirm before you book."
+  eyebrow="Hotels"
+  heading="Which hotel area of Jagdalpur suits a Chitrakote trip?"
+  lede="Jagdalpur is the practical base for Chitrakote Waterfalls, about 38-40 km away, and for the rest of Bastar. This page groups the town's accommodation by type and area, and explains what to confirm yourself, since no property is verified here."
+  crumbs={[{ name: 'Food & stay', href: '/stay-near-chitrakote/' }, { name: 'Hotels in Jagdalpur' }]}
+  facts={[
+    { label: 'Role', value: 'Practical base for Bastar' },
+    { label: 'To the falls', value: 'About 38-40 km' },
+    { label: 'Connections', value: 'Road, rail and airport' },
+    { label: 'Confirm', value: 'Operation and rates' }
+  ]}
+  cluster="stay"
+  showMap={false}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.incredibleIndia]}
+  related={[
+    { name: 'Stay near Chitrakote or in Jagdalpur?', href: '/stay-near-chitrakote/', desc: 'The central accommodation decision' },
+    { name: 'Food near Chitrakote Waterfalls', href: '/food-near-chitrakote/', desc: 'What to expect on the day of the drive' },
+    { name: 'Jagdalpur railway station to Chitrakote', href: '/jagdalpur-railway-to-chitrakote/', desc: 'Arriving by train and heading out' },
+    { name: 'Jagdalpur airport to Chitrakote', href: '/jagdalpur-airport-to-chitrakote/', desc: 'Arriving by air and heading out' }
+  ]}
+  verify="Confirm directly that any property is currently operating and what it charges on your dates, as this guide verifies neither. No rates, room counts or facilities are stated here."
+>
+  <h2>Is Jagdalpur the right base for Chitrakote?</h2>
+  <p>
+    Yes, for most travellers. Jagdalpur is the Bastar district headquarters, and it is where the real
+    choice of accommodation, food and transport sits. Chitrakote Waterfalls are about 38–40 km away, and
+    the town is connected by road, rail and an airport, so it works both as a base for the falls and as a
+    starting point for the rest of Bastar.
+  </p>
+  <p>
+    There is no town at the falls — only Tiratha village, the viewing area and a small cluster of seasonal
+    facilities — so Jagdalpur is the practical place to sleep if you want choice and easy onward travel.
+    If you specifically want to be beside the falls, read the
+    <a href="/stay-near-chitrakote/">Stay near Chitrakote page</a> first.
+  </p>
+
+  <h2>Accommodation by type, not by name</h2>
+  <p>
+    Rather than pointing at specific businesses, it is more useful to know the categories of property you
+    will find in a district headquarters town. Match the category to your needs, then confirm the details
+    yourself.
+  </p>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th>Type of property</th><th>Typical character</th><th>Best for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Budget lodges</td><td>Simple, functional rooms</td><td>Solo travellers and short overnight stops</td></tr>
+        <tr><td>Guesthouses</td><td>Small, often family-run</td><td>Quiet stays and a local feel</td></tr>
+        <tr><td>Mid-range hotels</td><td>A wider range of services</td><td>Families and longer stays</td></tr>
+        <tr><td>Higher-grade hotels</td><td>More amenities and space</td><td>Travellers wanting more comfort after the drive</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    These are descriptions of categories, not recommendations. This site names no property in this
+    category and verifies none of them.
+  </p>
+
+  <h2>Why location within Jagdalpur matters</h2>
+  <p>
+    Where you stay in town affects two things above all: how easily you arrive, and how early you can set
+    out for the falls. Being near the railway station helps if you are arriving by train, and being near
+    the airport helps if you are arriving by air. Being near the main town centre helps at the start and
+    end of the day, when you want food and supplies before the rural drive.
+  </p>
+  <ul>
+    <li><strong>Near the railway station</strong> — convenient for train arrivals and early departures.</li>
+    <li><strong>Near the airport</strong> — convenient for flights.</li>
+    <li><strong>Near the main town centre</strong> — best for food, shops and a quick start to the falls drive.</li>
+  </ul>
+  <p>
+    The <a href="/jagdalpur-railway-to-chitrakote/">railway page</a> and the
+    <a href="/jagdalpur-airport-to-chitrakote/">airport page</a> explain the arrival options in more
+    detail, and the <a href="/jagdalpur-to-chitrakote/">drive page</a> covers the trip to the falls.
+  </p>
+
+  <h2>Traveller type and the property that suits</h2>
+  <p>
+    A quick way to narrow the choice is to start from what kind of trip you are taking.
+  </p>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th>Traveller type</th><th>What tends to suit</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Solo traveller on a budget</td><td>Budget lodge or guesthouse</td><td>Simple base, close to transport</td></tr>
+        <tr><td>Family with children</td><td>Mid-range hotel near the centre</td><td>More services and easy access to food</td></tr>
+        <tr><td>Elderly visitors</td><td>A property with fewer stairs and closer to town</td><td>Less walking and easier logistics</td></tr>
+        <tr><td>Photographer chasing early light</td><td>Any base, but plan an early start</td><td>The distance to the falls is fixed either way</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Confirm operation and rates directly</h2>
+  <p>
+    Because nothing here is verified for current operation, the only safe approach is to confirm directly
+    before you book. Ask whether the property is open on your dates, what it charges, and what the
+    cancellation terms are. Do not rely on an older directory listing as proof that a place is running.
+  </p>
+  <div class="callout callout--verify">
+    <strong>Check before you commit</strong>
+    <p>Current operation, rates and cancellation terms all change over time and are not published here. Confirm them with the property itself.</p>
+  </div>
+  <p>
+    This site is an independent, non-commercial guide. It accepts no payment for any listing and does not
+    sell or recommend any business, so use it as a starting point and do your own checks. For meals, see
+    <a href="/vegetarian-restaurants-jagdalpur/">vegetarian restaurants in Jagdalpur</a> and
+    <a href="/food-near-chitrakote/">food near the falls</a>. For the
+    <a href="/">full Hindi guide</a>, read the main page, and you can also
+    <a href={POI.mapShort} target="_blank" rel="noopener noreferrer">open the falls location in Google
+    Maps ↗</a>.
+  </p>
+</GuideLayout>

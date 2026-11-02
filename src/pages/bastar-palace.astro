@@ -1,0 +1,121 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  name: 'Bastar Palace',
+  description:
+    'The historical palace of the Bastar rulers in Jagdalpur, a heritage site whose interior access is not guaranteed and must be confirmed.',
+  isAccessibleForFree: true,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Jagdalpur',
+    addressRegion: 'Chhattisgarh',
+    addressCountry: 'IN'
+  },
+  containedInPlace: { '@type': 'Place', name: 'Bastar, Chhattisgarh, India' }
+};
+---
+
+<GuideLayout
+  title="Bastar Palace: Jagdalpur's Royal Heritage and Access"
+  description="Bastar Palace is the historical palace of the Bastar rulers in Jagdalpur. Learn its heritage value, why interior access is not guaranteed, and how to pair it with the lake."
+  eyebrow="Royal heritage"
+  heading="Can you visit Bastar Palace in Jagdalpur?"
+  lede="Bastar Palace is the historical palace of the Bastar rulers in Jagdalpur. It is a heritage stop on a city day, but public access to the interiors is not guaranteed and must be confirmed when you arrive."
+  crumbs={[{ name: 'Nearby places', href: '/tirathgarh-waterfall/' }, { name: 'Bastar Palace' }]}
+  facts={[
+    { label: 'Type', value: 'Historical palace' },
+    { label: 'Where', value: 'Jagdalpur, Bastar' },
+    { label: 'Heritage', value: 'Seat of the Bastar rulers' },
+    { label: 'Access', value: 'Confirm on arrival' }
+  ]}
+  cluster="nearby"
+  showMap={false}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.incredibleIndia]}
+  related={[
+    { name: 'Dalpat Sagar Lake', href: '/dalpat-sagar-lake/', desc: 'The lakeside pairing in the city' },
+    { name: 'Anthropological Museum, Jagdalpur', href: '/anthropological-museum-jagdalpur/', desc: 'Bastar community culture nearby' },
+    { name: 'Half-day trip from Jagdalpur', href: '/half-day-trip-from-jagdalpur/', desc: 'Fit the city into a short visit' },
+    { name: 'Two-day Bastar waterfalls plan', href: '/two-day-bastar-waterfalls/', desc: 'Leave room for city time' }
+  ]}
+  verify="Whether the palace interior, any museum room or a specific courtyard is open to the public is not permanently published and can change. Confirm what is actually accessible when you arrive, rather than assuming a full tour."
+>
+  <h2>The short answer</h2>
+  <p>
+    Bastar Palace is the <strong>historical palace of the Bastar rulers</strong> in Jagdalpur. It is a heritage
+    site rather than an attraction with a fixed public circuit, so <strong>interior access is not
+    guaranteed</strong> and must be confirmed when you arrive. Even a look at the exterior and setting can be
+    worthwhile for anyone interested in the region's royal past.
+  </p>
+  <p>
+    Treat it as one part of a Jagdalpur city half day, not as a booked tour you can count on.
+  </p>
+
+  <h2>The seat of the Bastar rulers</h2>
+  <p>
+    The palace speaks to the long history of the Bastar princely state, which the site's sourced historical
+    background dates to 1324. For centuries the region was organised around its rulers, with Jagdalpur as their
+    seat, and the palace is the clearest surviving symbol of that era in the city. Its significance is as much
+    historical as architectural: it marks where Bastar's royal authority was centred.
+  </p>
+  <p>
+    That history threads through the rest of the city too. The nearby lake is associated with the same former
+    rulers, and the <a href="/anthropological-museum-jagdalpur/">Anthropological Museum</a> presents the
+    cultures of the communities who lived under that rule.
+  </p>
+
+  <h2>Why someone visiting Chitrakote also goes here</h2>
+  <p>
+    A Chitrakote trip is dominated by natural spectacle, and it is easy to leave Jagdalpur without learning
+    anything about its past. The palace is the quickest way to correct that, giving the visit a historical layer
+    that the waterfall alone cannot provide. It also suits travellers who have already given the falls their
+    time and want a calmer, more urban stop before moving on.
+  </p>
+  <p>
+    Since it is in the city, it costs very little in travel compared with a new excursion. The
+    <a href="/half-day-trip-from-jagdalpur/">half-day trip from Jagdalpur</a> page shows how a city segment can
+    sit alongside the outdoor days.
+  </p>
+
+  <h2>Pairing it with Dalpat Sagar</h2>
+  <p>
+    The palace and <a href="/dalpat-sagar-lake/">Dalpat Sagar</a> are both tied to the former rulers and both
+    sit in the same city, which makes them a natural pair. A sensible pattern is to see the palace while the
+    light and your attention are fresh, then walk or drive over to the lake for a slower, open-air finish to the
+    same outing.
+  </p>
+  <p>
+    If you want a third stop, the <a href="/anthropological-museum-jagdalpur/">Anthropological Museum</a>
+    completes the set with cultural context. Notes on what to expect at the lake, including the need to confirm
+    access, are on the Dalpat Sagar page.
+  </p>
+
+  <h2>How to combine it with a Chitrakote trip</h2>
+  <ol class="guide-steps">
+    <li>Keep the falls and the city on separate days, so neither is rushed.</li>
+    <li>Place the palace first in a city half day, while you still have energy for a heritage stop.</li>
+    <li>Confirm on arrival what, if anything, is open to visitors, and adjust your expectations immediately.</li>
+    <li>Continue to Dalpat Sagar for a low-effort, open-air end to the half day.</li>
+    <li>Add the museum if time and its own opening hours allow, or save it for another day.</li>
+  </ol>
+
+  <div class="callout callout--warn">
+    <strong>Do not assume a full public tour</strong>
+    <p>
+      Bastar Palace is not a standard ticketed monument with a guaranteed route through every room. Interior
+      access can be limited or unavailable. Plan to confirm what is open when you arrive, and treat the visit as
+      a heritage stop rather than a scheduled attraction.
+    </p>
+  </div>
+
+  <h2>What to confirm before you go</h2>
+  <p>
+    Confirm what is accessible at the palace on the day, along with the opening status of the lake and the
+    museum if you are making a set of it. None of these is permanently published. For the wider season and how
+    it shapes travel, see the <a href="/best-time-to-visit/">best time to visit</a> page. Hindi-speaking
+    travellers can read the <a href="/">full Hindi guide on the home page</a>.
+  </p>
+</GuideLayout>

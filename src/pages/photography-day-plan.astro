@@ -1,0 +1,98 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+---
+
+<GuideLayout
+  title="Chitrakote Photography Day Plan"
+  description="A photography day plan for Chitrakote built around light: soft early light, late-afternoon colour, monsoon spray and mood, and the evening illumination of the falls."
+  eyebrow="Photography"
+  heading="How do you plan a photography day at Chitrakote?"
+  lede="Build the day around light rather than distance. Soft early light, late-afternoon colour and, in season, the evening illumination are the three windows worth planning for."
+  crumbs={[{ name: 'Trip plans', href: '/one-day-chitrakote-narayanpal/' }, { name: 'Photography day plan' }]}
+  facts={[
+    { label: 'Base', value: 'Jagdalpur' },
+    { label: 'Plan around', value: 'Light, not distance' },
+    { label: 'Key windows', value: 'Early and late' },
+    { label: 'Season', value: 'July to October' }
+  ]}
+  cluster="itinerary"
+  showMap={false}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'Viewpoints and photography', href: '/viewpoints-photography/', desc: 'Where to stand and why' },
+    { name: 'Boat rides at Chitrakote', href: '/boat-rides/', desc: 'A different angle on the falls' },
+    { name: 'Best time to visit Chitrakote', href: '/best-time-to-visit/', desc: 'Water volume by season' },
+    { name: 'Monsoon safety at Chitrakote', href: '/monsoon-safety/', desc: 'Spray, wet rock and care' }
+  ]}
+  verify="Any permission requirement for tripods, drones or commercial photography, and whether the evening illumination is operating, must be confirmed locally on the day. Do not assume access or a lighting schedule."
+>
+  <h2>A plan built around light, not distance</h2>
+  <p>
+    Most Chitrakote itineraries are about getting there. A photography day is different: the falls are essentially
+    one subject, so the variable that matters is light. That means choosing the day's shape by when the light is
+    best rather than by how many places you can reach. You will still travel from Jagdalpur, published at about
+    38&ndash;40 km, but if the light is poor it is worth waiting, and if it is good it is worth staying. Start
+    with the <a href="/viewpoints-photography/">viewpoints and photography page</a> for where to stand.
+  </p>
+
+  <h2>Light through the day</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th>Relative block</th><th>What the light gives you</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Soft early light</td><td>Gentle, even tones and fewer visitors; good for wide shots of the whole horseshoe.</td></tr>
+        <tr><td>Midday</td><td>Hard, contrasty light and heat; better for detail, rest and scouting angles.</td></tr>
+        <tr><td>Late afternoon</td><td>Warmer colour and longer shadows; often the best all-round window.</td></tr>
+        <tr><td>After dusk</td><td>The evening illumination of the falls, when it is operating, changes the mood completely.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    These are relative blocks, not clock times. In the monsoon the light shifts with cloud and spray, so treat
+    the table as a guide and adapt to what the day actually gives you.
+  </p>
+
+  <h2>A photography running order</h2>
+  <ol class="guide-steps">
+    <li><strong>Arrive for the soft early light.</strong> This usually means leaving Jagdalpur early enough to be at the falls while the tones are gentle.</li>
+    <li><strong>Start with wide shots.</strong> Capture the full spread of the falls before the light hardens and crowds build.</li>
+    <li><strong>Use the middle of the day for scouting.</strong> Find the angles you want, rest, and keep your gear out of the heat.</li>
+    <li><strong>Return to your best angles for late afternoon.</strong> This is often when the colour is richest; if boats are running, a ride can add a fresh viewpoint.</li>
+    <li><strong>Decide on the evening illumination deliberately.</strong> If it is operating, staying for it means a later return; if not, leave with the daylight.</li>
+  </ol>
+
+  <h2>Protecting gear in monsoon spray</h2>
+  <p>
+    In the monsoon the falls throw up a lot of spray and the flow is at its most dramatic, tinted reddish-brown
+    by iron-rich laterite soil. Spray and fine mist are the enemy of lenses and electronics. Use a rain cover or
+    a simple plastic bag, keep a microfibre cloth handy, and avoid changing lenses in the open where mist can
+    settle on the sensor. Warm, humid conditions also fog lenses, so give glass time to adjust before you shoot.
+  </p>
+
+  <h2>Respecting barriers and other visitors</h2>
+  <p>
+    The best photograph is never worth a fall. Stay behind every barrier, do not step onto wet rock for a
+    composition, and keep the river edge clear of tripods. The falls are a shared space, so give other visitors
+    room and avoid blocking viewpoints with equipment and bags. In the wet season, wet stone and fast water make
+    the careful position the only position; see the <a href="/monsoon-safety/">monsoon safety notes</a>.
+  </p>
+
+  <h2>Practical notes</h2>
+  <p>
+    Before assuming anything about access, confirm locally whether tripods, drones or commercial shooting need a
+    permission, and whether the evening illumination is running. Those details are not fixed and are not worth
+    guessing. For water levels by season, the <a href="/best-time-to-visit/">best-time page</a> helps; for the
+    option of shooting from the water, see the <a href="/boat-rides/">boat rides page</a>.
+  </p>
+  <div class="callout callout--warn">
+    <strong>Confirm permission, do not assume it</strong>
+    <p>Rules on tripods, drones and commercial photography, and the schedule of the evening illumination, can change. Ask on the day and follow the answer, even if it changes your plan.</p>
+  </div>
+  <div class="callout callout--info">
+    <strong>Patience is the technique</strong>
+    <p>The falls reward waiting for the light far more than moving quickly. For Hindi readers, read <a href="/">the full Hindi guide</a>.</p>
+  </div>
+</GuideLayout>

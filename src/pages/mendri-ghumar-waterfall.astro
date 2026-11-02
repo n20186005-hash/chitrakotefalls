@@ -1,0 +1,154 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  name: 'Mendri Ghumar Waterfall',
+  description:
+    'A seasonal waterfall that Bastar district listings group with Tamda Ghumar on the Chitrakote route, whose flow depends entirely on rainfall.',
+  isAccessibleForFree: true,
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Chhattisgarh',
+    addressCountry: 'IN'
+  },
+  containedInPlace: { '@type': 'Place', name: 'Bastar, Chhattisgarh, India' }
+};
+---
+
+<GuideLayout
+  title="Mendri Ghumar Waterfall: Seasonal Flow Near Chitrakote"
+  description="Mendri Ghumar is a rain-fed seasonal waterfall on the Chitrakote route in Bastar. Here is how to find out if it is flowing, and how it differs from Chitrakote."
+  eyebrow="Seasonal flow"
+  heading="Does Mendri Ghumar Waterfall have water right now?"
+  lede="Mendri Ghumar is a seasonal waterfall that Bastar district listings group with Tamda Ghumar on the Chitrakote route. It flows after rain and can be dry otherwise, so the only reliable way to know is to ask locally."
+  crumbs={[{ name: 'Nearby places', href: '/tirathgarh-waterfall/' }, { name: 'Mendri Ghumar' }]}
+  facts={[
+    { label: 'Type', value: 'Seasonal waterfall' },
+    { label: 'District', value: 'Bastar, Chhattisgarh' },
+    { label: 'Paired with', value: 'Tamda Ghumar' },
+    { label: 'Water source', value: 'Rainfall only' }
+  ]}
+  cluster="nearby"
+  showMap={false}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'Tamda Ghumar Waterfall', href: '/tamda-ghumar-waterfall/', desc: 'The seasonal fall usually visited with this one' },
+    { name: 'Chitrakote, Tamda and Mendri route', href: '/chitrakote-tamda-mendri-route/', desc: 'How the three fit one drive' },
+    { name: 'Monsoon safety at Chitrakote', href: '/monsoon-safety/', desc: 'Rain brings water and risk together' },
+    { name: 'Best time to visit Chitrakote', href: '/best-time-to-visit/', desc: 'When the water is at its strongest' }
+  ]}
+  verify="Water flow, the state of the access track and any local restrictions at Mendri Ghumar are not permanently published. Ask a driver or people around the Chitrakote area on the day, and be prepared for the fall to be dry."
+>
+  <h2>The short answer</h2>
+  <p>
+    Mendri Ghumar is a seasonal waterfall that the Bastar district administration lists together with Tamda
+    Ghumar on the Chitrakote route. Its water comes from rain, not from a permanent source, so its flow rises
+    after wet weather and can fall away to nothing in dry months. When it is running, it is a genuine little
+    waterfall; when it is not, there is simply no waterfall to see.
+  </p>
+  <p>
+    That single fact should shape every decision around it: <strong>check the flow before you travel</strong>,
+    and treat a visit as a bonus rather than a guaranteed sight.
+  </p>
+
+  <h2>Why a seasonal fall must never be sold as year-round</h2>
+  <p>
+    Some waterfalls are fed by glaciers, by a river, or by a dam release, and can be counted on most of the
+    year. Mendri Ghumar is none of those. It depends on the monsoon soaking the land above it. The district
+    sources say this plainly when they describe these falls as seasonal, and they do so because visitors who
+    arrive out of season and find no water understandably feel misled.
+  </p>
+  <p>
+    Honest framing also protects your itinerary. A traveller who knows the fall may be dry plans a Chitrakote
+    trip with an optional stop. A traveller who believes it is permanent may drive out specifically for it and
+    come away disappointed, having used time that could have gone into the main falls or another point on the
+    route.
+  </p>
+
+  <h2>How to ask locally whether water is flowing</h2>
+  <p>
+    No official page can tell you the flow on a given day, so the answer has to come from someone on the
+    ground. A few pointed questions work far better than a vague one.
+  </p>
+  <ol class="guide-steps">
+    <li>Ask whether the fall has water <strong>right now</strong>, rather than whether it is a nice place. The two answers often differ.</li>
+    <li>Ask when it last rained in the area. After weeks of dry weather, expect little flow even late in the wet season.</li>
+    <li>Ask about the access track. A small stream crossing or a rutted, muddy stretch can matter more than the flow itself.</li>
+    <li>Ask a second person if the first answer is vague. Drivers who regularly work this route and people around the Chitrakote area usually know the current state.</li>
+  </ol>
+
+  <h2>How Mendri Ghumar's character differs from Chitrakote</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <tbody>
+        <tr><th>Shape</th><td>Chitrakote is one wide horseshoe curtain; Mendri is a small stream fall you can approach closely.</td></tr>
+        <tr><th>Scale</th><td>Chitrakote is monumental; Mendri is intimate and quick to see.</td></tr>
+        <tr><th>Water source</th><td>Chitrakote sits on the Indravati river; Mendri depends purely on rain.</td></tr>
+        <tr><th>Reliability</th><td>Chitrakote has a strong season and a low season; Mendri can vanish completely between rains.</td></tr>
+        <tr><th>Time needed</th><td>Chitrakote deserves a long stop; Mendri needs only a short one when it is flowing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The two are not rivals. They are deliberately different experiences, and the difference is the point.
+  </p>
+
+  <h2>Why someone visiting Chitrakote also goes here</h2>
+  <p>
+    Having stood at the wide curtain at Chitrakote, many visitors want to see a Bastar stream up close, and a
+    small rain-fed fall is the easiest way to do it without leaving the route. Mendri offers that change of
+    scale, plus a look at the forested country between the main sites.
+  </p>
+  <p>
+    It is also easy to schedule, since the district already groups it with the Chitrakote route rather than
+    treating it as a separate trip. If you are weighing whether the detour is worth it, the
+    <a href="/chitrakote-tamda-mendri-route/">Chitrakote, Tamda and Mendri route</a> page sets out how the
+    three points sit together.
+  </p>
+
+  <h2>Why visit Mendri and Tamda together</h2>
+  <p>
+    The two seasonal falls are usually mentioned as a pair because they are on the same route and share the
+    same rainfall logic. That makes them efficient: one detour covers both, and if recent rain has fed one,
+    the other is likely to have water too. Conversely, if the area has been dry, both are likely to be low.
+  </p>
+  <p>
+    If you are deciding how to spend a day out from Jagdalpur, the <a href="/half-day-trip-from-jagdalpur/">half-day trip</a>
+    and <a href="/one-day-chitrakote-narayanpal/">one-day plan</a> pages show where a pair of seasonal stops can
+    realistically sit alongside the main falls. Rain also brings its own risks, covered on the
+    <a href="/monsoon-safety/">monsoon safety</a> page.
+  </p>
+
+  <h2>Setting expectations honestly</h2>
+  <p>
+    The kindest thing this page can do is be blunt: Mendri Ghumar is not a sure thing. Arrive expecting a
+    permanent waterfall and you may well be disappointed at some point in the year; arrive hoping to see a
+    Bastar stream in flow after rain and you will often be delighted. The site rewards the second mindset and
+    punishes the first.
+  </p>
+  <p>
+    That is equally true of the seasonal falls on the Chitrakote route as a group, which is why they belong as
+    optional extra stops rather than fixed appointments. Confirm the flow, visit if conditions are right, and
+    keep the main falls as the reason you travelled in the first place.
+  </p>
+
+  <div class="callout callout--warn">
+    <strong>Do not plan a trip that only works if it is flowing</strong>
+    <p>
+      Mendri Ghumar is rain-fed and can be completely dry. If your plan collapses because there is no water
+      here, it was not a robust plan. Anchor the day on Chitrakote, keep Mendri as an optional extra, and
+      confirm its flow locally before travelling.
+    </p>
+  </div>
+
+  <h2>What to check before you go</h2>
+  <p>
+    Confirm three things: that rain has fallen recently, that the fall is running now, and that the access
+    track is passable. Opening and access rules for small seasonal sites like this are not permanently
+    published, so check locally. The <a href="/best-time-to-visit/">best time to visit</a> page explains the
+    wider season, and the <a href="/">full Hindi guide on the home page</a> covers the same points in Hindi.
+  </p>
+</GuideLayout>

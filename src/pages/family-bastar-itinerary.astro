@@ -1,0 +1,93 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+---
+
+<GuideLayout
+  title="Family Trip to Chitrakote and Bastar"
+  description="A low-effort family plan for Chitrakote and Bastar: short blocks, rest stops, Jagdalpur as the base, avoiding the monsoon peak and keeping children safe away from the water."
+  eyebrow="With family"
+  heading="How do you plan Chitrakote for a family with children?"
+  lede="Keep it short and slow. Base yourself in Jagdalpur, visit the falls in the cooler part of the day, rest often, and keep everyone well back from wet rock and the river edge."
+  crumbs={[{ name: 'Trip plans', href: '/one-day-chitrakote-narayanpal/' }, { name: 'Family itinerary' }]}
+  facts={[
+    { label: 'Base', value: 'Jagdalpur' },
+    { label: 'Pace', value: 'Short blocks, frequent rest' },
+    { label: 'Safest season', value: 'After the monsoon peak' },
+    { label: 'Watch', value: 'Wet rock and river edge' }
+  ]}
+  cluster="itinerary"
+  showMap={false}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'Chitrakote with kids', href: '/with-kids/', desc: 'Family-focused practicalities' },
+    { name: 'Accessibility and facilities', href: '/accessibility-facilities/', desc: 'What to expect on site' },
+    { name: 'Best time to visit Chitrakote', href: '/best-time-to-visit/', desc: 'Choosing easier conditions' },
+    { name: 'Monsoon safety at Chitrakote', href: '/monsoon-safety/', desc: 'Why the rains need care' }
+  ]}
+  verify="Path surfaces, railings, the amount of walking and any facilities available at the falls area can change with season and maintenance. Check the day's conditions and ask staff about the easiest route for children or elderly travellers."
+>
+  <h2>Who this low-effort plan suits</h2>
+  <p>
+    This plan is for families travelling with young children or elderly relatives, and for anyone who wants the
+    falls without a long, tiring day. The aim is a single anchor visit done comfortably, not a checklist of
+    sights. That means fewer stops, more rest, and a willingness to leave early if anyone has had enough. If you
+    are travelling with children or older companions, the <a href="/with-kids/">with-kids page</a> and the
+    <a href="/accessibility-facilities/">facilities page</a> add detail on what to expect on the ground.
+  </p>
+
+  <h2>Recommended versus avoid</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th>Recommended</th><th>Avoid</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Arriving at the falls in the cooler, earlier part of the day</td><td>Arriving after dark or late in the day</td></tr>
+        <tr><td>One main stop, with optional short additions</td><td>Cramming the falls, a cave and a second waterfall into one day</td></tr>
+        <tr><td>Frequent water and rest breaks</td><td>Long unbroken stretches in the car</td></tr>
+        <tr><td>Well back from wet rock and the river edge</td><td>Standing on slick ledges for a photograph</td></tr>
+        <tr><td>A season just after the monsoon peak</td><td>The heaviest monsoon weeks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>A gentle running order</h2>
+  <ol class="guide-steps">
+    <li><strong>Start from Jagdalpur in the morning.</strong> The published distance to the falls is about 38&ndash;40 km. Allow a comfortable margin and treat it as road distance, not time.</li>
+    <li><strong>Break the journey once.</strong> A short stop partway helps children and older travellers, and keeps the arrival calm.</li>
+    <li><strong>Give the falls a relaxed block.</strong> Use the viewpoints, sit down when needed, and let everyone set the pace. Do not hurry to the next thing.</li>
+    <li><strong>Add only one optional extra.</strong> Narayanpal Temple nearby is the easiest add-on; skip anything further in a different direction.</li>
+    <li><strong>Return before dark.</strong> A tired family and an unlit rural road are a poor combination, so leave well before evening.</li>
+  </ol>
+
+  <h2>Keeping everyone safe near the water</h2>
+  <p>
+    The falls are a wide horseshoe over a rocky ledge, and in the monsoon the river spreads into several channels
+    with a strong, reddish-brown flow. Wet rock around viewpoints is slippery and the river edge is not a
+    playground. Keep children within arm's reach, stay behind any barriers, and set the rule before you arrive
+    that nobody stands on slick stone for a photo. The <a href="/monsoon-safety/">monsoon safety page</a>
+    explains why the wet season needs extra care.
+  </p>
+
+  <h2>Facilities as types, not promises</h2>
+  <p>
+    Around the falls, facilities are limited and seasonal. Think in terms of types rather than specific
+    businesses: basic viewpoints with some walking, occasional washrooms, and simple refreshment options that may
+    or may not be open. For a guaranteed proper meal, a clean washroom and a choice of accommodation, Jagdalpur
+    is the reliable base; the <a href="/hotels-in-jagdalpur/">Jagdalpur accommodation page</a> describes the
+    range as types. Carry water, snacks and any medication you may need, because services on the rural stretch
+    are basic.
+  </p>
+
+  <h2>Practical notes</h2>
+  <p>
+    Choose your dates for easier conditions if you can. The listed best season for the falls is July to October,
+    but the very heaviest rain weeks are the hardest for a family. A visit just outside that peak can give you
+    good water with calmer logistics; the <a href="/best-time-to-visit/">best-time page</a> helps you weigh it.
+  </p>
+  <div class="callout callout--info">
+    <strong>Less is more with a family</strong>
+    <p>One good look at the falls beats three rushed stops. Keep the day small, keep everyone safe, and the trip will be remembered well. For Hindi readers, read <a href="/">the full Hindi guide</a>.</p>
+  </div>
+</GuideLayout>

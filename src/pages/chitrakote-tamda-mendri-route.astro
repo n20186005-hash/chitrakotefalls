@@ -1,0 +1,97 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+---
+
+<GuideLayout
+  title="Chitrakote, Tamda Ghumar and Mendri Ghumar Route"
+  description="The seasonal waterfall route from Chitrakote adds Tamda Ghumar and Mendri Ghumar, but only when rain has been recent. How to judge the day and when to skip it."
+  eyebrow="Seasonal route"
+  heading="Is the Tamda and Mendri route worth adding?"
+  lede="Only when rain has been recent. These two waterfalls are listed on the Chitrakote route but they are seasonal, so in dry months the detour can end at bare rock."
+  crumbs={[{ name: 'Trip plans', href: '/one-day-chitrakote-narayanpal/' }, { name: 'Tamda and Mendri route' }]}
+  facts={[
+    { label: 'Base', value: 'Jagdalpur' },
+    { label: 'Direction', value: 'Chitrakote side' },
+    { label: 'Type', value: 'Seasonal waterfalls' },
+    { label: 'Depends on', value: 'Recent rainfall' }
+  ]}
+  cluster="itinerary"
+  showMap={false}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'Tamda Ghumar Waterfall', href: '/tamda-ghumar-waterfall/', desc: 'What to expect at this stop' },
+    { name: 'Mendri Ghumar Waterfall', href: '/mendri-ghumar-waterfall/', desc: 'The second seasonal fall' },
+    { name: 'Best time to visit Chitrakote', href: '/best-time-to-visit/', desc: 'Season and water volume' },
+    { name: 'Monsoon safety at Chitrakote', href: '/monsoon-safety/', desc: 'Wet-season precautions' }
+  ]}
+  verify="Whether Tamda Ghumar and Mendri Ghumar are flowing, and whether the access tracks are passable, changes with rainfall year to year. Ask locally on the day instead of assuming either waterfall is running."
+>
+  <h2>Who the seasonal circuit is for</h2>
+  <p>
+    This plan is for travellers who are already in Bastar during or shortly after the rains and who have spare
+    time beyond <a href="/one-day-chitrakote-narayanpal/">the falls and Narayanpal</a>. Tamda Ghumar and Mendri
+    Ghumar are listed on the Chitrakote route by the district administration, but both are described as
+    seasonal. That single word decides everything. If rain has been recent, they can be a genuine addition to a
+    day already heading towards the falls. If the season is dry, they are a poor bet and the detour can consume
+    time for no reward.
+  </p>
+
+  <h2>How to judge the day</h2>
+  <p>
+    You cannot judge these falls from a webpage written months earlier. The only reliable signal is the weather
+    of the last few days plus local knowledge on the morning itself. Before committing, ask at your base in
+    Jagdalpur whether the two falls are running and whether the approach tracks are passable. If the answer is
+    vague or negative, treat the circuit as off. It is also worth comparing the season as a whole on the
+    <a href="/best-time-to-visit/">best-time page</a> before you build a day around seasonal water.
+  </p>
+
+  <h2>The running order</h2>
+  <ol class="guide-steps">
+    <li><strong>Start from Jagdalpur in the morning.</strong> The Chitrakote route is roughly 38&ndash;40 km; the seasonal stops sit on or near that way. Leaving early keeps daylight for the return.</li>
+    <li><strong>Decide at the start whether the circuit is on.</strong> Confirm recent rainfall and local access before you leave, not halfway through the day.</li>
+    <li><strong>Visit whichever of the two seasonal falls is running.</strong> If only one is flowing, see that one and skip the other rather than driving to dry rock.</li>
+    <li><strong>Keep the main falls as the anchor.</strong> Chitrakote itself does not depend on the last shower, so it remains the reliable part of the day.</li>
+    <li><strong>Return before dark.</strong> The rural stretches are unlit in places. Allow a comfortable margin and confirm the road on the day.</li>
+  </ol>
+
+  <h2>Recent rainfall versus whether the plan is worth it</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th>Conditions you find</th><th>Is the detour worth it?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Heavy rain in the last few days</td><td>Usually worth it; the falls should be flowing strongly.</td></tr>
+        <tr><td>Light or patchy recent rain</td><td>Uncertain; confirm locally before committing.</td></tr>
+        <tr><td>No rain for a long stretch</td><td>Usually not worth it; expect little or no flow.</td></tr>
+        <tr><td>Rain now but tracks flooded or unsafe</td><td>Skip it; safety and access come first.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    This table is about likelihood, not a promise. The falls are seasonal, and the same date in two different
+    years can look very different.
+  </p>
+
+  <h2>The risk of a wasted detour</h2>
+  <div class="callout callout--warn">
+    <strong>A dry detour costs you the day</strong>
+    <p>If you add Tamda and Mendri in a dry spell, you can spend part of your limited daylight reaching pools with little or no water. That detour is then subtracted from the time you have at Chitrakote itself. When in doubt, protect the main falls and treat the seasonal stops as a bonus, not a target.</p>
+  </div>
+  <p>
+    The same caution applies to <a href="/chitradhara-waterfall/">Chitradhara</a>, another seasonal waterfall
+    listed in the Potanar area. None of them should be the reason a long trip is made in the wrong season.
+  </p>
+
+  <h2>Practical notes</h2>
+  <p>
+    If the monsoon is running, read the <a href="/monsoon-safety/">monsoon safety notes</a> first: seasonal
+    falls are exactly when paths are slippery and water levels rise quickly. Carry water, wear grip footwear and
+    keep clear of wet rock and fast water.
+  </p>
+  <div class="callout callout--info">
+    <strong>Build the day around the main falls</strong>
+    <p>Make Chitrakote the fixed point and treat the seasonal stops as optional. That way, a dry or unsafe detour never ruins the day. For Hindi readers, read <a href="/">the full Hindi guide</a>.</p>
+  </div>
+</GuideLayout>

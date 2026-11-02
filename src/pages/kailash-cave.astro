@@ -1,0 +1,124 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  name: 'Kailash Cave',
+  description:
+    'A cave in the same Kanger Valley forest area of Bastar as Kotumsar, known for its cave formations, with visiting rules that must be confirmed locally.',
+  isAccessibleForFree: true,
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Chhattisgarh',
+    addressCountry: 'IN'
+  },
+  containedInPlace: { '@type': 'Place', name: 'Bastar, Chhattisgarh, India' }
+};
+---
+
+<GuideLayout
+  title="Kailash Cave: Formations and Visiting Rules in Bastar"
+  description="Kailash Cave is a cave in the Kanger Valley forest area of Bastar known for its formations. Visiting rules and access must be confirmed locally before any trip."
+  eyebrow="Cave country"
+  heading="What is Kailash Cave, and how is it different from Kotumsar?"
+  lede="Kailash Cave is another cave in the same Kanger Valley forest area as Kotumsar, known for its cave formations. Visiting rules and access must be confirmed locally, and it works best as part of a forest day."
+  crumbs={[{ name: 'Nearby places', href: '/tirathgarh-waterfall/' }, { name: 'Kailash Cave' }]}
+  facts={[
+    { label: 'Type', value: 'Cave with formations' },
+    { label: 'Area', value: 'Kanger Valley forest' },
+    { label: 'Paired with', value: 'Kotumsar Cave' },
+    { label: 'Rules', value: 'Confirm locally' }
+  ]}
+  cluster="nearby"
+  showMap={false}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.map]}
+  related={[
+    { name: 'Kotumsar Cave', href: '/kotumsar-cave/', desc: 'The better known cave in the same forest' },
+    { name: 'Kanger Valley National Park', href: '/kanger-valley-national-park/', desc: 'The protected area both caves sit in' },
+    { name: 'Tirathgarh Waterfall', href: '/tirathgarh-waterfall/', desc: 'A fall in the same direction' },
+    { name: 'Rainy-day backup plan', href: '/rainy-day-backup-plan/', desc: 'Indoor options when weather turns' }
+  ]}
+  verify="Whether Kailash Cave is open, whether it requires a permit or guide, and any seasonal or conservation restriction are not permanently published. Confirm locally on the day, and accept that the cave may be closed."
+>
+  <h2>The short answer</h2>
+  <p>
+    Kailash Cave is a cave in the <strong>same Kanger Valley forest area</strong> as Kotumsar, and it is known
+    for its <strong>cave formations</strong>. It is most useful as part of a forest day rather than a standalone
+    goal, and its visiting rules and access must be confirmed locally, because they are not fixed.
+  </p>
+  <p>
+    If Kotumsar is the cave most travellers have heard of, Kailash is the quieter companion in the same
+    landscape, and the two are best thought of together.
+  </p>
+
+  <h2>Known for its cave formations</h2>
+  <p>
+    Kailash Cave's interest lies in what has formed inside it. Over a very long period, water moving through
+    rock leaves behind shapes and deposits that give a cave its character. That is what draws visitors here: an
+    interior shaped by geology, seen in dim light and often on a guided or controlled route.
+  </p>
+  <p>
+    Because these formations are delicate and slow to grow, protective rules matter far more than they would at
+    an open attraction. Handle nothing, touch nothing, and follow whatever route and restrictions you are given.
+    The <a href="/kanger-valley-national-park/">Kanger Valley National Park</a> page explains the protected
+    setting that both this cave and <a href="/kotumsar-cave/">Kotumsar Cave</a> sit within.
+  </p>
+
+  <h2>How it differs from Kotumsar Cave</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <tbody>
+        <tr><th>Reputation</th><td>Kotumsar is the cave travellers ask about first; Kailash is the quieter companion.</td></tr>
+        <tr><th>Focus</th><td>Kailash is especially noted for its cave formations; Kotumsar is the well known cave of the area.</td></tr>
+        <tr><th>Setting</th><td>Both sit in the same Kanger Valley forest, so the surrounding landscape is shared.</td></tr>
+        <tr><th>Access</th><td>Either can be restricted by season and conservation rules, and both must be confirmed locally.</td></tr>
+        <tr><th>Best use</th><td>Neither needs to be the whole day; together they suit a forest-and-caves outing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Why someone visiting Chitrakote also goes here</h2>
+  <p>
+    Chitrakote is about open water and daylight; a cave is about enclosure, darkness and slow geology. Visitors
+    who enjoy variety often want both in the same trip, because the two experiences exercise completely
+    different kinds of attention. It is also a way to see a side of Bastar that the falls route never touches:
+    the forest and cave country of the Kanger Valley side.
+  </p>
+  <p>
+    As an indoor-style attraction, a cave is also useful on days when rain keeps you away from open viewpoints,
+    though its own rules still apply. The <a href="/rainy-day-backup-plan/">rainy-day backup plan</a> covers
+    other options of that kind.
+  </p>
+
+  <h2>Combining the caves with a Kanger Valley day</h2>
+  <ol class="guide-steps">
+    <li>Treat the forest as the unit of the day, with caves and the nearby waterfall as stops inside it.</li>
+    <li>Check which caves are open before you travel, since either one can be closed at short notice.</li>
+    <li>Ask what each cave requires: a permit, a guide, a fixed route, or specific footwear rules.</li>
+    <li>Do not overfill the day. Rules, walking and waiting can add up, so plan fewer stops rather than more.</li>
+    <li>Keep a flexible order so a closure at one cave does not derail the rest of the outing.</li>
+  </ol>
+  <p>
+    Pairing the caves with the waterfall in the same direction makes a coherent day, as described on the
+    <a href="/tirathgarh-waterfall/">Tirathgarh</a> page. The key is to confirm everything locally, because
+    nothing about cave access here is permanently fixed.
+  </p>
+
+  <div class="callout callout--warn">
+    <strong>Never plan around a specific cave without checking</strong>
+    <p>
+      Kailash Cave can be closed for conservation, safety or season, and any of those can change at short
+      notice. Confirm its status on the day, and have another stop ready in case it is shut.
+    </p>
+  </div>
+
+  <h2>What to confirm before you go</h2>
+  <p>
+    Confirm opening, permits and any restriction locally, since none of it is permanently published. For the
+    wider season that shapes travel in Bastar, see the <a href="/best-time-to-visit/">best time to visit</a>
+    page, and for orientation, the <a href="/location/">Chitrakote location</a> page. Hindi-speaking readers
+    can use the <a href="/">full Hindi guide on the home page</a>.
+  </p>
+</GuideLayout>

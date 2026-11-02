@@ -1,0 +1,240 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL, POI, UPDATED, type Source, CLUSTER_LABEL, type Cluster } from '../data/site';
+
+interface Crumb {
+  name: string;
+  href?: string;
+}
+interface RelatedLink {
+  name: string;
+  href: string;
+  desc?: string;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  heading,
+  lede,
+  crumbs = [],
+  updated = UPDATED,
+  facts = [],
+  hindi,
+  sources = [],
+  related = [],
+  verify,
+  extra,
+  heroImage = '/images/chitrakote-hero.jpg',
+  heroAlt = 'Chitrakote Waterfalls, Indravati River, Tiratha, Jagdalpur (Bastar, Chhattisgarh)',
+  cluster,
+  showMap = false
+} = Astro.props as {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  lede: string;
+  crumbs?: Crumb[];
+  updated?: string;
+  facts?: { label: string; value: string }[];
+  hindi?: { heading: string; paragraphs: string[] };
+  sources?: Source[];
+  related?: RelatedLink[];
+  verify?: string;
+  extra?: Record<string, unknown>;
+  heroImage?: string;
+  heroAlt?: string;
+  cluster?: Cluster;
+  showMap?: boolean;
+};
+
+const fullTitle = `${title} | Chitrakote Waterfalls`;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const ogImage = new URL(heroImage, SITE_URL).href;
+const heroSrc = new URL(heroImage, SITE_URL).href;
+
+const trail: Crumb[] = [{ name: 'Home', href: '/' }, ...crumbs];
+const breadcrumbList = {
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.name,
+    item: c.href ? new URL(c.href, SITE_URL).href : canonical
+  }))
+};
+
+const webpage = {
+  '@type': 'WebPage',
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: fullTitle,
+  description,
+  inLanguage: 'en',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': `${SITE_URL}/#attraction` },
+  datePublished: '2026-11-02',
+  dateModified: updated,
+  breadcrumb: { '@id': `${canonical}#breadcrumb` }
+};
+const breadcrumbNode = { ...breadcrumbList, '@id': `${canonical}#breadcrumb` };
+
+const graph: Record<string, unknown>[] = [webpage, breadcrumbNode];
+if (extra) graph.push(extra);
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+
+const clusterName = cluster ? CLUSTER_LABEL[cluster] : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="Chitrakote Waterfalls Guide" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={heroAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="theme-color" content="#0c3934" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script is:inline src="/analytics.js"></script>
+</head>
+<body class="guide-shell">
+  <Header lang="en" />
+  <main>
+    <section class="guide-hero">
+      <img class="guide-hero-media" src={heroSrc} alt={heroAlt} width="1920" height="1080" fetchpriority="high" />
+      <div class="container guide-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          {trail.map((c, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">→</span>}
+              {c.href ? <a href={c.href}>{c.name}</a> : <span>{c.name}</span>}
+            </>
+          ))}
+        </nav>
+        <p class="eyebrow">{eyebrow}</p>
+        <h1>{heading}</h1>
+        <p class="guide-lede">{lede}</p>
+        <p class="guide-meta">
+          <span>{clusterName ?? 'Bastar · Chhattisgarh'}</span>
+          <span>Updated <time datetime={updated}>{updated}</time></span>
+          <a href={POI.mapShort} target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+        </p>
+      </div>
+    </section>
+
+    {facts.length > 0 && (
+      <section class="fact-river" aria-label="Key facts">
+        <div class="container fact-row">
+          {facts.map((f) => (
+            <div class="fact"><small>{f.label}</small><strong>{f.value}</strong></div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {showMap && (
+      <section class="section" aria-label="Map">
+        <div class="container">
+          <div class="map-shell">
+            <iframe
+              src={POI.mapEmbed}
+              title="Google Map — Chitrakote Waterfalls, Tiratha, Bastar"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <article class="section guide-article">
+      <div class="container guide-prose">
+        <slot />
+
+        {hindi && (
+          <section class="hindi-block" lang="hi-IN" aria-labelledby="hindi-heading">
+            <p class="eyebrow">हिंदी में संक्षेप</p>
+            <h2 id="hindi-heading">{hindi.heading}</h2>
+            {hindi.paragraphs.map((p) => <p>{p}</p>)}
+            <p class="hindi-block-link">
+              <a href="/">पूरी हिंदी मार्गदर्शिका (मुख्य पृष्ठ) पढ़ें →</a>
+            </p>
+          </section>
+        )}
+
+        {verify && (
+          <aside class="callout callout--verify" role="note">
+            <strong>Please verify before you travel</strong>
+            <p>{verify}</p>
+          </aside>
+        )}
+      </div>
+    </article>
+
+    <section class="section guide-foot" aria-label="Sources and related pages">
+      <div class="container guide-foot-grid">
+        <div>
+          <p class="eyebrow">Sources</p>
+          <h2 class="guide-sub">Where this information comes from</h2>
+          <p class="lead">
+            This is an independent visitor guide. It is not affiliated with any government
+            body or the site's management. Facts below are cross-checked against public official listings.
+          </p>
+          <div class="source-links">
+            {sources.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name} ↗</a>
+            ))}
+          </div>
+        </div>
+        {related.length > 0 && (
+          <div>
+            <p class="eyebrow">Continue planning</p>
+            <h2 class="guide-sub">Related pages</h2>
+            <ul class="related-list">
+              {related.map((r) => (
+                <li>
+                  <a href={r.href}>{r.name}</a>
+                  {r.desc && <span>{r.desc}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+  <Footer lang="en" />
+  <script is:inline>
+    (() => {
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+      }
+    })();
+  </script>
+</body>
+</html>

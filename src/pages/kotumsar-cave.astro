@@ -1,0 +1,155 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  name: 'Kotumsar Cave',
+  description:
+    'A limestone cave in the Kanger Valley area of Bastar whose access can be restricted by season and conservation rules.',
+  isAccessibleForFree: true,
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Chhattisgarh',
+    addressCountry: 'IN'
+  },
+  containedInPlace: { '@type': 'Place', name: 'Bastar, Chhattisgarh, India' }
+};
+---
+
+<GuideLayout
+  title="Kotumsar Cave: Access, Rules and What to Expect"
+  description="Kotumsar Cave is a limestone cave in the Kanger Valley area of Bastar. Access can be restricted by season and conservation rules, so confirm opening before travelling."
+  eyebrow="Limestone cave"
+  heading="Can you visit Kotumsar Cave, and what should you check first?"
+  lede="Kotumsar is a limestone cave in the Kanger Valley area of Bastar. Its access can be restricted by season and conservation rules, so the first thing to do is confirm that it is open on your dates."
+  crumbs={[{ name: 'Nearby places', href: '/tirathgarh-waterfall/' }, { name: 'Kotumsar Cave' }]}
+  facts={[
+    { label: 'Type', value: 'Limestone cave' },
+    { label: 'Area', value: 'Kanger Valley, Bastar' },
+    { label: 'Access', value: 'Season and rule dependent' },
+    { label: 'Must check', value: 'Open on the day' }
+  ]}
+  cluster="nearby"
+  showMap={false}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.incredibleIndia]}
+  related={[
+    { name: 'Kailash Cave', href: '/kailash-cave/', desc: 'The other cave site in the same forest' },
+    { name: 'Kanger Valley National Park', href: '/kanger-valley-national-park/', desc: 'The protected area these caves sit in' },
+    { name: 'Rainy-day backup plan', href: '/rainy-day-backup-plan/', desc: 'What to do when the weather turns' },
+    { name: 'Tirathgarh Waterfall', href: '/tirathgarh-waterfall/', desc: 'A fall in the Kanger Valley direction' }
+  ]}
+  verify="Whether Kotumsar Cave is open, whether a permit is needed, and any seasonal or conservation closure are not permanently published. Confirm at the gate or locally on the day, and be ready for it to be shut."
+>
+  <h2>The short answer</h2>
+  <p>
+    Kotumsar Cave is a <strong>limestone cave</strong> in the Kanger Valley area of Bastar. Its access can be
+    restricted by <strong>season and conservation rules</strong>, so opening has to be confirmed on the day.
+    In other words, you cannot assume it will be visitable simply because it is on the map: check first, then
+    plan.
+  </p>
+  <p>
+    When it is open, a cave visit is a distinctly different outing from a waterfall. It is enclosed, quiet and
+    geological, and it makes a strong counterpart to the open, loud spectacle at Chitrakote.
+  </p>
+
+  <h2>A limestone cave in the Kanger Valley area</h2>
+  <p>
+    Kotumsar is a limestone cave, which means its interior has been shaped by water dissolving the rock over a
+    very long time. That geology is the reason caves like this form passages and chambers rather than simple
+    holes, and it is why conservation authorities take such an interest in them. The same cave country also
+    holds the neighbouring site described on the <a href="/kailash-cave/">Kailash Cave</a> page.
+  </p>
+  <p>
+    Both sit within the protected forest described on the
+    <a href="/kanger-valley-national-park/">Kanger Valley National Park</a> page, which is the wider context for
+    any cave visit here.
+  </p>
+
+  <h2>Why access can be restricted</h2>
+  <p>
+    Caves are fragile and enclosed, and that makes them unusually sensitive to visitors. Managers may limit
+    entry to protect formations, to avoid disturbing any wildlife that uses the cave, to manage air and
+    temperature inside, or simply because a season brings conditions that are unsafe. Access decisions are
+    therefore made locally and can change.
+  </p>
+  <p>
+    This is not a reason to avoid caves; it is a reason to plan them flexibly. Treat "is it open today?" as a
+    question with a genuinely open answer, and be ready for that answer to be no.
+  </p>
+
+  <h2>What to ask before you travel</h2>
+  <ol class="guide-steps">
+    <li>Ask whether Kotumsar is open on your intended date, not merely whether it exists.</li>
+    <li>Ask whether any permit, guide or escort is required, and whether that has to be arranged in advance.</li>
+    <li>Ask about any seasonal closure, such as a period when the cave is shut for safety or conservation.</li>
+    <li>Ask about the last entry time, so you do not arrive too late to go in.</li>
+    <li>Ask what the walk to the entrance is like, so you can judge whether it suits everyone in your group.</li>
+  </ol>
+
+  <h2>What to wear and carry</h2>
+  <ul>
+    <li><strong>Grippy footwear.</strong> Cave floors and steps can be damp and uneven; flat shoes with grip beat smooth soles.</li>
+    <li><strong>A light layer.</strong> Cave interiors can feel cooler than the open air outside.</li>
+    <li><strong>A torch is helpful</strong> where allowed, though interior lighting is often provided; check whether you may bring your own.</li>
+    <li><strong>Hands free.</strong> A small daypack keeps you steady on steps and low passages.</li>
+    <li><strong>Water and basic care.</strong> Enclosed spaces can feel close to some visitors, so go at your own pace.</li>
+  </ul>
+  <p>
+    Keep in mind that rules on footwear, photography and what you may carry inside are set locally and can vary,
+    so follow the instructions you are given at the entrance.
+  </p>
+
+  <h2>A cave visit versus a waterfall visit</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <tbody>
+        <tr><th>Environment</th><td>A cave is enclosed, dim and quiet; a waterfall is open, bright and loud.</td></tr>
+        <tr><th>Water</th><td>The cave is shaped by water over time; the fall shows water in motion.</td></tr>
+        <tr><th>Access</th><td>A cave can be closed by season or conservation; a waterfall viewpoint is generally more freely reachable.</td></tr>
+        <tr><th>Time and effort</th><td>A cave visit involves walking in low light; a waterfall visit is usually a short walk to a viewpoint.</td></tr>
+        <tr><th>What you take away</th><td>Caves give geology and atmosphere; waterfalls give scale and spectacle.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Why someone visiting Chitrakote also goes here</h2>
+  <p>
+    Chitrakote is all about being outdoors at a great open spectacle. A cave delivers the opposite, and that
+    contrast is exactly why some travellers pair them. It also reaches a part of Bastar that the falls route
+    does not: the cave country of the Kanger Valley forest.
+  </p>
+  <p>
+    It is a sensible rainy-day or alternate-day option too, since a cave does not depend on the weather the way
+    an open waterfall does, although access rules still apply. For the wider set of alternates, see the
+    <a href="/rainy-day-backup-plan/">rainy-day backup plan</a> and the
+    <a href="/kanger-valley-national-park/">Kanger Valley National Park</a> page.
+  </p>
+
+  <h2>How to combine it with a Chitrakote trip</h2>
+  <ol class="guide-steps">
+    <li>Anchor the trip on Chitrakote, and treat the cave as a separate direction and day.</li>
+    <li>Confirm the cave is open before you commit, since closure is a real possibility.</li>
+    <li>Group it with the forest and the other cave so you are not making the journey for one small stop alone.</li>
+    <li>Add the nearby waterfall only if the rules and the drive allow it comfortably.</li>
+    <li>Keep the rest of the day light, because a cave visit can take longer than expected once rules and walking are factored in.</li>
+  </ol>
+
+  <div class="callout callout--verify">
+    <strong>Closure is a normal outcome, not a failure</strong>
+    <p>
+      Caves close for conservation, safety and season. Build a flexible plan so that a closure does not ruin
+      your day. Have an alternative nearby, and confirm the cave's status before you set out.
+    </p>
+  </div>
+
+  <h2>Before you set out</h2>
+  <p>
+    Confirm opening, permits and any closure on the day. None of this is permanently published, and rules here
+    can change. For the broader season that affects the whole region, see the
+    <a href="/best-time-to-visit/">best time to visit</a> page, and for orientation, the
+    <a href="/location/">Chitrakote location</a> page. Hindi-speaking readers can use the
+    <a href="/">full Hindi guide on the home page</a>.
+  </p>
+</GuideLayout>

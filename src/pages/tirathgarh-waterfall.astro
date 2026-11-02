@@ -1,0 +1,135 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  name: 'Tirathgarh Waterfall',
+  description:
+    'A multi-tiered waterfall in the Kanger Valley direction of Bastar, with a stepped character that differs from the single wide curtain at Chitrakote.',
+  isAccessibleForFree: true,
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Chhattisgarh',
+    addressCountry: 'IN'
+  },
+  containedInPlace: { '@type': 'Place', name: 'Bastar, Chhattisgarh, India' }
+};
+---
+
+<GuideLayout
+  title="Tirathgarh Waterfall: Bastar's Multi-Tiered Falls"
+  description="Tirathgarh Waterfall is a multi-tiered fall in the Kanger Valley direction of Bastar. See how it differs from Chitrakote, and how to plan both without rushing."
+  eyebrow="Nearby places"
+  heading="How does Tirathgarh Waterfall compare with Chitrakote?"
+  lede="Tirathgarh is the second waterfall travellers most often ask about in Bastar. It lies in the Kanger Valley direction and falls in steps rather than as one wide curtain, so it feels quite different from Chitrakote."
+  crumbs={[{ name: 'Nearby places' }, { name: 'Tirathgarh waterfall' }]}
+  facts={[
+    { label: 'Type', value: 'Multi-tiered waterfall' },
+    { label: 'Direction', value: 'Kanger Valley side' },
+    { label: 'Character', value: 'Stepped, not one curtain' },
+    { label: 'District', value: 'Bastar, Chhattisgarh' }
+  ]}
+  cluster="nearby"
+  showMap={false}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.incredibleIndia]}
+  related={[
+    { name: 'Chitrakote to Tirathgarh day trip', href: '/chitrakote-tirathgarh-day-trip/', desc: 'How to plan the two together' },
+    { name: 'Kanger Valley National Park', href: '/kanger-valley-national-park/', desc: 'The forest area Tirathgarh belongs to' },
+    { name: 'Kotumsar Cave', href: '/kotumsar-cave/', desc: 'A cave in the same direction' },
+    { name: 'Two-day Bastar waterfalls plan', href: '/two-day-bastar-waterfalls/', desc: 'Give each fall enough time' }
+  ]}
+  verify="Access, timings and any season-based restrictions at Tirathgarh are not permanently published. Confirm them locally, and do not assume the two waterfalls can comfortably be done in one day without checking the drive yourself."
+>
+  <h2>The short answer</h2>
+  <p>
+    Tirathgarh is a <strong>multi-tiered waterfall</strong> in the <strong>Kanger Valley direction</strong> of
+    Bastar. It falls in steps, so the water arrives in a series of cascades rather than as a single wide curtain
+    like Chitrakote's horseshoe. That difference in shape, plus the fact that it lies in a different direction
+    from the Indravati falls, is what makes it a distinct outing rather than a second version of the same
+    thing.
+  </p>
+  <p>
+    It is the waterfall travellers ask about most after Chitrakote, and the honest answer is that they are
+    complements, not substitutes.
+  </p>
+
+  <h2>A waterfall that belongs to a different direction</h2>
+  <p>
+    Chitrakote sits on the Indravati and is the anchor of its own route out from Jagdalpur. Tirathgarh belongs to
+    the Kanger Valley side, the forested country that also holds the area's cave sites. Because they sit in
+    different directions, they are not two stops on one short stretch of road; they are two separate excursions.
+  </p>
+  <p>
+    That single fact drives most of the planning. If you want both, you are really asking how to arrange two
+    outings, not one, which is why the <a href="/chitrakote-tirathgarh-day-trip/">Chitrakote to Tirathgarh day
+    trip</a> page exists to sort out the trade-offs.
+  </p>
+
+  <h2>Multi-tiered rather than one wide curtain</h2>
+  <p>
+    The most useful way to think about Tirathgarh is as a fall that descends in stages. Where Chitrakote is one
+    broad, powerful sheet, Tirathgarh spreads over steps, so the eye follows the water down through several
+    drops rather than across one wall of water. Photographers often find the stepped shape easier to frame,
+    because there are multiple small scenes within the whole.
+  </p>
+  <p>
+    The forest setting also differs. Tirathgarh is part of the greener, wooded Kanger Valley country, which is
+    the same landscape that makes the <a href="/kanger-valley-national-park/">Kanger Valley National Park</a>
+    worth visiting in its own right.
+  </p>
+
+  <h2>Chitrakote versus Tirathgarh at a glance</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <tbody>
+        <tr><th>Shape</th><td>Chitrakote is one wide horseshoe curtain; Tirathgarh falls in multiple steps.</td></tr>
+        <tr><th>Setting</th><td>Chitrakote is on the open Indravati river; Tirathgarh sits in wooded Kanger Valley country.</td></tr>
+        <tr><th>Direction</th><td>Chitrakote has its own route from Jagdalpur; Tirathgarh lies on the Kanger Valley side.</td></tr>
+        <tr><th>Best combined with</th><td>Chitrakote pairs with Narayanpal and the seasonal falls; Tirathgarh pairs with Kanger Valley and the caves.</td></tr>
+        <tr><th>Feel</th><td>Chitrakote is monumental and loud; Tirathgarh is stepped, green and a little more intimate.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Why someone visiting Chitrakote also goes here</h2>
+  <p>
+    After the scale of Chitrakote, Tirathgarh offers variety rather than more of the same. It also gives a
+    reason to explore the Kanger Valley side of Bastar, which is the forested, cave-bearing country that
+    Chitrakote's river route does not cover. Travellers who want a fuller picture of Bastar often see one
+    waterfall on the river and one in the forest.
+  </p>
+  <p>
+    It suits anyone who has more than a single day in the area, since the two falls are naturally split across
+    two outings. The <a href="/two-day-bastar-waterfalls/">two-day Bastar waterfalls plan</a> is built around
+    that idea.
+  </p>
+
+  <h2>How to combine it with a Chitrakote trip</h2>
+  <ol class="guide-steps">
+    <li>Decide whether you have one day or more. With a single day, favour Chitrakote and treat Tirathgarh as a separate future trip.</li>
+    <li>If you have two days, give Chitrakote its own day and Tirathgarh the Kanger Valley day, so neither is rushed.</li>
+    <li>Do not stack them into one day by default. The two sites lie in different directions, and the driving adds up quickly.</li>
+    <li>Check the drive and the conditions locally before committing to a combined day, since access and timings change.</li>
+    <li>Pair Tirathgarh with Kanger Valley and a cave stop, which sit in the same direction and make a coherent day.</li>
+  </ol>
+
+  <div class="callout callout--warn">
+    <strong>Two waterfalls in one day needs careful planning</strong>
+    <p>
+      Chitrakote and Tirathgarh sit in different directions, so trying to see both comfortably in a single day
+      leaves very little slack. If you attempt it, start early, keep stops short, and check the roads locally -
+      or simply spread the two over separate days.
+    </p>
+  </div>
+
+  <h2>What to confirm before you go</h2>
+  <p>
+    Confirm the drive, the current access and any season-based rules locally, because none of these is
+    permanently published. It is also worth checking the wider season, since Bastar's waterfalls are at their
+    best after the rains: the <a href="/best-time-to-visit/">best time to visit</a> page explains how water
+    volume changes through the year. For general orientation, see <a href="/location/">where Chitrakote is</a>,
+    and for Hindi-speaking travellers, the <a href="/">full Hindi guide on the home page</a>.
+  </p>
+</GuideLayout>

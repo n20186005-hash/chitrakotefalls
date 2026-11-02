@@ -1,0 +1,100 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+---
+
+<GuideLayout
+  title="Bus to Chitrakote Falls: What Is Known and Confirmed"
+  description="Bus to Chitrakote is not reliably published. Reach Jagdalpur first, then find a local bus or hired vehicle - and never rely on a late return trip."
+  eyebrow="Getting there"
+  heading="Can you reach Chitrakote Waterfalls by public bus?"
+  lede="Public bus service directly to the falls is not reliably published, so treat it as uncertain. The workable pattern is to reach Jagdalpur first, then look for a local bus or a hired vehicle for the last 38–40 km."
+  crumbs={[{ name: 'Getting there', href: '/jagdalpur-to-chitrakote/' }, { name: 'Bus to Chitrakote' }]}
+  facts={[
+    { label: 'Direct bus to falls', value: 'not reliably published' },
+    { label: 'Realistic pattern', value: 'reach Jagdalpur first' },
+    { label: 'Then', value: 'local bus or hired vehicle' },
+    { label: 'Last return', value: 'never rely on it' }
+  ]}
+  cluster="transport"
+  sources={[SRC.bastar, SRC.cgTourism, SRC.incredibleIndia]}
+  related={[
+    { name: 'Jagdalpur to Chitrakote: distance and route', href: '/jagdalpur-to-chitrakote/', desc: 'The road leg buses would follow' },
+    { name: 'Private car, taxi and parking at Chitrakote', href: '/private-car-taxi-parking/', desc: 'The flexible alternative to a bus' },
+    { name: 'Jagdalpur railway station to Chitrakote', href: '/jagdalpur-railway-to-chitrakote/', desc: 'Arriving by train instead' },
+    { name: 'Chitrakote Waterfalls location', href: '/location/', desc: 'Destination details for a driver' }
+  ]}
+  verify="Whether any bus runs all the way to the falls, and where it stops, is not reliably published and may change with the season. Confirm any service, boarding point, first and last departure and return timing in Jagdalpur on the day, and always keep a paid fallback vehicle available."
+>
+  <h2>The short answer</h2>
+  <p>
+    A public bus service that runs <strong>directly to Chitrakote Waterfalls</strong> is
+    <strong>not reliably published</strong>, so do not build a plan that assumes one exists. Treat any claim
+    about a direct bus as <strong>uncertain</strong> until you confirm it locally.
+  </p>
+  <p>
+    The realistic pattern is two-step: get yourself to <strong>Jagdalpur</strong> first, then look for a
+    <strong>local bus or a hired vehicle</strong> for the final <strong>38–40 km</strong>. This keeps your
+    plan flexible even if the service you hoped for turns out not to run.
+  </p>
+
+  <h2>Reach Jagdalpur first</h2>
+  <p>
+    Jagdalpur is the district headquarters and the transport hub for the area, so it is where the onward
+    choices actually exist. Almost any public-transport plan, whatever route you come from, funnels through
+    town before the last rural stretch to Tiratha. Plan your arrival in Jagdalpur, then decide the final leg
+    there.
+  </p>
+
+  <h2>What is known versus what you must confirm</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead>
+        <tr><th>What is known</th><th>What you must confirm on the ground</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>The falls are about 38–40 km from Jagdalpur by road</td><td>Whether a bus covers that specific stretch, and how often</td></tr>
+        <tr><td>Jagdalpur is the place all onward transport starts from</td><td>The boarding point and whether it is easy to find</td></tr>
+        <tr><td>Local buses and hired vehicles are the likely final options</td><td>First and last departure times, which are not published</td></tr>
+        <tr><td>Fares are not stated here because they are not reliably published</td><td>Fare amounts and any return schedule the driver or office gives you</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The risk of the last return service</h2>
+  <p>
+    The difficult half of a bus trip is the way back, not the way out. The last return service is the
+    pinch point: if it is full, cancelled or earlier than you assumed, you can be left at a rural site with
+    no way back. Do not assume a late bus will appear.
+  </p>
+  <div class="callout callout--warn">
+    <strong>Do not get stranded at a rural site after dark</strong>
+    <p>
+      Chitrakote is not a town — there is only Tiratha village and a small cluster of seasonal facilities.
+      Never plan to depend on a late bus back. Confirm the last return departure before you go out, keep
+      enough daylight to travel, and have a paid backup vehicle or a booked taxi as insurance.
+    </p>
+  </div>
+
+  <h2>If no suitable service exists</h2>
+  <p>
+    If there is no bus that fits your day, do not force it. The practical fallbacks are to hire a vehicle
+    for the trip or to join a private car, both covered on the
+    <a href="/private-car-taxi-parking/">private car, taxi and parking page</a>. If you have already reached
+    Jagdalpur by train, the <a href="/jagdalpur-railway-to-chitrakote/">railway arrival page</a> sets out how
+    to carry on from the station.
+  </p>
+  <ol class="guide-steps">
+    <li><strong>Arrive in Jagdalpur</strong> and treat it as your starting point for the final leg.</li>
+    <li><strong>Ask locally</strong> about any bus towards the falls, and write down the return timings.</li>
+    <li><strong>Check the last return departure</strong> before you leave, and note where it leaves from.</li>
+    <li><strong>Keep a fallback</strong> — a hired vehicle or booked taxi — in case the bus does not work out.</li>
+    <li><strong>Start early</strong> so you always have daylight to return, whatever happens.</li>
+  </ol>
+  <p>
+    For the full drive, see <a href="/jagdalpur-to-chitrakote/">Jagdalpur to Chitrakote</a>, and use the
+    <a href="/location/">location page</a> for the destination details. The
+    <a href="/">home page is the full Hindi guide</a> to Chitrakote if you would rather read the overview in
+    Hindi.
+  </p>
+</GuideLayout>

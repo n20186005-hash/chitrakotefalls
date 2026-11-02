@@ -1,0 +1,137 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SRC, POI } from '../data/site';
+
+const extra = {
+  '@type': 'TouristAttraction',
+  '@id': `${'https://chitrakotefalls.com'}/location/#attraction`,
+  name: POI.nameEn,
+  alternateName: [POI.nameHi, ...POI.altNames],
+  description:
+    'Chitrakote Waterfalls is a horseshoe-shaped waterfall on the Indravati River at Tiratha village in the Bastar district of Chhattisgarh, India, about 38–40 km from Jagdalpur.',
+  url: 'https://chitrakotefalls.com/location/',
+  isAccessibleForFree: true,
+  hasMap: POI.mapShort,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: POI.streetAddress,
+    addressLocality: POI.village,
+    addressRegion: POI.state,
+    postalCode: POI.postalCode,
+    addressCountry: POI.country
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: POI.lat, longitude: POI.lon },
+  sameAs: [POI.mapShort, SRC.bastar.url, SRC.cgTourism.url, SRC.incredibleIndia.url]
+};
+---
+
+<GuideLayout
+  title="Chitrakote Waterfalls Location: Where It Is and Which State"
+  description="Chitrakote Waterfalls are on the Indravati River at Tiratha, Bastar district, Chhattisgarh — about 38–40 km from Jagdalpur. Exact address, Plus Code, GPS coordinates and map."
+  eyebrow="Location"
+  heading="Where are Chitrakote Waterfalls?"
+  lede="Chitrakote Waterfalls sit on the Indravati River beside Tiratha village in the Bastar district of Chhattisgarh, India — roughly 38–40 km from the town of Jagdalpur. They are not in Uttar Pradesh's Chitrakoot."
+  crumbs={[{ name: 'The waterfall', href: '/best-time-to-visit/' }, { name: 'Location' }]}
+  facts={[
+    { label: 'Where', value: 'Tiratha, Bastar, Chhattisgarh' },
+    { label: 'From Jagdalpur', value: 'about 38–40 km' },
+    { label: 'River', value: 'Indravati' },
+    { label: 'Coordinates', value: '19.2071733, 81.7000604' }
+  ]}
+  showMap={true}
+  extra={extra}
+  sources={[SRC.bastar, SRC.cgTourism, SRC.incredibleIndia, SRC.map]}
+  related={[
+    { name: 'Jagdalpur to Chitrakote: distance, route and transport', href: '/jagdalpur-to-chitrakote/', desc: 'How to actually get there' },
+    { name: 'Chitrakote vs Chitrakoot: are they the same place?', href: '/chitrakote-vs-chitrakoot/', desc: 'Avoid the common mix-up' },
+    { name: 'Best time to visit Chitrakote Waterfalls', href: '/best-time-to-visit/', desc: 'Season, water volume and crowds' },
+    { name: 'Narayanpal Temple near Chitrakote', href: '/narayanpal-temple/', desc: 'Ancient Vishnu temple on the same river' }
+  ]}
+  verify="Gate timings, parking fees, boat operations and road conditions change with the season and are not permanently published. Confirm them locally on the day of travel rather than relying on any single page."
+  hindi={{
+    heading: 'चित्रकोट जलप्रपात कहाँ स्थित है?',
+    paragraphs: [
+      'चित्रकोट जलप्रपात भारत के छत्तीसगढ़ राज्य के बस्तर जिले में इंद्रावती नदी पर स्थित है। यह जगदलपुर से लगभग 38–40 किलोमीटर दूर, तीरथा गाँव के पास है।',
+      'गूगल सूची में पता 6M4X+2X8, Tiratha, Chhattisgarh 494010 है और निर्देशांक 19.2071733, 81.7000604 हैं। इसे उत्तर प्रदेश के चित्रकूट से भ्रमित न करें—यह बस्तर का चित्रकोट है।'
+    ]
+  }}
+>
+  <h2>The short answer</h2>
+  <p>
+    Chitrakote Waterfalls (also spelled <strong>Chitrakot</strong>, <strong>Chitrakote Falls</strong> or
+    mistakenly <strong>Chitrakoot</strong>) are located at <strong>Tiratha, Bastar district, Chhattisgarh
+    494010, India</strong>, on the <strong>Indravati River</strong>. The published Plus Code is
+    <strong>6M4X+2X8</strong> and the map coordinates are <strong>19.2071733, 81.7000604</strong>.
+  </p>
+  <p>
+    The nearest town used as a base by almost every visitor is <strong>Jagdalpur</strong>, the district
+    headquarters of Bastar, from where the drive is officially described as about <strong>38–40 km</strong>.
+    There is no town at the falls itself — only Tiratha village, the viewing area and a small cluster of
+    seasonal facilities.
+  </p>
+
+  <h2>Which state and district is it in?</h2>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <tbody>
+        <tr><th>Country</th><td>India</td></tr>
+        <tr><th>State</th><td>Chhattisgarh</td></tr>
+        <tr><th>District</th><td>Bastar</td></tr>
+        <tr><th>Village / locality</th><td>Tiratha</td></tr>
+        <tr><th>Nearest town</th><td>Jagdalpur (district headquarters)</td></tr>
+        <tr><th>Postal code</th><td>494010</td></tr>
+        <tr><th>River</th><td>Indravati (a tributary system of the Godavari basin)</td></tr>
+        <tr><th>Plus Code</th><td>6M4X+2X8</td></tr>
+        <tr><th>Coordinates</th><td>19.2071733, 81.7000604</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to find it on the map</h2>
+  <p>
+    Searching "Chitrakote Waterfalls" in Google Maps returns the correct pin, but searches for
+    "Chitrakoot waterfall" can return results in Uttar Pradesh or Madhya Pradesh — a different place
+    entirely. If you are sharing a location with a driver, use the official Plus Code
+    <strong>6M4X+2X8</strong> or the coordinates above rather than a name alone.
+  </p>
+  <p>
+    <a href={POI.mapShort} target="_blank" rel="noopener noreferrer">Open the location in Google Maps ↗</a>
+  </p>
+
+  <h2>How far is it from Jagdalpur?</h2>
+  <p>
+    Official Chhattisgarh tourism and Bastar district listings put the falls about <strong>38–40 km</strong>
+    from Jagdalpur. Treat that figure as the published road distance, not as a travel time: drive time
+    depends on the condition of the rural road, the season and how often you stop. Plan to leave Jagdalpur
+    in the morning so you have daylight for both the drive and the return.
+  </p>
+  <p>
+    The <a href="/jagdalpur-to-chitrakote/">Jagdalpur to Chitrakote page</a> breaks down the transport
+    options, the practical timings and what to combine on the way.
+  </p>
+
+  <h2>What is around the falls</h2>
+  <p>
+    The falls are the anchor of a small cluster of places in the same part of Bastar. The district
+    administration lists several of them together, which is why most travellers visit more than one point
+    in a single trip:
+  </p>
+  <ul>
+    <li><a href="/narayanpal-temple/">Narayanpal Temple</a> — an old Vishnu temple near the Indravati, close to the falls area.</li>
+    <li><a href="/tamda-ghumar-waterfall/">Tamda Ghumar</a> and <a href="/mendri-ghumar-waterfall/">Mendri Ghumar</a> — seasonal waterfalls listed on the Chitrakote route.</li>
+    <li><a href="/chitradhara-waterfall/">Chitradhara</a> — a seasonal waterfall in the Potanar area.</li>
+    <li><a href="/tirathgarh-waterfall/">Tirathgarh</a>, <a href="/kanger-valley-national-park/">Kanger Valley National Park</a> and <a href="/kotumsar-cave/">Kotumsar Cave</a> — a separate, full-day direction.</li>
+  </ul>
+  <p>
+    Do not treat all of these as walking distance from the falls. Some sit on the drive back to Jagdalpur;
+    others need a dedicated trip in a different direction. The
+    <a href="/one-day-chitrakote-narayanpal/">one-day plan</a> shows how much is realistic.
+  </p>
+
+  <h2>Location mistakes to avoid</h2>
+  <ul>
+    <li><strong>Chitrakoot ≠ Chitrakote.</strong> Chitrakoot is a town and pilgrimage area in Uttar Pradesh/Madhya Pradesh. Chitrakote is a waterfall in Chhattisgarh. See the <a href="/chitrakote-vs-chitrakoot/">full comparison</a>.</li>
+    <li><strong>Neither is "Chitrakot" a separate place.</strong> It is simply a common alternative spelling of the same waterfall.</li>
+    <li><strong>Do not plan an evening arrival.</strong> The drive is rural; arriving after dark leaves little time to see the falls safely.</li>
+  </ul>
+</GuideLayout>
