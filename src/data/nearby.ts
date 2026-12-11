@@ -1,6 +1,7 @@
 import entries from './nearby.json';
 import { editorial } from './nearby-editorial';
 import { management } from './nearby-management';
+import { planning } from './nearby-planning';
 
 export const regions = [
   'चित्रकोट और लोहंडीगुड़ा', 'कांगेर घाटी', 'जगदलपुर और आसपास',
@@ -18,16 +19,27 @@ const guidance = {
   hill: ['सुबह निकलें और उजाले में लौटें। मार्ग की स्थिति पहले पूछें।', 'यदि वाहन, गाइड या परिसर शुल्क हो तो उसकी दर मौके पर पूछें।', 'गीली ढलान और खुले किनारों से दूर रहें। वापसी के लिए पानी रखें।', 'धुंध में क्या करें?', 'दृश्य कम हो तो किनारे से दूर रहें और चिह्नित मार्ग अपनाएँ।'],
 };
 
+const categories: Record<keyof typeof guidance, string> = {
+  falls: 'जलप्रपात', cave: 'चूना-पत्थर की गुफा', forest: 'राष्ट्रीय उद्यान',
+  temple: 'पूजा स्थल', heritage: 'विरासत स्थल', lake: 'जलाशय',
+  museum: 'संग्रहालय', hill: 'पहाड़ी या घाटी का दृश्यस्थल',
+};
+
 const bases = ['जगदलपुर', 'जगदलपुर', 'जगदलपुर', 'दंतेवाड़ा या जगदलपुर', 'कोंडागाँव या केशकाल', 'नारायणपुर या कोंडागाँव'];
 
 export const places = entries.map((entry) => {
   const query = entry.query.includes('Chhattisgarh') ? entry.query : entry.query + ', Chhattisgarh, India';
   const mapQuery = new URLSearchParams({ api: '1', query });
   if (entry.mapId) mapQuery.set('query_place_id', entry.mapId);
-  const [hours, fees, cautions, question, answer] = guidance[entry.kind as keyof typeof guidance];
+  const kind = entry.kind as keyof typeof guidance;
+  const [generalHours, fees, cautions, question, answer] = guidance[kind];
+  const hours = entry.slug === 'kanger-valley'
+    ? 'उद्यान की प्रकाशित समय-सारणी में भ्रमण सुबह 8 से शाम 4 बजे तक है। खुले मौसम नवंबर से फरवरी और मार्च से जून हैं।'
+    : generalHours;
+  const category = entry.slug === 'ramakrishna-ashrama' ? 'आश्रम और सेवा परिसर' : categories[kind];
   return {
     ...entry, hours, fees, cautions, question, answer, base: bases[entry.region],
-    ...editorial[entry.slug], management: management[entry.slug],
+    ...editorial[entry.slug], ...planning[entry.slug], category, management: management[entry.slug],
     href: `/nearby/${entry.slug}/`,
     map: `https://www.google.com/maps/search/?${mapQuery}`,
   };

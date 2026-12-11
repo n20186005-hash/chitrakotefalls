@@ -11,12 +11,29 @@ const { place } = Astro.props;
 const site = Astro.site ?? Astro.url;
 const title = `${place.name} | पहुँच, भ्रमण और मानचित्र`;
 const related = places.filter((other) => other.region === place.region && other.slug !== place.slug).slice(0, 3);
+const parkGuide = place.slug === 'bhainsa-darha'
+  ? places.find(({ slug }) => slug === 'kanger-valley')
+  : undefined;
+const rating = place.rating && place.count
+  ? `${place.rating} / 5 · ${place.count.toLocaleString('hi-IN')} मूल्यांकन · 11 दिसंबर 2026`
+  : undefined;
+const facts = [
+  ['स्थल का नाम', place.name],
+  ['स्थल का प्रकार', place.category],
+  ['इलाका', regions[place.region]],
+  ['पता या प्रवेश क्षेत्र', place.locality],
+  ['सुझाया गया भ्रमण समय', place.duration],
+  ...(place.management ? [['प्रबंधन या संरक्षण', place.management.authority]] : []),
+];
 const faq = [
   ['किस दिशा से पहुँचें?', place.access],
   [place.localQuestion, place.localAnswer],
   [place.question, place.answer],
   ['प्रवेश और शुल्क कहाँ पूछें?', place.fees],
   ['तस्वीर कहाँ से लें?', place.photoTip],
+  ['कितना समय रखें?', `${place.duration} रखें। ${place.advice}`],
+  ['कम चलना हो या बच्चों के साथ जाएँ तो क्या करें?', place.mobility],
+  ['आने-जाने की योजना कैसे बनाएँ?', place.logistics],
 ];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -47,7 +64,7 @@ const jsonLd = {
           <h1 class="section-title">{place.name}</h1>
           <p class="lead">{place.about}</p>
           <p>{place.locality} · {place.hours}</p>
-          {place.rating && <p>Google Maps {place.rating} / 5 · {place.count.toLocaleString('hi-IN')} मूल्यांकन · 11 दिसंबर 2026</p>}
+          {rating && <p>Google Maps {rating}</p>}
           <div class="source-links">
             <a href={place.map}>Google Maps पर स्थान और समीक्षाएँ ↗</a>
           </div>
@@ -61,6 +78,14 @@ const jsonLd = {
       </div>
     </section>
     <article class="container section">
+      <section>
+        <h2>पहली बार यहाँ आएँ तो</h2>
+        <p>{place.visit}</p>
+        <h3>भ्रमण की योजना</h3>
+        <p>{place.advice}</p>
+        <h3>मुख्य आकर्षण</h3>
+        <p>{place.highlights}</p>
+      </section>
       <section class="info-panel" aria-labelledby="about-heading">
         <h2 id="about-heading">{place.name} के बारे में</h2>
         <h3>प्रबंधन और संरक्षण</h3>
@@ -72,27 +97,35 @@ const jsonLd = {
         <p>{place.history}</p>
         {place.management && <p><a href={place.source}>स्थल की प्रकाशित जानकारी ↗</a></p>}
       </section>
-      <section>
-        <h2>भ्रमण की योजना और मुख्य आकर्षण</h2>
-        <p>{place.visit}</p>
-        <p>{place.highlights}</p>
-      </section>
       <section class="info-panel">
-        <h2>यात्रा की जानकारी</h2>
-        <dl>
-          <dt>स्थान</dt><dd>{place.locality}</dd>
-          <dt>खुलने का समय</dt><dd>{place.hours}</dd>
-          <dt>प्रवेश और शुल्क</dt><dd>{place.fees}</dd>
-        </dl>
-        <h3>कैसे पहुँचें</h3>
-        <p>{place.access} <a href={place.map}>स्थान का मानचित्र ↗</a></p>
+        <h2>बुनियादी जानकारी</h2>
+        <table>
+          <tbody>
+            {facts.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>खुलने का समय</h2>
+        <p>{place.hours}</p>
+        <p><a href={place.source}>प्रवेश की जानकारी ↗</a></p>
+        <h2>टिकट और खर्च</h2>
+        <p>{place.fees}</p>
+        <h2>कैसे पहुँचें</h2>
+        <p>{place.access}</p>
+        <p>{place.logistics}</p>
+      </section>
+      <section>
+        <h2>स्थल की बनावट और यहाँ का अनुभव</h2>
+        <p>{place.highlights}</p>
+        <p>{place.mobility}</p>
       </section>
       <section>
         <h2>भ्रमण का क्रम</h2>
         <ol>
-          <li>{place.access}</li>
-          <li>{place.walk}</li>
-          <li>{place.highlights}</li>
+          <li><strong>सही प्रवेश तक पहुँचें।</strong> {place.access}</li>
+          <li><strong>मुख्य पड़ाव देखें।</strong> {place.walk}</li>
+          <li><strong>वापसी का समय रखें।</strong> {place.logistics}</li>
         </ol>
         <h3>जाने से पहले</h3>
         <p>{place.cautions}</p>
@@ -103,7 +136,13 @@ const jsonLd = {
       </section>
       <section>
         <h2>यात्रियों की समीक्षाएँ</h2>
+        {rating && <p>Google Maps {rating}</p>}
         <p><a href={place.map}>Google Maps पर {place.name} की रेटिंग और समीक्षाएँ देखें ↗</a></p>
+      </section>
+      <section class="info-panel">
+        <h2>पता और दिशा</h2>
+        <p>{place.locality} · {regions[place.region]} · छत्तीसगढ़, भारत</p>
+        <p><a href={place.map}>Google Maps में {place.name} का मानचित्र खोलें ↗</a></p>
       </section>
       <section>
         <h2>अक्सर पूछे जाने वाले सवाल</h2>
@@ -111,6 +150,15 @@ const jsonLd = {
           {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
         </div>
       </section>
+      {parkGuide?.photo && (
+        <section>
+          <h2>जिस उद्यान में यह जलक्षेत्र है</h2>
+          <figure class="related-photo">
+            <a href={parkGuide.href}><img src={parkGuide.photo} alt={parkGuide.name} width="640" height="420" loading="lazy" /></a>
+            <figcaption><a href={parkGuide.href}>{parkGuide.name} की यात्रा जानकारी</a> · <a href={parkGuide.photoSource}>उद्यान की तस्वीर का स्रोत</a></figcaption>
+          </figure>
+        </section>
+      )}
       <section>
         <h2>{regions[place.region]} के दूसरे पड़ाव</h2>
         <div class="source-links">
@@ -129,7 +177,9 @@ const jsonLd = {
   img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1.25rem; }
   figcaption { margin-top: 0.5rem; }
   article a, nav a, figcaption a { text-decoration: underline; text-underline-offset: 0.18em; }
-  dt { font-weight: 700; }
-  dd { margin: 0 0 0.75rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.6rem 0.45rem; text-align: start; vertical-align: top; border-bottom: 1px solid #d9e1d8; }
+  th { width: 42%; }
+  .related-photo { max-width: 34rem; }
   li + li { margin-top: 0.5rem; }
 </style>
