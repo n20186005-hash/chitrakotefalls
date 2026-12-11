@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { regions } from '../data/nearby';
 import Header from '../components/Header.astro';
 import Weather from '../components/Weather.astro';
 import FacilitiesSection from '../components/FacilitiesSection.astro';
@@ -279,11 +280,15 @@ const jsonLd = {
         <h2 class="section-title">चित्रकोट के साथ बस्तर के ये स्थल जोड़ें</h2>
         <p class="lead">बस्तर जिला प्रशासन के पर्यटन पृष्ठ इन स्थलों को जिले के प्रमुख दर्शनीय स्थानों में सूचीबद्ध करते हैं। एक ही दिन में सब जोड़ने के बजाय दूरी और मौसम देखकर क्रम तय करें।</p>
         <div class="nearby-grid">
-          <article class="nearby"><span>01</span><div><h3>नारायणपाल मंदिर</h3><p>चित्रकोट क्षेत्र के पास स्थित ऐतिहासिक मंदिर; धार्मिक और स्थापत्य विरासत के लिए अच्छा संयोजन।</p></div></article>
-          <article class="nearby"><span>02</span><div><h3>तीरथगढ़ जलप्रपात</h3><p>कांगेर घाटी क्षेत्र का बहु-स्तरीय जलप्रपात; चित्रकोट से दृश्य-चरित्र बिल्कुल अलग है।</p></div></article>
-          <article class="nearby"><span>03</span><div><h3>कांगेर घाटी राष्ट्रीय उद्यान</h3><p>घने वन, जैव-विविधता और गुफा-परिदृश्य वाला संरक्षित क्षेत्र; प्रवेश नियम/समय पहले जाँचें।</p></div></article>
-          <article class="nearby"><span>04</span><div><h3>कोटमसर गुफा</h3><p>कांगेर घाटी की प्रसिद्ध चूना-पत्थर गुफा; मौसम और संरक्षण नियमों के कारण पहुँच सीमित हो सकती है।</p></div></article>
+          <article class="nearby"><span>01</span><div><h3><a href="/nearby/narayanpal/">नारायणपाल मंदिर</a></h3><p>चित्रकोट क्षेत्र के पास स्थित ऐतिहासिक मंदिर; धार्मिक और स्थापत्य विरासत के लिए अच्छा संयोजन।</p></div></article>
+          <article class="nearby"><span>02</span><div><h3><a href="/nearby/tirathgarh/">तीरथगढ़ जलप्रपात</a></h3><p>कांगेर घाटी क्षेत्र का बहु-स्तरीय जलप्रपात; चित्रकोट से दृश्य-चरित्र बिल्कुल अलग है।</p></div></article>
+          <article class="nearby"><span>03</span><div><h3><a href="/nearby/kanger-valley/">कांगेर घाटी राष्ट्रीय उद्यान</a></h3><p>घने वन, जैव-विविधता और गुफा-परिदृश्य वाला संरक्षित क्षेत्र; प्रवेश नियम/समय पहले जाँचें।</p></div></article>
+          <article class="nearby"><span>04</span><div><h3><a href="/nearby/kotumsar/">कोटमसर गुफा</a></h3><p>कांगेर घाटी की प्रसिद्ध चूना-पत्थर गुफा; मौसम और संरक्षण नियमों के कारण पहुँच सीमित हो सकती है।</p></div></article>
         </div>
+        <nav class="source-links" aria-label="क्षेत्र के अनुसार आसपास के स्थल">
+          <a href="/nearby/">आसपास की सभी जगहें देखें ↗</a>
+          {regions.map((region, index) => <a href={`/nearby/#region-${index}`}>{region}</a>)}
+        </nav>
       </div>
     </section>
 

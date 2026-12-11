@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import { places, regions } from '../../data/nearby';
+
+const site = Astro.site ?? Astro.url;
+const title = 'चित्रकोट के आसपास घूमने की जगहें | बस्तर यात्रा';
+const description = 'चित्रकोट और जगदलपुर से बस्तर के झरने, कांगेर घाटी की गुफाएँ, बारसूर के मंदिर और केशकाल के दृश्यस्थल चुनें। हर स्थल का अलग मार्ग और मानचित्र।';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: title,
+  itemListElement: places.map((place, index) => ({
+    '@type': 'ListItem', position: index + 1, name: place.name,
+    url: new URL(place.href, site).href,
+  })),
+};
+---
+<BaseLayout {title} {description} {jsonLd}>
+  <Header />
+  <main>
+    <section class="section water-band">
+      <div class="container">
+        <nav aria-label="पृष्ठ पथ"><a href="/">चित्रकोट जलप्रपात</a> / आसपास</nav>
+        <h1 class="section-title">चित्रकोट के आसपास घूमने की जगहें</h1>
+        <p class="lead">झरनों के लिए चित्रकोट और लोहंडीगुड़ा, गुफाओं के लिए कांगेर घाटी और मंदिरों के लिए बारसूर की दिशा चुनें। जगदलपुर के शहरी पड़ाव अलग दिन में रखें या उत्तर की ओर केशकाल और नारायणपुर की यात्रा जोड़ें।</p>
+        <nav class="source-links" aria-label="क्षेत्र के अनुसार स्थल">
+          {regions.map((region, index) => <a href={`#region-${index}`}>{region}</a>)}
+        </nav>
+      </div>
+    </section>
+    {regions.map((region, index) => (
+      <section class="section" id={`region-${index}`}>
+        <div class="container">
+          <h2 class="section-title">{region}</h2>
+          <div class="nearby-grid">
+            {places.filter((place) => place.region === index).map((place) => (
+              <article class="nearby">
+                <div><h3><a href={place.href}>{place.name}</a></h3><p>{place.about}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+<style>
+  h1 { margin-top: 1rem; }
+  h3 a, nav[aria-label="पृष्ठ पथ"] a { text-decoration: underline; text-underline-offset: 0.18em; }
+</style>
