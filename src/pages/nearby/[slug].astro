@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import { places, regions } from '../../data/nearby';
+
+export function getStaticPaths() {
+  return places.map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+const { place } = Astro.props;
+const site = Astro.site ?? Astro.url;
+const title = `${place.name} | पहुँच, भ्रमण और मानचित्र`;
+const related = places.filter((other) => other.region === place.region && other.slug !== place.slug).slice(0, 3);
+const faq = [
+  ['किस दिशा से पहुँचें?', place.access],
+  ['यहाँ क्या देखें?', place.visit],
+  [place.question, place.answer],
+  ['प्रवेश और शुल्क कहाँ पूछें?', place.fees],
+  ['तस्वीर कहाँ से लें?', place.photoTip],
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TouristAttraction', name: place.name, description: place.about,
+      url: new URL(place.href, site).href, inLanguage: 'hi-IN', hasMap: place.map,
+      address: { '@type': 'PostalAddress', streetAddress: place.locality, addressRegion: 'छत्तीसगढ़', addressCountry: 'IN' },
+      ...(place.photo ? { image: new URL(place.photo, site).href } : {}),
+    },
+    {
+      '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'चित्रकोट जलप्रपात', item: new URL('/', site).href },
+        { '@type': 'ListItem', position: 2, name: 'आसपास', item: new URL('/nearby/', site).href },
+        { '@type': 'ListItem', position: 3, name: place.name, item: new URL(place.href, site).href },
+      ],
+    },
+  ],
+};
+---
+<BaseLayout {title} description={place.about} image={place.photo ?? null} imageAlt={place.name} {jsonLd}>
+  <Header map={place.map} />
+  <main>
+    <section class="section water-band">
+      <div class:list={['container', place.photo && 'intro-grid']}>
+        <div>
+          <nav aria-label="पृष्ठ पथ"><a href="/">चित्रकोट जलप्रपात</a> / <a href="/nearby/">आसपास</a></nav>
+          <h1 class="section-title">{place.name}</h1>
+          <p class="lead">{place.about}</p>
+          <p>{place.locality} · {place.hours}</p>
+          {place.rating && <p>Google Maps {place.rating} / 5 · {place.count.toLocaleString('hi-IN')} मूल्यांकन · 11 दिसंबर 2026</p>}
+          <div class="source-links">
+            <a href={place.map}>Google Maps पर स्थान और समीक्षाएँ ↗</a>
+          </div>
+        </div>
+        {place.photo && (
+          <figure>
+            <img src={place.photo} alt={place.name} width="640" height="420" fetchpriority="high" />
+            <figcaption><a href={place.photoSource}>{place.name} की तस्वीर का स्रोत</a></figcaption>
+          </figure>
+        )}
+      </div>
+    </section>
+    <article class="container section">
+      <section>
+        <h2>{place.name} के बारे में</h2>
+        <p>{place.visit}</p>
+        {place.manager && <p><strong>प्रबंधन और संरक्षण</strong> · {place.manager}</p>}
+        <p><a href={place.source}>स्थल की प्रकाशित जानकारी ↗</a></p>
+      </section>
+      <section class="info-panel">
+        <h2>यात्रा की जानकारी</h2>
+        <dl>
+          <dt>स्थान</dt><dd>{place.locality}</dd>
+          <dt>खुलने का समय</dt><dd>{place.hours}</dd>
+          <dt>प्रवेश और शुल्क</dt><dd>{place.fees}</dd>
+        </dl>
+        <h3>कैसे पहुँचें</h3>
+        <p>{place.access} <a href={place.map}>स्थान का मानचित्र ↗</a></p>
+      </section>
+      <section>
+        <h2>भ्रमण का क्रम</h2>
+        <ol>
+          <li>{place.access}</li>
+          <li>{place.visit}</li>
+          <li>{place.photoTip}</li>
+        </ol>
+        <h3>जाने से पहले</h3>
+        <p>{place.cautions}</p>
+        <h3>कहाँ रुकें</h3>
+        <p>उजाले में लौटने के लिए ठहरने का आधार {place.base} में चुनें और आने-जाने का समय साथ रखें।</p>
+      </section>
+      <section>
+        <h2>यात्रियों की समीक्षाएँ</h2>
+        <p><a href={place.map}>Google Maps पर {place.name} की रेटिंग और समीक्षाएँ देखें ↗</a></p>
+      </section>
+      <section>
+        <h2>अक्सर पूछे जाने वाले सवाल</h2>
+        <div class="faq-list">
+          {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+        </div>
+      </section>
+      <section>
+        <h2>{regions[place.region]} के दूसरे पड़ाव</h2>
+        <div class="source-links">
+          {related.map((other) => <a href={other.href}>{other.name}</a>)}
+          <a href="/nearby/">आसपास की सभी जगहें</a>
+        </div>
+      </section>
+    </article>
+  </main>
+</BaseLayout>
+<style>
+  article { max-width: 900px; display: grid; gap: 2rem; }
+  h1 { margin-top: 1rem; }
+  h2 { margin-top: 0; }
+  figure { margin: 0; }
+  img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1.25rem; }
+  figcaption { margin-top: 0.5rem; }
+  article a, nav a, figcaption a { text-decoration: underline; text-underline-offset: 0.18em; }
+  dt { font-weight: 700; }
+  dd { margin: 0 0 0.75rem; }
+  li + li { margin-top: 0.5rem; }
+</style>

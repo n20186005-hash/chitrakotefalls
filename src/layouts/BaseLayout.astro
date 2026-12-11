@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
-const { title, description, jsonLd, robots = 'index,follow,max-image-preview:large' } = Astro.props;
+const { title, description, jsonLd, image = '/images/chitrakote-hero.jpg', imageAlt = 'चित्रकोट जलप्रपात – इंद्रावती नदी, तीरथा, जगदलपुर (बस्तर, छत्तीसगढ़)', robots = 'index,follow,max-image-preview:large' } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const ogImage = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).href : undefined;
+const ogImage = image && Astro.site ? new URL(image, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang="hi-IN">
@@ -20,7 +20,7 @@ const ogImage = Astro.site ? new URL('/images/chitrakote-hero.jpg', Astro.site).
   {canonical && <link rel="canonical" href={canonical} />}
   {canonical && <meta property="og:url" content={canonical} />}
   {ogImage && <meta property="og:image" content={ogImage} />}
-  <meta property="og:image:alt" content="चित्रकोट जलप्रपात – इंद्रावती नदी, तीरथा, जगदलपुर (बस्तर, छत्तीसगढ़)" />
+  {ogImage && <meta property="og:image:alt" content={imageAlt} />}
   <meta name="twitter:card" content="summary_large_image" />
   {canonical && <meta name="twitter:title" content={title} />}
   {canonical && <meta name="twitter:description" content={description} />}
