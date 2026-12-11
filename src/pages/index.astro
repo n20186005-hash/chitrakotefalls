@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { regions } from '../data/nearby';
 import Header from '../components/Header.astro';
 import Weather from '../components/Weather.astro';
 import FacilitiesSection from '../components/FacilitiesSection.astro';
@@ -284,7 +285,10 @@ const jsonLd = {
           <article class="nearby"><span>03</span><div><h3><a href="/nearby/kanger-valley/">कांगेर घाटी राष्ट्रीय उद्यान</a></h3><p>घने वन, जैव-विविधता और गुफा-परिदृश्य वाला संरक्षित क्षेत्र; प्रवेश नियम/समय पहले जाँचें।</p></div></article>
           <article class="nearby"><span>04</span><div><h3><a href="/nearby/kotumsar/">कोटमसर गुफा</a></h3><p>कांगेर घाटी की प्रसिद्ध चूना-पत्थर गुफा; मौसम और संरक्षण नियमों के कारण पहुँच सीमित हो सकती है।</p></div></article>
         </div>
-        <div class="source-links"><a href="/nearby/">आसपास की सभी जगहें देखें ↗</a></div>
+        <nav class="source-links" aria-label="क्षेत्र के अनुसार आसपास के स्थल">
+          <a href="/nearby/">आसपास की सभी जगहें देखें ↗</a>
+          {regions.map((region, index) => <a href={`/nearby/#region-${index}`}>{region}</a>)}
+        </nav>
       </div>
     </section>
 

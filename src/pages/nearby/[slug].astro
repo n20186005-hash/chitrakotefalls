@@ -13,7 +13,7 @@ const title = `${place.name} | पहुँच, भ्रमण और मान
 const related = places.filter((other) => other.region === place.region && other.slug !== place.slug).slice(0, 3);
 const faq = [
   ['किस दिशा से पहुँचें?', place.access],
-  ['यहाँ क्या देखें?', place.visit],
+  [place.localQuestion, place.localAnswer],
   [place.question, place.answer],
   ['प्रवेश और शुल्क कहाँ पूछें?', place.fees],
   ['तस्वीर कहाँ से लें?', place.photoTip],
@@ -37,7 +37,7 @@ const jsonLd = {
   ],
 };
 ---
-<BaseLayout {title} description={place.about} image={place.photo ?? null} imageAlt={place.name} {jsonLd}>
+<BaseLayout {title} description={place.about} image={place.photo ?? null} imageAlt={place.photoAlt ?? place.name} {jsonLd}>
   <Header map={place.map} />
   <main>
     <section class="section water-band">
@@ -54,18 +54,28 @@ const jsonLd = {
         </div>
         {place.photo && (
           <figure>
-            <img src={place.photo} alt={place.name} width="640" height="420" fetchpriority="high" />
+            <img src={place.photo} alt={place.photoAlt ?? place.name} width="640" height="420" fetchpriority="high" />
             <figcaption><a href={place.photoSource}>{place.name} की तस्वीर का स्रोत</a></figcaption>
           </figure>
         )}
       </div>
     </section>
     <article class="container section">
+      <section class="info-panel" aria-labelledby="about-heading">
+        <h2 id="about-heading">{place.name} के बारे में</h2>
+        <h3>प्रबंधन और संरक्षण</h3>
+        {place.management ? (
+          <p><strong>{place.management.authority}</strong>। {place.management.scope} <a href={place.management.source}>प्रबंधन का स्रोत ↗</a></p>
+        ) : (
+          <p><a href={place.source}>प्रकाशित स्थल जानकारी ↗</a> से स्थान और यात्रा की दिशा देखें। प्रवेश की व्यवस्था के लिए स्थल पर लगे निर्देश अपनाएँ।</p>
+        )}
+        <p>{place.history}</p>
+        {place.management && <p><a href={place.source}>स्थल की प्रकाशित जानकारी ↗</a></p>}
+      </section>
       <section>
-        <h2>{place.name} के बारे में</h2>
+        <h2>भ्रमण की योजना और मुख्य आकर्षण</h2>
         <p>{place.visit}</p>
-        {place.manager && <p><strong>प्रबंधन और संरक्षण</strong> · {place.manager}</p>}
-        <p><a href={place.source}>स्थल की प्रकाशित जानकारी ↗</a></p>
+        <p>{place.highlights}</p>
       </section>
       <section class="info-panel">
         <h2>यात्रा की जानकारी</h2>
@@ -81,11 +91,13 @@ const jsonLd = {
         <h2>भ्रमण का क्रम</h2>
         <ol>
           <li>{place.access}</li>
-          <li>{place.visit}</li>
-          <li>{place.photoTip}</li>
+          <li>{place.walk}</li>
+          <li>{place.highlights}</li>
         </ol>
         <h3>जाने से पहले</h3>
         <p>{place.cautions}</p>
+        <h3>तस्वीर कहाँ से लें</h3>
+        <p>{place.photoTip}</p>
         <h3>कहाँ रुकें</h3>
         <p>उजाले में लौटने के लिए ठहरने का आधार {place.base} में चुनें और आने-जाने का समय साथ रखें।</p>
       </section>

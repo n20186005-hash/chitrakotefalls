@@ -1,4 +1,6 @@
 import entries from './nearby.json';
+import { editorial } from './nearby-editorial';
+import { management } from './nearby-management';
 
 export const regions = [
   'चित्रकोट और लोहंडीगुड़ा', 'कांगेर घाटी', 'जगदलपुर और आसपास',
@@ -19,11 +21,13 @@ const guidance = {
 const bases = ['जगदलपुर', 'जगदलपुर', 'जगदलपुर', 'दंतेवाड़ा या जगदलपुर', 'कोंडागाँव या केशकाल', 'नारायणपुर या कोंडागाँव'];
 
 export const places = entries.map((entry) => {
-  const mapQuery = new URLSearchParams({ api: '1', query: entry.query });
+  const query = entry.query.includes('Chhattisgarh') ? entry.query : entry.query + ', Chhattisgarh, India';
+  const mapQuery = new URLSearchParams({ api: '1', query });
   if (entry.mapId) mapQuery.set('query_place_id', entry.mapId);
   const [hours, fees, cautions, question, answer] = guidance[entry.kind as keyof typeof guidance];
   return {
     ...entry, hours, fees, cautions, question, answer, base: bases[entry.region],
+    ...editorial[entry.slug], management: management[entry.slug],
     href: `/nearby/${entry.slug}/`,
     map: `https://www.google.com/maps/search/?${mapQuery}`,
   };
