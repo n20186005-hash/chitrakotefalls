@@ -1,13 +1,15 @@
----
-import {fetchForecast,renderWeather} from '../lib/weather.js';
-let initial=null;try{initial=await fetchForecast();}catch{}
----
-<section class="section weather-sec" id="मौसम" aria-labelledby="weather-heading"><div class="container"><div class="weather-head"><div><p class="eyebrow">मौसम और योजना</p><h2 class="section-title" id="weather-heading">जाने से पहले मौसम देखें</h2><p class="lead">चित्रकोट के निकट मॉडल का मौसम और सात दिन का पूर्वानुमान। यह जलस्तर, बाढ़ चेतावनी या नौका संचालन की सूचना नहीं है। स्थानीय प्रतिबंध प्राथमिक हैं।</p></div><p class="weather-note">जुलाई–अक्टूबर में पर्यटन स्रोत बड़े प्रवाह का वर्णन करते हैं; एक मौसम पूर्वानुमान से झरने के प्रवाह या सुरक्षित पहुँच का निष्कर्ष न निकालें।</p></div><div class="weather-panel" id="weather-root" data-snapshot={JSON.stringify(initial)}><p class="ckw-status" id="ckw-status" role="status">निर्माण-समय का स्नैपशॉट; ताज़ा जानकारी लेने की कोशिश होगी।</p><div class="ckw-body" id="ckw-body" set:html={initial?renderWeather(initial):'<div class="ckw-error">मौसम सेवा अभी उपलब्ध नहीं है। स्थानीय मौसम और स्थल के निर्देश देखें।</div>'}></div></div><p class="weather-note">स्रोत: <a href="https://open-meteo.com/">Open-Meteo</a>। मॉडल की ग्रिड जगह से भिन्न हो सकती है; कैश अधिकतम 10 मिनट।</p></div></section>
-<script>
-import {validateWeather,renderWeather} from '../lib/weather.js';
-const root=document.getElementById('weather-root'),body=document.getElementById('ckw-body'),status=document.getElementById('ckw-status');
-const show=(d:unknown)=>{if(body)body.innerHTML=renderWeather(validateWeather(d));};
-async function refresh(){const controller=new AbortController();let timer:ReturnType<typeof setTimeout>|undefined;try{const d=await Promise.race([(async()=>{const r=await fetch('/api/weather',{signal:controller.signal});if(!r.ok)throw Error('Weather HTTP');return validateWeather(await r.json());})(),new Promise((_,reject)=>timer=setTimeout(()=>{controller.abort();reject(Error('Deadline'));},5000))]);show(d);if(status)status.textContent='नया मॉडल पूर्वानुमान प्राप्त हुआ; प्रदाता का समय नीचे देखें।';}catch{try{show(JSON.parse(root?.dataset.snapshot||'null'));if(status)status.textContent='नया पूर्वानुमान नहीं मिला; हाल का निर्माण-समय स्नैपशॉट दिख रहा है।';}catch{if(body)body.innerHTML='<div class="ckw-error">मौसम सेवा अभी उपलब्ध नहीं है। स्थानीय मौसम और स्थल के निर्देश देखें।</div>';if(status)status.textContent='ताज़ा पूर्वानुमान नहीं मिला। दोबारा प्रयास के लिए पृष्ठ पुनः लोड करें।';}}finally{clearTimeout(timer);}}
-try{show(JSON.parse(root?.dataset.snapshot||'null'));}catch{if(body)body.innerHTML='<div class="ckw-error">मौसम सेवा अभी उपलब्ध नहीं है। स्थानीय मौसम और स्थल के निर्देश देखें।</div>';}
-refresh();
-</script>
+<section class="section weather-sec" id="मौसम" aria-labelledby="weather-heading">
+  <div class="container">
+    <div class="weather-head">
+      <div>
+        <p class="eyebrow">मौसम और योजना</p>
+        <h2 class="section-title" id="weather-heading">जाने से पहले मौसम देखें</h2>
+        <p class="lead">यात्रा से पहले भारतीय मौसम विज्ञान विभाग के पोर्टल पर छत्तीसगढ़ के बस्तर जिले का मौसम देखें।</p>
+      </div>
+      <p class="weather-note">जुलाई–अक्टूबर में पर्यटन स्रोत बड़े प्रवाह का वर्णन करते हैं; एक मौसम पूर्वानुमान से झरने के प्रवाह या सुरक्षित पहुँच का निष्कर्ष न निकालें।</p>
+    </div>
+    <div class="weather-panel">
+      <div class="ckw-body"><p><a href="https://meteogram.imd.gov.in/">भारतीय मौसम विज्ञान विभाग का आधिकारिक पूर्वानुमान</a></p></div>
+    </div>
+  </div>
+</section>
